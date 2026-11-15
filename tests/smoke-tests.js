@@ -82,6 +82,11 @@ const requiredFiles = [
   'cuadernos/09-ingenieria-visual-databricks-m365-vscode.html',
   'cuadernos/10-spec-driven-analytics-databricks.html',
   'cuadernos/11-presentaciones-cinematograficas-scrolltide.html',
+  'cuadernos/14-agentes-m365-copilot-ui-pptx-xlsx.html',
+  'assets/m365-agents/M365_Agent_Frontend_Design_UI.zip',
+  'assets/m365-agents/M365_Agent_PPTX_Executive.zip',
+  'assets/m365-agents/M365_Agent_XLSX_Architect.zip',
+  'skills/m365-agents-suite/PROMPTS_MAESTROS_3_AGENTES_M365.md',
   'presentacion-ridge-ia-digital-commercial.html',
   'cuadernos/_template.html'
 ];
@@ -103,7 +108,8 @@ const htmlFiles = [
   'cuadernos/07-migracion-chatgpt-copilot-m365.html', 'cuadernos/08-agentes-vscode-ux-dashboards.html',
   'cuadernos/09-ingenieria-visual-databricks-m365-vscode.html',
   'cuadernos/10-spec-driven-analytics-databricks.html',
-  'cuadernos/11-presentaciones-cinematograficas-scrolltide.html'
+  'cuadernos/11-presentaciones-cinematograficas-scrolltide.html',
+  'cuadernos/14-agentes-m365-copilot-ui-pptx-xlsx.html'
 ];
 
 htmlFiles.forEach(file => {
@@ -134,7 +140,8 @@ const cuadernoFiles = [
   'cuadernos/07-migracion-chatgpt-copilot-m365.html', 'cuadernos/08-agentes-vscode-ux-dashboards.html',
   'cuadernos/09-ingenieria-visual-databricks-m365-vscode.html',
   'cuadernos/10-spec-driven-analytics-databricks.html',
-  'cuadernos/11-presentaciones-cinematograficas-scrolltide.html'
+  'cuadernos/11-presentaciones-cinematograficas-scrolltide.html',
+  'cuadernos/14-agentes-m365-copilot-ui-pptx-xlsx.html'
 ];
 
 cuadernoFiles.forEach(file => {
@@ -302,6 +309,40 @@ scrolltideSlugs.forEach(slug => {
     assert(ok, `${file}: sintaxis JS inline #${idx + 1} válida (AST parse)${err ? ' - ' + err : ''}`);
   });
 });
+
+// Verificación específica Cuaderno 14 (Suite 3 Agentes M365 Copilot: JSON + JS AST + Prompts)
+(function checkCuaderno14() {
+  const c14Path = 'cuadernos/14-agentes-m365-copilot-ui-pptx-xlsx.html';
+  if (!fileExists(c14Path)) return;
+  const html = readFile(c14Path);
+  const vm = require('vm');
+  const jsonMatch = html.match(/<script type="application\/json" id="c14-agents-data">([\s\S]*?)<\/script>/);
+  assert(!!jsonMatch, `${c14Path}: contiene bloque JSON #c14-agents-data`);
+  if (jsonMatch) {
+    let parsed = null;
+    try { parsed = JSON.parse(jsonMatch[1]); } catch (e) {}
+    assert(!!parsed && Array.isArray(parsed.agents) && parsed.agents.length === 3, `${c14Path}: JSON válido con exactamente 3 agentes declarativos`);
+    if (parsed && Array.isArray(parsed.agents)) {
+      parsed.agents.forEach(a => {
+        assert(a.instructionsOriginal.length > 0 && a.instructionsOriginal.length < 8000, `${c14Path}: ${a.key} instrucciones originales < 8.000 chars (${a.instructionsOriginal.length})`);
+        assert(a.instructionsExtended.length > 0 && a.instructionsExtended.length < 8000, `${c14Path}: ${a.key} instrucciones extendidas < 8.000 chars (${a.instructionsExtended.length})`);
+      });
+    }
+    assert(!!parsed && Array.isArray(parsed.prompts) && parsed.prompts.length === 12, `${c14Path}: contiene exactamente 12 Mega-Prompts`);
+    if (parsed && Array.isArray(parsed.prompts)) {
+      parsed.prompts.forEach(p => {
+        assert(p.lines >= 75 && p.chars >= 5500 && p.prompt.includes('=== CONTEXTO DEL PROYECTO'), `${c14Path}: Mega-Prompt ${p.code} cumple >=75 líneas (${p.lines}), >=5500 chars (${p.chars}) y bloque contexto`);
+      });
+    }
+  }
+  const inlineJsScripts = [...html.matchAll(/<script(?![^>]*src=)(?![^>]*type="application\/json")[^>]*>([\s\S]*?)<\/script>/gi)];
+  assert(inlineJsScripts.length > 0, `${c14Path}: contiene bloque <script> JS inline`);
+  inlineJsScripts.forEach((m, idx) => {
+    let ok = true, err = '';
+    try { new vm.Script(m[1], { filename: `${c14Path}#inline-${idx}` }); } catch (e) { ok = false; err = e.message; }
+    assert(ok, `${c14Path}: sintaxis JS inline #${idx + 1} válida (AST parse)${err ? ' - ' + err : ''}`);
+  });
+})();
 
 // ============================
 // Resumen

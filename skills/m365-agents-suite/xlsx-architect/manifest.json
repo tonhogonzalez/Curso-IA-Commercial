@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.19",
+  "version": "1.0.0",
+  "id": "a1b2c3d4-0000-4000-8000-786c73786172",
+  "developer": {
+    "name": "Digital Commercial Banking AI Architecture",
+    "websiteUrl": "https://www.microsoft.com",
+    "privacyUrl": "https://www.microsoft.com/privacy",
+    "termsOfUseUrl": "https://www.microsoft.com/legal/terms-of-use"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Arquitecto de Modelos Excel",
+    "full": "Arquitecto de Modelos Excel"
+  },
+  "description": {
+    "short": "Especialista en modelos financieros .xlsx, auditoría OOXML y automatización con ",
+    "full": "Agente especializado en la creación, edición y auditoría de libros de Excel (.xlsx, .xlsm, .csv) de grado banca de inversión y consultoría ejecutiva. Genera modelos dinámicos sin errores de fórmula, aplica codificación institucional de colores y previene corrupciones silenciosas en gráficos y tablas OOXML."
+  },
+  "accentColor": "#107C41",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "declarative_xlsxarch0001",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "permissions": [
+    "identity",
+    "messageTeamMembers"
+  ],
+  "validDomains": []
+}

@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.19",
+  "version": "1.0.0",
+  "id": "a1b2c3d4-0000-4000-8000-666564657369",
+  "developer": {
+    "name": "Digital Commercial Banking AI Architecture",
+    "websiteUrl": "https://www.microsoft.com",
+    "privacyUrl": "https://www.microsoft.com/privacy",
+    "termsOfUseUrl": "https://www.microsoft.com/legal/terms-of-use"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Director de Diseño UI y Dashbo",
+    "full": "Director de Diseño UI y Dashboards"
+  },
+  "description": {
+    "short": "Especialista en interfaces web de alta densidad, dashboards HTML/Canvas y diseño",
+    "full": "Agente de dirección de arte e ingeniería Frontend para crear interfaces web, terminales de telemetría y dashboards ejecutivos autocontenidos (HTML5, CSS, Tailwind, Canvas2D, ECharts, React) libres de clichés visuales de IA, con precisión tipográfica tabular y soporte para sistemas de diseño corporativos."
+  },
+  "accentColor": "#EC0000",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "declarative_fedesign0003",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "permissions": [
+    "identity",
+    "messageTeamMembers"
+  ],
+  "validDomains": []
+}

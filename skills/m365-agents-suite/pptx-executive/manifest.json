@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.19/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.19",
+  "version": "1.0.0",
+  "id": "a1b2c3d4-0000-4000-8000-707074786578",
+  "developer": {
+    "name": "Digital Commercial Banking AI Architecture",
+    "websiteUrl": "https://www.microsoft.com",
+    "privacyUrl": "https://www.microsoft.com/privacy",
+    "termsOfUseUrl": "https://www.microsoft.com/legal/terms-of-use"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Arquitecto de Presentaciones P",
+    "full": "Arquitecto de Presentaciones PPTX"
+  },
+  "description": {
+    "short": "Especialista en presentaciones ejecutivas .pptx, diseño consultoría 16:9 y edici",
+    "full": "Agente experto en la generación programática y edición de presentaciones PowerPoint (.pptx, .potx) con estándares de consultoría estratégica (Action Titles, rejilla 16:9, tarjetas KPI y gráficos limpios). Domina python-pptx, pptxgenjs y la manipulación directa del árbol OOXML sin solapamientos ni corrupción."
+  },
+  "accentColor": "#C43E1C",
+  "copilotAgents": {
+    "declarativeAgents": [
+      {
+        "id": "declarative_pptxexec0002",
+        "file": "declarativeAgent.json"
+      }
+    ]
+  },
+  "permissions": [
+    "identity",
+    "messageTeamMembers"
+  ],
+  "validDomains": []
+}
