@@ -277,7 +277,13 @@
       { id: '06-m365-copilot-banca-comercial.html', num: '06', title: 'Guía Práctica: M365 Copilot en Banca Comercial (Tier 1)', guest: 'Manual de Adopción, Extensibilidad y 150 Prompts' },
       { id: '07-migracion-chatgpt-copilot-m365.html', num: '07', title: 'Playbook de Migración: De ChatGPT a M365 Copilot', guest: 'Traducción de Flujos, Gobernanza y Prompts' },
       { id: '08-agentes-vscode-ux-dashboards.html', num: '08', title: 'Agentes en VS Code, Skills y UX de Dashboards', guest: 'Arquitectura Multi-Agente y Diseño Ejecutivo' },
-      { id: '09-ingenieria-visual-databricks-m365-vscode.html', num: '09', title: 'Playbook Maestro: Ingeniería Visual en Databricks, Excel, PPT & VS Code', guest: 'Consolas ECharts, Catálogo #MP-01..#MP-12, 44 KPIs y Workbench' }
+      { id: '09-ingenieria-visual-databricks-m365-vscode.html', num: '09', title: 'Playbook Maestro: Ingeniería Visual en Databricks, Excel, PPT & VS Code', guest: 'Consolas ECharts, Catálogo #MP-01..#MP-12, 44 KPIs y Workbench' },
+      { id: '10-spec-driven-analytics-databricks.html', num: '10', title: 'Spec-Driven Analytics en Databricks con Spec-Kit y VS Code Copilot', guest: 'Perfilador, safe_join() y Prompt Files /speckit.*' },
+      { id: '11-presentaciones-cinematograficas-scrolltide.html', num: '11', title: 'Presentaciones Cinematográficas 2.5D y 3D (Estilo Scrolltide)', guest: 'Shaders WebGL, Escenarios 3D y Scrollytelling' },
+      { id: '12-arquitectura-chatbot-agentes-a2a-commercial.html', num: '12', title: 'Arquitectura Chatbot Commercial: RAG Híbrido y Protocolo A2A', guest: 'Flota de Agentes Python, FastAPI y LangGraph' },
+      { id: '13-agente-copilot-confluence-po-tier1.html', num: '13', title: 'Agente Especialista Confluence en M365 Copilot (Banca Tier 1)', guest: 'Microsoft Graph, SKILL.md y Prompts PO' },
+      { id: '14-agentes-m365-copilot-ui-pptx-xlsx.html', num: '14', title: 'Suite Tri-Agente M365 Copilot: UI, PPTX & XLSX', guest: 'Declarative Agents, Code Interpreter y OOXML QA' },
+      { id: '15-autoresearch-ratchet-pyspark-databricks.html', num: '15', title: 'Autoresearch & Ratchet Engineering en PySpark (VS Code → Databricks)', guest: 'Evaluador Catalyst Inmutable, AST Guardrail y Kit Descargable' }
     ];
 
     const currentFile = window.location.pathname.split('/').pop();

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'curso-ia-v18';
+const CACHE_NAME = 'curso-ia-v19';
 const ASSETS = [
   './',
   './index.html',
@@ -37,6 +37,10 @@ const ASSETS = [
   './cuadernos/09-ingenieria-visual-databricks-m365-vscode.html',
   './cuadernos/10-spec-driven-analytics-databricks.html',
   './cuadernos/11-presentaciones-cinematograficas-scrolltide.html',
+  './cuadernos/12-arquitectura-chatbot-agentes-a2a-commercial.html',
+  './cuadernos/13-agente-copilot-confluence-po-tier1.html',
+  './cuadernos/14-agentes-m365-copilot-ui-pptx-xlsx.html',
+  './cuadernos/15-autoresearch-ratchet-pyspark-databricks.html',
   './css/styles.css',
   './js/main.js',
   './js/exam-data.js',

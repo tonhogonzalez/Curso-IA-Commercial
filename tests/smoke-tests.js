@@ -83,9 +83,11 @@ const requiredFiles = [
   'cuadernos/10-spec-driven-analytics-databricks.html',
   'cuadernos/11-presentaciones-cinematograficas-scrolltide.html',
   'cuadernos/14-agentes-m365-copilot-ui-pptx-xlsx.html',
+  'cuadernos/15-autoresearch-ratchet-pyspark-databricks.html',
   'assets/m365-agents/M365_Agent_Frontend_Design_UI.zip',
   'assets/m365-agents/M365_Agent_PPTX_Executive.zip',
   'assets/m365-agents/M365_Agent_XLSX_Architect.zip',
+  'assets/autoresearch-pyspark/Autoresearch_PySpark_Databricks_Kit.zip',
   'skills/m365-agents-suite/PROMPTS_MAESTROS_3_AGENTES_M365.md',
   'presentacion-ridge-ia-digital-commercial.html',
   'cuadernos/_template.html'
@@ -109,7 +111,8 @@ const htmlFiles = [
   'cuadernos/09-ingenieria-visual-databricks-m365-vscode.html',
   'cuadernos/10-spec-driven-analytics-databricks.html',
   'cuadernos/11-presentaciones-cinematograficas-scrolltide.html',
-  'cuadernos/14-agentes-m365-copilot-ui-pptx-xlsx.html'
+  'cuadernos/14-agentes-m365-copilot-ui-pptx-xlsx.html',
+  'cuadernos/15-autoresearch-ratchet-pyspark-databricks.html'
 ];
 
 htmlFiles.forEach(file => {
@@ -141,7 +144,8 @@ const cuadernoFiles = [
   'cuadernos/09-ingenieria-visual-databricks-m365-vscode.html',
   'cuadernos/10-spec-driven-analytics-databricks.html',
   'cuadernos/11-presentaciones-cinematograficas-scrolltide.html',
-  'cuadernos/14-agentes-m365-copilot-ui-pptx-xlsx.html'
+  'cuadernos/14-agentes-m365-copilot-ui-pptx-xlsx.html',
+  'cuadernos/15-autoresearch-ratchet-pyspark-databricks.html'
 ];
 
 cuadernoFiles.forEach(file => {
@@ -341,6 +345,34 @@ scrolltideSlugs.forEach(slug => {
     let ok = true, err = '';
     try { new vm.Script(m[1], { filename: `${c14Path}#inline-${idx}` }); } catch (e) { ok = false; err = e.message; }
     assert(ok, `${c14Path}: sintaxis JS inline #${idx + 1} válida (AST parse)${err ? ' - ' + err : ''}`);
+  });
+})();
+
+// Verificación específica Cuaderno 15 (Autoresearch PySpark -> Databricks)
+(function checkCuaderno15() {
+  const c15Path = 'cuadernos/15-autoresearch-ratchet-pyspark-databricks.html';
+  if (!fileExists(c15Path)) return;
+  const html = readFile(c15Path);
+  const vm = require('vm');
+  const jsonMatch = html.match(/<script type="application\/json" id="ar-kit-data">([\s\S]*?)<\/script>/);
+  assert(!!jsonMatch, `${c15Path}: contiene bloque JSON #ar-kit-data`);
+  if (jsonMatch) {
+    let parsed = null;
+    try { parsed = JSON.parse(jsonMatch[1]); } catch (e) {}
+    assert(!!parsed && Array.isArray(parsed) && parsed.length === 12, `${c15Path}: JSON válido con exactamente 12 ficheros del kit`);
+    if (Array.isArray(parsed)) {
+      parsed.forEach(item => {
+        const diskPath = `skills/autoresearch-pyspark-databricks/${item.path}`;
+        assert(fileExists(diskPath), `${c15Path}: existe fichero espejo en disco ${diskPath}`);
+      });
+    }
+  }
+  const inlineJsScripts = [...html.matchAll(/<script(?![^>]*src=)(?![^>]*type="application\/json")[^>]*>([\s\S]*?)<\/script>/gi)];
+  assert(inlineJsScripts.length > 0, `${c15Path}: contiene bloque <script> JS inline`);
+  inlineJsScripts.forEach((m, idx) => {
+    let ok = true, err = '';
+    try { new vm.Script(m[1], { filename: `${c15Path}#inline-${idx}` }); } catch (e) { ok = false; err = e.message; }
+    assert(ok, `${c15Path}: sintaxis JS inline #${idx + 1} válida (AST parse)${err ? ' - ' + err : ''}`);
   });
 })();
 

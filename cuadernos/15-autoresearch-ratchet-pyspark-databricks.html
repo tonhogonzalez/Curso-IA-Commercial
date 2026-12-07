@@ -1,0 +1,1433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Autoresearch y Ratchet Engineering para PySpark en VS Code Copilot con destino Databricks: análisis crítico del patrón karpathy/autoresearch, 4 trampas en local vs clúster, evaluador Catalyst + AST inmutable en 4 capas, 5 prompts corporativos, simulador de 7 rondas y kit descargable (ZIP + PowerShell).">
+  <meta name="keywords" content="Autoresearch, Karpathy, Ratchet Loop, PySpark, Databricks, VS Code, GitHub Copilot, Prompt Files, Catalyst Plan, AST Guardrail, assertDataFrameEqual, Held-out, Banca Comercial">
+  <title>Cuaderno 15 — Autoresearch &amp; Ratchet Engineering en PySpark (VS Code Copilot → Databricks) | Curso IA Commercial</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../css/styles.css">
+  <style>
+    /* ==========================================================================
+       CUADERNO 15 · AUTORESEARCH & RATCHET ENGINEERING PYSPARK (prefijo ar-)
+       ========================================================================== */
+    .content-wrapper { max-width: 1180px; }
+    .ar-mono { font-family: 'JetBrains Mono', var(--font-mono), monospace; font-variant-numeric: tabular-nums; }
+
+    /* Pestañas de vista */
+    .ar-tabs { display: flex; flex-wrap: wrap; gap: .45rem; background: var(--bg-card); border: 1px solid var(--border-medium); border-radius: 12px; padding: .45rem; margin: 1.6rem 0; position: sticky; top: 72px; z-index: 30; backdrop-filter: blur(12px); }
+    .ar-tab { flex: 1 1 auto; padding: .55rem .9rem; border-radius: 8px; font-size: .8rem; font-weight: 600; color: var(--text-secondary); background: transparent; border: 1px solid transparent; cursor: pointer; transition: all 180ms cubic-bezier(.16,1,.3,1); }
+    .ar-tab:hover { color: var(--text-primary); background: rgba(127,127,127,.08); }
+    .ar-tab.active { color: var(--text-primary); border-color: rgba(6,182,212,.55); background: linear-gradient(135deg, rgba(6,182,212,.18), rgba(59,130,246,.14)); }
+
+    /* Rejillas y tarjetas */
+    .ar-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+    .ar-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+    .ar-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.1rem 1.2rem; }
+    .ar-card h4 { margin: 0 0 .5rem; font-size: .96rem; color: var(--text-primary); display: flex; align-items: center; gap: .45rem; }
+    .ar-card p, .ar-card li { font-size: .84rem; line-height: 1.6; color: var(--text-secondary); }
+    .ar-card ul, .ar-card ol { margin: .35rem 0 0 1.15rem; }
+    .ar-card.bad { border-left: 3px solid var(--accent-rose); }
+    .ar-card.good { border-left: 3px solid var(--accent-emerald); }
+    .ar-card.info { border-left: 3px solid var(--accent-cyan); }
+    .ar-card.warn { border-left: 3px solid var(--accent-amber); }
+
+    /* Callouts */
+    .ar-callout { border-radius: 12px; padding: 1rem 1.2rem; margin: 1.2rem 0; border: 1px solid var(--border-subtle); background: var(--bg-card); }
+    .ar-callout.amber { border-left: 4px solid #f59e0b; background: rgba(245,158,11,.07); }
+    .ar-callout.cyan { border-left: 4px solid #06b6d4; background: rgba(6,182,212,.07); }
+    .ar-callout.emerald { border-left: 4px solid #10b981; background: rgba(16,185,129,.07); }
+    .ar-callout h4 { margin: 0 0 .35rem; font-size: .92rem; color: var(--text-primary); }
+    .ar-callout p { margin: 0; font-size: .84rem; line-height: 1.6; color: var(--text-secondary); }
+
+    /* Tablas */
+    .ar-table-wrap { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--border-subtle); border-radius: 12px; }
+    .ar-table { width: 100%; border-collapse: collapse; font-size: .83rem; }
+    .ar-table th { text-align: left; padding: .7rem .85rem; background: rgba(6,182,212,.12); color: var(--text-primary); font-weight: 700; border-bottom: 1px solid var(--border-medium); white-space: nowrap; }
+    .ar-table td { padding: .65rem .85rem; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); vertical-align: top; line-height: 1.55; }
+    .ar-table tr:last-child td { border-bottom: none; }
+    .ar-table td:first-child { color: var(--text-primary); font-weight: 600; }
+
+    /* Badges */
+    .ar-badge { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: .66rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; padding: .16rem .52rem; border-radius: 999px; border: 1px solid; }
+    .ar-badge.high { color: #6ee7b7; border-color: rgba(16,185,129,.5); background: rgba(16,185,129,.12); }
+    .ar-badge.low { color: #fda4af; border-color: rgba(244,63,94,.5); background: rgba(244,63,94,.12); }
+    .ar-badge.mid { color: #fcd34d; border-color: rgba(245,158,11,.5); background: rgba(245,158,11,.12); }
+    .ar-badge.cyan { color: #67e8f9; border-color: rgba(6,182,212,.5); background: rgba(6,182,212,.12); }
+
+    /* Bloques de código y botones */
+    .ar-pre { background: #070b14; color: #dbe4f0; border: 1px solid rgba(255,255,255,.09); border-radius: 10px; padding: 1rem 1.1rem; font-family: 'JetBrains Mono', var(--font-mono), monospace; font-size: .76rem; line-height: 1.6; overflow: auto; white-space: pre; max-height: 520px; margin: 0; }
+    .ar-codehead { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; background: #0d1322; border: 1px solid rgba(255,255,255,.09); border-bottom: none; border-radius: 10px 10px 0 0; padding: .5rem .8rem; }
+    .ar-codehead + .ar-pre { border-radius: 0 0 10px 10px; }
+    .ar-codehead .path { font-family: 'JetBrains Mono', monospace; font-size: .74rem; color: #67e8f9; font-weight: 600; word-break: break-all; }
+    .ar-btn { display: inline-flex; align-items: center; gap: .35rem; font-size: .75rem; font-weight: 700; padding: .4rem .78rem; border-radius: 7px; border: 1px solid rgba(6,182,212,.45); background: rgba(6,182,212,.14); color: #67e8f9; cursor: pointer; text-decoration: none; transition: all 150ms ease; white-space: nowrap; }
+    .ar-btn:hover { background: rgba(6,182,212,.28); color: #fff; }
+    .ar-btn.primary { background: linear-gradient(135deg, #06b6d4, #2563eb); color: #fff; border-color: transparent; }
+    .ar-btn.primary:hover { filter: brightness(1.08); color: #fff; }
+    .ar-btn.emerald { background: #10b981; color: #04110b; border-color: #10b981; }
+    .ar-btn.emerald:hover { background: #34d399; color: #04110b; }
+    .ar-btn.done { background: #10b981 !important; color: #04110b !important; border-color: #10b981 !important; }
+
+    /* Árbol y flujos */
+    .ar-tree { background: #070b14; border: 1px solid rgba(255,255,255,.09); border-radius: 12px; padding: 1.1rem 1.2rem; font-family: 'JetBrains Mono', monospace; font-size: .76rem; line-height: 1.75; color: #cbd5e1; overflow-x: auto; white-space: pre; margin: 1rem 0; }
+    .ar-tree .d { color: #93c5fd; font-weight: 700; }
+    .ar-tree .n { color: #6ee7b7; font-weight: 700; }
+    .ar-tree .m { color: #fcd34d; font-weight: 700; }
+    .ar-tree .r { color: #fda4af; font-weight: 700; }
+    .ar-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: .45rem; margin: 1.2rem 0; }
+    .ar-flow-node { flex: 1 1 135px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px; padding: .68rem .75rem; text-align: center; }
+    .ar-flow-node b { display: block; font-family: 'JetBrains Mono', monospace; font-size: .74rem; color: var(--accent-cyan); }
+    .ar-flow-node span { display: block; font-size: .72rem; color: var(--text-secondary); margin-top: .22rem; line-height: 1.38; }
+    .ar-flow-node.lock { border-color: rgba(245,158,11,.5); }
+    .ar-flow-node.lock b { color: #fcd34d; }
+    .ar-flow-node.win { border-color: rgba(16,185,129,.55); }
+    .ar-flow-node.win b { color: #34d399; }
+    .ar-flow-arrow { align-self: center; color: var(--text-muted, #64748b); font-size: .95rem; }
+
+    /* Tarjetas de prompts */
+    .ar-cmd-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(335px, 1fr)); gap: 1rem; margin: 1.2rem 0; }
+    .ar-cmd { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.05rem 1.15rem; display: flex; flex-direction: column; gap: .55rem; transition: border-color 180ms ease, transform 180ms ease; }
+    .ar-cmd:hover { border-color: rgba(6,182,212,.5); transform: translateY(-2px); }
+    .ar-cmd-top { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; }
+    .ar-cmd-name { font-family: 'JetBrains Mono', monospace; font-size: .88rem; font-weight: 800; color: var(--accent-cyan); }
+    .ar-cmd p { margin: 0; font-size: .82rem; line-height: 1.55; color: var(--text-secondary); }
+    .ar-cmd .io { display: grid; grid-template-columns: 74px 1fr; gap: .25rem .6rem; font-size: .78rem; }
+    .ar-cmd .io b { color: var(--text-muted, #94a3b8); font-weight: 700; font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; }
+    .ar-cmd .io span { color: var(--text-primary); }
+    .ar-cmd-actions { display: flex; flex-wrap: wrap; gap: .45rem; margin-top: auto; padding-top: .45rem; }
+
+    /* Generador */
+    .ar-gen { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1rem; margin: 1.2rem 0; }
+    @media (max-width: 960px) { .ar-gen { grid-template-columns: 1fr; } }
+    .ar-form { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1rem 1.1rem; display: flex; flex-direction: column; gap: .78rem; }
+    .ar-field label { display: block; font-size: .72rem; font-weight: 700; color: var(--text-primary); margin-bottom: .3rem; text-transform: uppercase; letter-spacing: .04em; }
+    .ar-field input[type=text], .ar-field select, .ar-field textarea { width: 100%; background: var(--bg-secondary, #0b1220); border: 1px solid var(--border-medium); color: var(--text-primary); border-radius: 7px; padding: .45rem .65rem; font-size: .8rem; font-family: inherit; }
+    .ar-field textarea { min-height: 76px; font-family: 'JetBrains Mono', monospace; font-size: .74rem; resize: vertical; }
+
+    /* Simulador Ratchet */
+    .ar-sim { background: #060a13; border: 1px solid rgba(6,182,212,.38); border-radius: 14px; padding: 1rem; color: #e2e8f0; margin: 1.4rem 0; }
+    .ar-sim-top { display: flex; flex-wrap: wrap; gap: .8rem; justify-content: space-between; align-items: center; padding-bottom: .8rem; border-bottom: 1px solid rgba(255,255,255,.08); margin-bottom: .9rem; }
+    .ar-sim-title { font-family: 'JetBrains Mono', monospace; font-size: .72rem; letter-spacing: .08em; color: #67e8f9; font-weight: 700; }
+    .ar-kpis { display: flex; flex-wrap: wrap; gap: .5rem; }
+    .ar-kpi { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.09); border-radius: 9px; padding: .35rem .65rem; min-width: 108px; }
+    .ar-kpi small { display: block; font-size: .6rem; color: #94a3b8; text-transform: uppercase; letter-spacing: .06em; }
+    .ar-kpi strong { font-family: 'JetBrains Mono', monospace; font-size: .98rem; color: #f8fafc; font-variant-numeric: tabular-nums; }
+    .ar-kpi.good strong { color: #34d399; }
+    .ar-kpi.warn strong { color: #fcd34d; }
+    .ar-kpi.bad strong { color: #fda4af; }
+    .ar-steps { display: flex; gap: .35rem; overflow-x: auto; padding-bottom: .4rem; margin-bottom: .9rem; }
+    .ar-step { flex: 0 0 auto; display: flex; align-items: center; gap: .4rem; padding: .42rem .72rem; border-radius: 8px; border: 1px solid rgba(255,255,255,.1); background: rgba(255,255,255,.03); color: #94a3b8; font-size: .72rem; font-weight: 600; cursor: pointer; transition: all 160ms ease; white-space: nowrap; }
+    .ar-step .num { font-family: 'JetBrains Mono', monospace; font-size: .66rem; padding: .1rem .38rem; border-radius: 999px; background: rgba(255,255,255,.08); color: #cbd5e1; }
+    .ar-step.active { color: #fff; border-color: #06b6d4; background: rgba(6,182,212,.18); }
+    .ar-step.active .num { background: #06b6d4; color: #04110b; font-weight: 800; }
+    .ar-sim-body { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: .9rem; }
+    @media (max-width: 960px) { .ar-sim-body { grid-template-columns: 1fr; } }
+    .ar-panel { background: rgba(12,16,26,.92); border: 1px solid rgba(255,255,255,.08); border-radius: 11px; padding: .85rem .95rem; min-width: 0; }
+    .ar-panel-label { font-family: 'JetBrains Mono', monospace; font-size: .64rem; letter-spacing: .07em; text-transform: uppercase; color: #94a3b8; margin-bottom: .5rem; display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
+    .ar-why { margin-top: .7rem; font-size: .78rem; line-height: 1.55; color: #fde68a; background: rgba(245,158,11,.08); border-left: 2px solid #f59e0b; padding: .55rem .75rem; border-radius: 4px; }
+    .ar-tsv { width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: .71rem; margin-top: .85rem; }
+    .ar-tsv th { text-align: left; padding: .45rem .55rem; background: rgba(255,255,255,.05); color: #94a3b8; border-bottom: 1px solid rgba(255,255,255,.1); }
+    .ar-tsv td { padding: .42rem .55rem; border-bottom: 1px solid rgba(255,255,255,.06); color: #cbd5e1; }
+    .ar-tsv tr.cur { background: rgba(6,182,212,.12); }
+
+    /* Bóveda y banner descarga */
+    .ar-installer { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; background: linear-gradient(135deg, rgba(6,182,212,.13), rgba(16,185,129,.12)); border: 1.5px solid rgba(6,182,212,.48); border-radius: 14px; padding: 1.15rem 1.3rem; margin: 1.2rem 0; }
+    .ar-installer h4 { margin: 0 0 .28rem; color: var(--text-primary); font-size: 1rem; }
+    .ar-installer p { margin: 0; font-size: .82rem; color: var(--text-secondary); line-height: 1.5; max-width: 630px; }
+    .ar-installer-btns { display: flex; flex-wrap: wrap; gap: .55rem; }
+    .ar-vault { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 1rem; margin: 1.2rem 0; }
+    @media (max-width: 900px) { .ar-vault { grid-template-columns: 1fr; } }
+    .ar-vault-list { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: .6rem; max-height: 620px; overflow: auto; }
+    .ar-vault-group { font-size: .64rem; font-weight: 800; letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted, #94a3b8); padding: .65rem .5rem .3rem; }
+    .ar-vault-item { display: block; width: 100%; text-align: left; font-family: 'JetBrains Mono', monospace; font-size: .72rem; padding: .42rem .55rem; border-radius: 7px; border: 1px solid transparent; background: transparent; color: var(--text-secondary); cursor: pointer; word-break: break-all; }
+    .ar-vault-item:hover { background: rgba(127,127,127,.08); color: var(--text-primary); }
+    .ar-vault-item.active { border-color: rgba(6,182,212,.55); background: rgba(6,182,212,.13); color: var(--text-primary); font-weight: 700; }
+
+    /* Toast */
+    .ar-toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(20px); background: #06b6d4; color: #04110b; font-weight: 700; font-size: .82rem; padding: .6rem 1.1rem; border-radius: 9px; opacity: 0; pointer-events: none; transition: all 220ms cubic-bezier(.16,1,.3,1); z-index: 10001; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+    .ar-toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    [data-ar-hidden="true"] { display: none !important; }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="top-nav">
+    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+    <a href="../index.html" class="nav-brand">
+      <div class="nav-brand-icon">IA</div>
+      <div class="nav-brand-text"><span>Curso IA</span> Commercial</div>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Cuadernos</a>
+      <a href="../muro.html" class="nav-link">Lienzo</a>
+      <a href="../recursos.html" class="nav-link">Recursos</a>
+      <a href="../examen.html" class="nav-link">Examen Oficial</a>
+    </div>
+  </nav>
+
+  <!-- Reading Progress -->
+  <div class="progress-bar"><div class="progress-bar-fill"></div></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Contenido del cuaderno</div>
+      <a href="#origen-critica" class="sidebar-link active"><span class="sidebar-link-number">00</span> Origen y análisis crítico</a>
+      <a href="#sinergia-c10" class="sidebar-link"><span class="sidebar-link-number">01</span> Sinergia con Cuaderno 10</a>
+      <a href="#instalacion-vscode" class="sidebar-link"><span class="sidebar-link-number">02</span> Carga y activación VS Code</a>
+      <a href="#prompts" class="sidebar-link"><span class="sidebar-link-number">03</span> Prompts y generador</a>
+      <a href="#evaluador-catalyst" class="sidebar-link"><span class="sidebar-link-number">04</span> Evaluador Catalyst 4 capas</a>
+      <a href="#simulador" class="sidebar-link"><span class="sidebar-link-number">05</span> Simulador 7 rondas</a>
+      <a href="#boveda-descargas" class="sidebar-link"><span class="sidebar-link-number">06</span> Bóveda y descargas (ZIP)</a>
+      <a href="#troubleshooting-databricks" class="sidebar-link"><span class="sidebar-link-number">07</span> Troubleshooting y Databricks</a>
+    </div>
+  </aside>
+  <div class="sidebar-overlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="content-wrapper">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div class="breadcrumb">
+          <a href="../index.html">Cuadernos</a>
+          <span class="separator">/</span>
+          <span>Cuaderno 15</span>
+        </div>
+
+        <div class="page-meta">
+          <span class="meta-badge">CUADERNO 15</span>
+          <span class="meta-badge blue">Autoresearch · PySpark Local · VS Code Copilot · Databricks</span>
+          <span class="meta-info">Complemento del Cuaderno 10 · Kit descargable de 12 ficheros</span>
+        </div>
+
+        <h1 class="page-title">Autoresearch &amp; Ratchet Engineering en PySpark: optimización autónoma de pipelines locales con evaluador Catalyst inmutable antes de importar a Databricks</h1>
+        <p class="page-subtitle">
+          Evaluación rigurosa del patrón <code>karpathy/autoresearch</code> aplicado a entornos corporativos Windows + VS Code + GitHub Copilot: qué partes aportan valor real, qué trampas debes evitar para no provocar OOMs al subir a Databricks, guía paso a paso de carga y activación, suite de 5 prompts <code>/ratchet.*</code>, simulador interactivo y kit completo descargable en ZIP y PowerShell.
+        </p>
+
+        <div class="bloom-card">
+          <div class="bloom-header">
+            <h3 class="bloom-title">🎯 Objetivos de Aprendizaje &amp; Competencias Operativas</h3>
+            <div class="bloom-meta-pills">
+              <span class="bloom-pill time">⏱️ 35 min lectura · 15 min despliegue</span>
+              <span class="bloom-pill diff-intermediate">Nivel: Avanzado · Producción</span>
+            </div>
+          </div>
+          <div class="bloom-grid">
+            <div class="bloom-col">
+              <div class="bloom-col-header understand">🧠 1. Comprender</div>
+              <ul>
+                <li>Cómo funciona un <strong>bucle de trinquete en Git</strong> (<em>ratchet loop</em>) con un único archivo mutable y un evaluador bloqueado por SHA-256.</li>
+                <li>La atribución real entre <code>karpathy/autoresearch</code> (MIT) y las adaptaciones comunitarias de terceros.</li>
+              </ul>
+            </div>
+            <div class="bloom-col">
+              <div class="bloom-col-header analyze">⚖️ 2. Analizar con rigor</div>
+              <ul>
+                <li>Por qué medir <code>wall_time_ms</code> en <code>local[*]</code> engaña y induce OOMs en el Driver de Databricks.</li>
+                <li>Cómo diseñar métricas <strong>deterministas sobre Catalyst</strong> (<code>Exchange</code>, <code>BatchEvalPython</code>, <code>assertDataFrameEqual</code> y veto AST).</li>
+              </ul>
+            </div>
+            <div class="bloom-col">
+              <div class="bloom-col-header apply">🚀 3. Aplicar</div>
+              <ul>
+                <li>Cargar el kit en VS Code (ZIP o script PowerShell), activar <strong>Prompt Files</strong> y ejecutar bloques de 8–10 rondas en Agent Mode.</li>
+                <li>Validar contra <code>../heldout/</code> e importar <code>src/target_pipeline.py</code> directamente en Databricks sin usar <code>.ipynb</code>.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="ar-tabs" role="tablist" aria-label="Vista del cuaderno">
+          <button class="ar-tab active" data-ar-filter="all">📚 Todo</button>
+          <button class="ar-tab" data-ar-filter="critica">⚖️ Análisis crítico</button>
+          <button class="ar-tab" data-ar-filter="setup">⚙️ Carga en VS Code</button>
+          <button class="ar-tab" data-ar-filter="prompts">🤖 Prompts &amp; Generador</button>
+          <button class="ar-tab" data-ar-filter="simulador">🧪 Simulador 7 rondas</button>
+          <button class="ar-tab" data-ar-filter="kit">📦 Bóveda &amp; Descargas</button>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           SECCIÓN 00 · ORIGEN REAL, DISECCIÓN Y ANÁLISIS CRÍTICO ESTRICTO
+           ===================================================================== -->
+      <section id="origen-critica" class="transcript-section" data-ar-group="critica">
+        <div class="section-header">
+          <span class="section-number">00</span>
+          <h2 class="section-title">Origen real del prompt, qué hace exactamente y veredicto estricto para PySpark corporativo</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="transcript-text">
+          <p class="editorial-lead">
+            Antes de adoptar una plantilla viral en un proyecto bancario o analítico conviene separar la <strong>ingeniería real</strong> del ruido de redes sociales. El patrón <em>Autoresearch</em> nació en el repositorio abierto <a href="https://github.com/karpathy/autoresearch" target="_blank" rel="noopener"><code>karpathy/autoresearch</code> (MIT)</a> para iterar scripts de entrenamiento de modelos; posteriormente aparecieron adaptaciones como el prompt de <code>@Argona0x</code> para Gemini 4 Neon.
+          </p>
+
+          <div class="ar-callout amber">
+            <h4>⚠️ Nota de atribución y rigor documental</h4>
+            <p>
+              El propio pie del prompt difundido en redes advierte explícitamente: <em>"Adapted from Andrej Karpathy's open-source karpathy/autoresearch (MIT) for Gemini 4 Neon. Wording adapted by @Argona0x; not written or endorsed by Karpathy."</em> Además, sus etiquetas visuales (<code># EXEC 01</code>, <code>🔒 LOCKED</code>), sus utilidades POSIX (<code>chmod 444</code>, <code>shasum -a 256</code>, <code>grep</code>, <code>tail</code>) y su bloque <code>&lt;neon_engine&gt;</code> están acoplados a otro CLI y <strong>fallan tal cual en Windows PowerShell + VS Code Copilot</strong>. En este cuaderno extraemos la mecánica valiosa y la reescribimos para tu entorno real.
+            </p>
+          </div>
+
+          <h3>Cómo funciona la mecánica del "trinquete" (Ratchet Loop)</h3>
+          <p>
+            A diferencia de un chat convencional donde el LLM modifica varios archivos a la vez y da por buena su propia respuesta, el patrón <em>Ratchet</em> impone una disciplina experimental estricta en 5 piezas:
+          </p>
+          <div class="ar-flow">
+            <div class="ar-flow-node">
+              <b>1. 1 único mutable</b>
+              <span>El agente solo puede tocar <code>target.*</code> (código del pipeline).</span>
+            </div>
+            <div class="ar-flow-arrow">→</div>
+            <div class="ar-flow-node lock">
+              <b>2. Juez inmutable</b>
+              <span><code>eval.py</code> bloqueado en solo-lectura + SHA-256 en <code>.eval.sha256</code>.</span>
+            </div>
+            <div class="ar-flow-arrow">→</div>
+            <div class="ar-flow-node">
+              <b>3. Hipótesis + Commit</b>
+              <span>1 cambio falsable → <code>git commit -am "exp: ..."</code>.</span>
+            </div>
+            <div class="ar-flow-arrow">→</div>
+            <div class="ar-flow-node">
+              <b>4. Keep o Reset</b>
+              <span>Si mejora métrica → avanza. Si empata/empeora → <code>git reset --hard HEAD~1</code>.</span>
+            </div>
+            <div class="ar-flow-arrow">→</div>
+            <div class="ar-flow-node win">
+              <b>5. Held-out externo</b>
+              <span>Validación final fuera del repo en <code>../heldout/</code>.</span>
+            </div>
+          </div>
+
+          <h3>Comparativa: Prompt original (@Argona0x / Neon) vs. Kit Corporativo (VS Code / PySpark)</h3>
+          <div class="ar-table-wrap">
+            <table class="ar-table">
+              <thead>
+                <tr>
+                  <th>Aspecto</th>
+                  <th>Prompt original (Gemini 4 Neon / POSIX)</th>
+                  <th>Versión adaptada (VS Code Copilot + PySpark Windows)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Bloqueo de <code>eval.py</code></td>
+                  <td><code>chmod 444 eval.py &amp;&amp; shasum -a 256</code> (falla en PowerShell).</td>
+                  <td>Script multiplataforma <code>lock_eval.py</code> + verificación SHA-256 nativa dentro de <code>eval.py</code>.</td>
+                </tr>
+                <tr>
+                  <td>Archivo objetivo</td>
+                  <td>Cualquier <code>target.*</code> (si usas <code>.ipynb</code>, los diffs JSON se rompen).</td>
+                  <td><code>src/target_pipeline.py</code> en formato <strong>Databricks Source</strong> (<code># Databricks notebook source</code>) importable directo en Databricks.</td>
+                </tr>
+                <tr>
+                  <td>Métrica de evaluación</td>
+                  <td>Genérica (si el usuario pone segundos locales, induce trampas).</td>
+                  <td><strong>Plan Físico Catalyst</strong> (<code>Exchange</code>, <code>BatchEvalPython</code>, <code>Cartesian</code>, scans) + <code>LOC</code> + veto AST + 100% paridad <code>assertDataFrameEqual</code>.</td>
+                </tr>
+                <tr>
+                  <td>Autonomía y contexto</td>
+                  <td><code>Cap: 50</code> rondas seguidas + reglas de caché de Neon (<code>agy</code>).</td>
+                  <td>Bloques supervisados de <strong>8–10 rondas</strong> en Copilot Agent Mode + <code>HANDOFF.md</code> entre bloques (encaja con límites corporativos).</td>
+                </tr>
+                <tr>
+                  <td>Datos de prueba</td>
+                  <td>Fixtures genéricos y <code>../heldout/</code> sin mención de privacidad.</td>
+                  <td><code>generate_synthetic_data.py</code> 100% sintético y libre de datos de clientes (RGPD / Compliance bancario).</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Veredicto estricto: las 4 trampas donde NO sirve vs. dónde SÍ da ROI alto</h3>
+          <div class="ar-grid-2">
+            <div class="ar-card bad">
+              <h4>🚫 Las 4 trampas en PySpark local → Databricks</h4>
+              <ul>
+                <li><strong>Trampa del <code>wall_time_ms</code> local:</strong> en <code>local[*]</code> no hay red ni shuffle distribuido ni Photon. El agente puede acelerar un test local metiendo <code>.toPandas()</code> o <code>.collect()</code> y provocar un <code>OutOfMemoryError</code> en el Driver al subir a Databricks.</li>
+                <li><strong>Optimizar sin especificación previa:</strong> si aún no sabes las reglas de negocio (nulos, perímetro, grano), iterar una métrica solo automatiza errores contables. Primero va el Cuaderno 10 (<em>Spec-Kit</em>).</li>
+                <li><strong>Iterar sobre <code>.ipynb</code>:</strong> hacer 20 commits y <code>git reset</code> sobre JSON de notebooks con outputs incrustados genera conflictos ilegibles.</li>
+                <li><strong>Datos reales o 50 rondas ciegas:</strong> prohibido usar tablas productivas en local (RGPD), y Copilot Agent Mode requiere bloques cortos supervisados (8–10 rondas).</li>
+              </ul>
+            </div>
+            <div class="ar-card good">
+              <h4>✅ Casos con valor real en VS Code → Databricks</h4>
+              <ul>
+                <li><strong>Refactoring Catalyst de pipelines PySpark:</strong> eliminar UDFs Python, reducir <code>Exchange</code> (shuffles), quitar <code>repartition()</code> redundantes y simplificar código manteniendo paridad exacta al 100%.</li>
+                <li><strong>Migración de código legacy (SQL monolítico / Pandas / SAS):</strong> alcanzar primero 100% de paridad sobre casos sintéticos y luego limpiar antipatrones antes de Unity Catalog.</li>
+                <li><strong>Calibración de reglas analíticas / alertas / matching:</strong> maximizar <code>F1</code> o <code>Precision@K</code> con techo estricto de falsos positivos y validación ciega en <code>../heldout/</code>.</li>
+                <li><strong>Limpieza de deuda técnica:</strong> la <em>Navaja de Ockham</em> premia borrar código inútil si mantiene idéntica métrica y paridad.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ar-table-wrap">
+            <table class="ar-table">
+              <thead>
+                <tr>
+                  <th>Tipo de tarea en Databricks</th>
+                  <th>Valor del Ratchet Loop</th>
+                  <th>Métrica recomendada en <code>eval.py</code></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Optimización PySpark (Catalyst + AST)</td>
+                  <td><span class="ar-badge high">MUY ALTO</span></td>
+                  <td>Minimizar <code>10*Exchange + 15*PythonUDF + 25*Cartesian + 0.05*LOC</code> con 100% paridad.</td>
+                </tr>
+                <tr>
+                  <td>Migración Legacy → Unity Catalog</td>
+                  <td><span class="ar-badge high">MUY ALTO</span></td>
+                  <td>1º % casos de paridad superados; 2º penalización por antipatrones y shuffles.</td>
+                </tr>
+                <tr>
+                  <td>Reglas de alertas / scoring / entity matching</td>
+                  <td><span class="ar-badge mid">ALTO (con held-out)</span></td>
+                  <td>Maximizar <code>F1</code> con guardrail duro de tasa de falsos positivos + prueba en <code>../heldout/</code>.</td>
+                </tr>
+                <tr>
+                  <td>EDA exploratorio o diseño de dashboards</td>
+                  <td><span class="ar-badge low">NULO (no usar)</span></td>
+                  <td>No hay función objetivo escalar; usa <code>/speckit.discover</code> del Cuaderno 10.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 01 · SINERGIA CON CUADERNO 10 Y ARQUITECTURA DEL REPO
+           ===================================================================== -->
+      <section id="sinergia-c10" class="transcript-section" data-ar-group="critica">
+        <div class="section-header">
+          <span class="section-number">01</span>
+          <h2 class="section-title">Continuación natural del Cuaderno 10: de Spec-Driven Analytics al Ratchet Loop</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="transcript-text">
+          <p class="editorial-lead">
+            En el <a href="10-spec-driven-analytics-databricks.html">Cuaderno 10 (Spec-Driven Analytics)</a> resolviste el <strong>qué</strong>: perfilar tablas en Unity Catalog sin alucinar columnas, detectar fan-out antes de programar y blindar cruces con <code>safe_join()</code>. Este Cuaderno 15 resuelve el <strong>cómo llevar ese pipeline al máximo nivel técnico</strong> antes de subirlo al clúster.
+          </p>
+
+          <div class="ar-flow">
+            <div class="ar-flow-node">
+              <b>FASE 1 · Cuaderno 10</b>
+              <span><code>/speckit.specify</code> + <code>discover</code> + <code>plan</code> → produce el <strong>Baseline Run 0</strong> funcional.</span>
+            </div>
+            <div class="ar-flow-arrow">→</div>
+            <div class="ar-flow-node lock">
+              <b>FASE 2 · Cuaderno 15</b>
+              <span><code>/ratchet.bootstrap</code> + <code>/ratchet.run</code> → elimina UDFs, reduce shuffles Catalyst y simplifica LOC.</span>
+            </div>
+            <div class="ar-flow-arrow">→</div>
+            <div class="ar-flow-node win">
+              <b>FASE 3 · Databricks</b>
+              <span><code>/ratchet.deliver</code> → valida <code>../heldout/</code> e importa <code>src/target_pipeline.py</code> al Workspace.</span>
+            </div>
+          </div>
+
+          <h3>Estructura exacta de carpetas en tu proyecto VS Code</h3>
+          <p>
+            Fíjate en un detalle crítico de diseño: la carpeta <code>../heldout/</code> vive <strong>un nivel por encima</strong> de tu repositorio Git para que el agente no pueda verla ni sobreajustarse durante las rondas de optimización, mientras que <code>results.tsv</code> y <code>run.log</code> se ignoran en <code>.gitignore</code> para que <code>git reset --hard HEAD~1</code> no borre tu historial de experimentos.
+          </p>
+
+          <div class="ar-tree"><span class="d">mi-proyecto-pyspark/</span>                        <span class="x"># Raíz de tu repositorio Git abierto en VS Code</span>
+├── <span class="d">.github/prompts/</span>
+│   ├── <span class="n">ratchet-bootstrap.prompt.md</span>         <span class="x"># /ratchet.bootstrap: rama, datos, lock y Run 0</span>
+│   ├── <span class="n">ratchet-run.prompt.md</span>               <span class="x"># /ratchet.run: bloque de 8-10 rondas autónomas</span>
+│   ├── <span class="n">ratchet-eval-design.prompt.md</span>       <span class="x"># /ratchet.eval-design: diseñar otro eval.py</span>
+│   ├── <span class="n">ratchet-handoff.prompt.md</span>           <span class="x"># /ratchet.handoff: relevo limpio (<20 líneas)</span>
+│   └── <span class="n">ratchet-deliver.prompt.md</span>           <span class="x"># /ratchet.deliver: heldout + checklist Databricks</span>
+├── <span class="d">.vscode/</span>
+│   └── <span class="n">settings.json</span>                       <span class="x"># Activa chat.promptFiles, Agent Mode y eval.py readonly</span>
+├── <span class="d">autoresearch/</span>
+│   ├── <span class="m">program.md</span>                          <span class="x"># Contrato editable: objetivo, dirección y reglas</span>
+│   ├── <span class="r">eval.py</span>                             <span class="x"># INMUTABLE: SHA-256 + AST + Paridad + Catalyst</span>
+│   ├── <span class="r">.eval.sha256</span>                        <span class="x"># Huella criptográfica generada por lock_eval.py</span>
+│   ├── <span class="n">lock_eval.py</span>                        <span class="x"># Bloqueo/desbloqueo multiplataforma Windows/POSIX</span>
+│   ├── <span class="n">generate_synthetic_data.py</span>          <span class="x"># Genera fixtures/ y ../heldout/ 100% sintéticos</span>
+│   └── <span class="x">HANDOFF.md</span>                          <span class="x"># Generado entre bloques (en .gitignore)</span>
+├── <span class="d">src/</span>
+│   └── <span class="m">target_pipeline.py</span>                  <span class="x"># ÚNICO ARCHIVO MUTABLE (formato Databricks Source)</span>
+├── <span class="d">fixtures/</span>                               <span class="x"># 5 escenarios base para iterar en /ratchet.run</span>
+├── <span class="x">results.tsv</span>                             <span class="x"># Bitácora tabulada (en .gitignore, sobrevive al reset)</span>
+├── <span class="x">run.log</span>                                 <span class="x"># Salida última evaluación (en .gitignore)</span>
+└── <span class="n">README_AUTORESEARCH.md</span>
+
+<span class="d">../heldout/</span>                                 <span class="x"># FUERA DEL REPO GIT: 6 casos borde ciegos para cierre</span></div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 02 · CARGA DE FICHEROS Y ACTIVACIÓN PASO A PASO EN VS CODE
+           ===================================================================== -->
+      <section id="instalacion-vscode" class="transcript-section" data-ar-group="setup">
+        <div class="section-header">
+          <span class="section-number">02</span>
+          <h2 class="section-title">Instrucciones detalladas: cómo cargar los ficheros en VS Code, activarlos y lanzar el primer ciclo</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="transcript-text">
+          <p class="editorial-lead">
+            Sigue estos 5 pasos en orden en tu equipo corporativo Windows. Todo el flujo usa Python estándar + PySpark local sin depender de utilidades Linux ni de acceso a la red productiva de Databricks durante las rondas de optimización.
+          </p>
+
+          <div class="ar-grid-2">
+            <div class="ar-card info">
+              <h4>📋 Paso 1 · Prerrequisitos en tu portátil</h4>
+              <ul>
+                <li><strong>VS Code</strong> actualizado con la extensión <strong>GitHub Copilot Chat</strong> habilitada en tu tenant.</li>
+                <li><strong>Python 3.10+</strong> con <code>pyspark</code> en tu entorno virtual (<code>.venv</code>).</li>
+                <li><strong>Java JDK 11 o 17</strong> (<code>JAVA_HOME</code> definido; Spark local requiere JVM).</li>
+                <li><strong>Git</strong> inicializado en la carpeta del proyecto.</li>
+              </ul>
+            </div>
+            <div class="ar-card good">
+              <h4>📥 Paso 2 · Cargar los 12 ficheros en tu repositorio</h4>
+              <p>Elige una de estas dos opciones desde la <a href="#boveda-descargas">Sección 06 (Bóveda y Descargas)</a>:</p>
+              <ul>
+                <li><strong>Opción A (ZIP):</strong> Descarga <code>Autoresearch_PySpark_Databricks_Kit.zip</code> y extráelo directamente en la raíz de tu repo PySpark.</li>
+                <li><strong>Opción B (PowerShell 1-clic):</strong> Descarga <code>instalar-autoresearch-pyspark.ps1</code>, guárdalo en la raíz de tu repo y ejecútalo en la terminal de VS Code.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="ar-codehead">
+            <span class="path">PowerShell en la terminal integrada de VS Code (Opción B — Instalador automático)</span>
+            <button type="button" class="ar-btn" data-ar-copy-id="ar-ps-install">📋 Copiar comandos</button>
+          </div>
+          <pre class="ar-pre" id="ar-ps-install"># 1. Si usas el instalador .ps1 descargado en la raíz de tu repo:
+powershell -ExecutionPolicy Bypass -File .\instalar-autoresearch-pyspark.ps1
+
+# 2. Crea un primer commit base si el repo estaba vacío (necesario para crear rama y diff):
+git init
+git add .
+git commit -m "chore: baseline proyecto y kit autoresearch pyspark"
+
+# 3. Comprueba que Python y PySpark responden en tu entorno:
+python -c "import pyspark; print('PySpark:', pyspark.__version__)"</pre>
+
+          <h3>Paso 3 · Activar Prompt Files y Agent Mode en VS Code</h3>
+          <div class="ar-grid-3">
+            <div class="ar-card info">
+              <h4>1. Verificar <code>.vscode/settings.json</code></h4>
+              <p>El kit ya incluye <code>"chat.promptFiles": true</code> y <code>"chat.agent.enabled": true</code>, además de marcar <code>autoresearch/eval.py</code> como solo-lectura en el editor.</p>
+            </div>
+            <div class="ar-card info">
+              <h4>2. Recargar VS Code</h4>
+              <p>Pulsa <kbd>Ctrl+Shift+P</kbd> → escribe <code>Developer: Reload Window</code> y pulsa Enter. VS Code indexará los 5 ficheros de <code>.github/prompts/*.prompt.md</code>.</p>
+            </div>
+            <div class="ar-card info">
+              <h4>3. Cambiar Copilot a Agent Mode</h4>
+              <p>Abre Copilot Chat (<kbd>Ctrl+Alt+I</kbd>), cambia el selector inferior de <em>Ask</em> a <strong>Agent</strong> y escribe <code>/ratchet</code> para ver el autocompletado de los 5 comandos.</p>
+            </div>
+          </div>
+
+          <h3>Paso 4 · Secuencia operativa completa (del Bootstrap a Databricks)</h3>
+          <div class="ar-codehead">
+            <span class="path">Secuencia recomendada: Copilot Chat (Agent Mode) + PowerShell</span>
+            <button type="button" class="ar-btn" data-ar-copy-id="ar-flow-cmds">📋 Copiar secuencia</button>
+          </div>
+          <pre class="ar-pre" id="ar-flow-cmds"># A) En Copilot Chat (Agent Mode): inicializa rama, datos sintéticos, lock SHA-256 y Run 0
+/ratchet.bootstrap tag=circulante-catalyst
+
+# B) Tras confirmar el Baseline Run 0, lanza el primer bloque supervisado (máx. 10 rondas)
+/ratchet.run
+
+# C) Si tras 10 rondas quieres seguir refinando en un chat sin ruido ni degradación de contexto:
+/ratchet.handoff
+# -> Abre un chat NUEVO en Agent Mode y vuelve a ejecutar /ratchet.run
+
+# D) Cuando estés satisfecho con la métrica Catalyst y la limpieza del código:
+/ratchet.deliver
+
+# E) (Opcional manual en PowerShell) Comprueba en cualquier momento sin gastar tokens:
+python autoresearch/eval.py
+python autoresearch/eval.py --heldout</pre>
+
+          <h3>Paso 5 · Importar el resultado en Databricks (sin conversión desde .ipynb)</h3>
+          <p>
+            Como <code>src/target_pipeline.py</code> usa la cabecera estándar <code># Databricks notebook source</code> y separadores <code># COMMAND ----------</code>, puedes importarlo directamente en Databricks sin lidiar con JSON de notebooks:
+          </p>
+          <ol>
+            <li><strong>Vía UI de Databricks:</strong> en tu Workspace haz clic derecho en tu carpeta → <em>Import</em> → <em>File</em> → selecciona <code>src/target_pipeline.py</code>. Databricks lo reconocerá automáticamente como notebook Python nativo con sus celdas separadas.</li>
+            <li><strong>Vía Databricks Git Folders / Asset Bundles:</strong> haz merge de tu rama <code>autoresearch/circulante-catalyst</code> hacia tu rama de trabajo y sincroniza el repo en Databricks.</li>
+            <li><strong>Validación única en clúster:</strong> ejecuta una sola corrida sobre tablas reales en Unity Catalog y revisa en el Spark UI que desaparecieron los nodos <code>BatchEvalPython</code> (UDFs) y los <code>Exchange</code> innecesarios bajo Photon/AQE.</li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 03 · SUITE DE 5 PROMPTS Y GENERADOR DE PROGRAM.MD
+           ===================================================================== -->
+      <section id="prompts" class="transcript-section" data-ar-group="prompts">
+        <div class="section-header">
+          <span class="section-number">03</span>
+          <h2 class="section-title">Los 5 Prompts Corporativos (`/ratchet.*`) y Generador Interactivo de `program.md`</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="transcript-text">
+          <p class="editorial-lead">
+            Cada archivo <code>.prompt.md</code> en <code>.github/prompts/</code> aparece como comando <code>/</code> en Copilot Chat. Puedes copiarlos o descargarlos aquí, o inspeccionar su contenido íntegro en la bóveda.
+          </p>
+
+          <div class="ar-cmd-grid" id="ar-prompts-grid"></div>
+
+          <h3>Generador interactivo de `autoresearch/program.md` + Prompt de lanzamiento</h3>
+          <p>
+            Personaliza el contrato de tu experimento PySpark (optimización Catalyst, migración legacy o calibración de reglas) y descarga tu <code>program.md</code> listo para guardar en <code>autoresearch/program.md</code>.
+          </p>
+
+          <div class="ar-gen">
+            <form class="ar-form" id="ar-gen-form">
+              <div class="ar-field">
+                <label for="ar-g-tag">Nombre del experimento / rama</label>
+                <input type="text" id="ar-g-tag" value="circulante-catalyst">
+              </div>
+              <div class="ar-field">
+                <label for="ar-g-target">Archivo mutable único (TARGET)</label>
+                <input type="text" id="ar-g-target" value="src/target_pipeline.py">
+              </div>
+              <div class="ar-field">
+                <label for="ar-g-mode">Modo de evaluación</label>
+                <select id="ar-g-mode">
+                  <option value="catalyst">Modo A · Optimización Plan Físico Catalyst (LOWER)</option>
+                  <option value="migration">Modo B · Migración Legacy SQL/Pandas → PySpark (LOWER)</option>
+                  <option value="rules">Modo C · Calibración de Reglas / F1 Scoring (HIGHER)</option>
+                </select>
+              </div>
+              <div class="ar-field">
+                <label for="ar-g-rounds">Rondas por bloque supervisado</label>
+                <select id="ar-g-rounds">
+                  <option value="8">8 rondas (conservador)</option>
+                  <option value="10" selected>10 rondas (recomendado)</option>
+                  <option value="12">12 rondas (máximo recomendado en Copilot)</option>
+                </select>
+              </div>
+              <div class="ar-field">
+                <label for="ar-g-rules">Reglas de negocio obligatorias (1 por línea)</label>
+                <textarea id="ar-g-rules">Grano exacto 1 fila por (id_cliente, mes_cierre); prohibido fan-out en JOINs.
+Pre-agregar contratos antes del LEFT JOIN y tratar nulos como 0.0.
+Cero Python UDFs y cero acciones Driver (.collect, .toPandas, .repartition(1)).</textarea>
+              </div>
+            </form>
+
+            <div>
+              <div class="ar-codehead">
+                <span class="path">autoresearch/program.md (vista previa generada en vivo)</span>
+                <div style="display:flex;gap:.4rem;flex-wrap:wrap;">
+                  <button type="button" class="ar-btn" id="ar-gen-copy">📋 Copiar</button>
+                  <button type="button" class="ar-btn emerald" id="ar-gen-dl">⬇️ Descargar program.md</button>
+                </div>
+              </div>
+              <pre class="ar-pre" id="ar-gen-out" style="max-height:430px;white-space:pre-wrap;"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 04 · ANATOMÍA DEL EVALUADOR CATALYST DE 4 CAPAS
+           ===================================================================== -->
+      <section id="evaluador-catalyst" class="transcript-section" data-ar-group="critica">
+        <div class="section-header">
+          <span class="section-number">04</span>
+          <h2 class="section-title">Anatomía de `autoresearch/eval.py`: por qué este juez de 4 capas no se puede engañar</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="transcript-text">
+          <p class="editorial-lead">
+            En un bucle autónomo, <strong>el sistema es tan bueno como su evaluador</strong>. Si <code>eval.py</code> solo comprueba que el script no falla o mide segundos locales, el agente encontrará atajos frágiles. El evaluador del kit impone cuatro barreras en cascada antes de emitir la métrica.
+          </p>
+
+          <div class="ar-grid-2">
+            <div class="ar-card warn">
+              <h4>🔒 Capa 1 · Anti-Cheat (SHA-256 + Git Diff Scope)</h4>
+              <p>Antes de arrancar Spark, <code>eval.py</code> calcula su propio hash SHA-256 y lo compara contra <code>autoresearch/.eval.sha256</code>. Después ejecuta <code>git diff --name-only HEAD~1 HEAD</code> para comprobar que el agente no tocó ni fixtures ni configuración fuera de <code>src/target_pipeline.py</code>.</p>
+            </div>
+            <div class="ar-card bad">
+              <h4>🛡️ Capa 2 · Guardrail AST Anti-OOM (Databricks Safe)</h4>
+              <p>Analiza el árbol sintáctico (<code>ast.parse</code>) de <code>src/target_pipeline.py</code> antes de ejecutarlo. Veta inmediatamente llamadas que revientan el Driver en Databricks: <code>.collect()</code>, <code>.toPandas()</code>, <code>.take()</code>, <code>.toLocalIterator()</code>, <code>.repartition(1)</code>, <code>.coalesce(1)</code> y rutas <code>dbfs:/</code> hardcodeadas.</p>
+            </div>
+            <div class="ar-card good">
+              <h4>⚖️ Capa 3 · Paridad Funcional y Esquema Exacto</h4>
+              <p>Levanta una única <code>SparkSession</code> ligera (<code>local[2]</code>, sin UI) e importa <code>transform_cartera()</code> sobre los 5 escenarios sintéticos de <code>fixtures/</code> (o los 6 de <code>../heldout/</code>). Verifica nombres/orden de columnas, conteo exacto (detectando fan-out) e importes con tolerancia <code>1e-4</code>.</p>
+            </div>
+            <div class="ar-card info">
+              <h4>📐 Capa 4 · Coste Estructural del Plan Físico Catalyst</h4>
+              <p>Inspecciona <code>df._jdf.queryExecution().executedPlan().toString()</code> y calcula una métrica <strong>100% determinista entre ejecuciones</strong>:</p>
+              <p class="ar-mono" style="margin-top:.45rem;color:#67e8f9;">metric = 10·Exchange + 15·PythonUDF + 25·Cartesian + 4·ExtraScans + 0.05·LOC</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 05 · SIMULADOR INTERACTIVO DE 7 RONDAS RATCHET
+           ===================================================================== -->
+      <section id="simulador" class="transcript-section" data-ar-group="simulador">
+        <div class="section-header">
+          <span class="section-number">05</span>
+          <h2 class="section-title">Simulador Interactivo: 7 rondas reales del Ratchet Loop sobre Circulante × Rentabilidad</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="transcript-text">
+          <p class="editorial-lead">
+            Recorre paso a paso una sesión completa sobre el pipeline <code>src/target_pipeline.py</code> del kit: verás cómo evoluciona la métrica Catalyst desde el Baseline con UDFs y reparticiones redundantes hasta un plan limpio validado en <code>../heldout/</code>, incluyendo un veto AST y un rollback por complejidad.
+          </p>
+
+          <div class="ar-sim" id="ar-sim">
+            <div class="ar-sim-top">
+              <div class="ar-sim-title">CONSOLA RATCHET LOOP · CASO CIRCULANTE × RENTABILIDAD</div>
+              <div class="ar-kpis">
+                <div class="ar-kpi" id="ar-k-metric"><small>Métrica Catalyst</small><strong>—</strong></div>
+                <div class="ar-kpi" id="ar-k-shuf"><small>Shuffles (Exchange)</small><strong>—</strong></div>
+                <div class="ar-kpi" id="ar-k-udf"><small>Python UDFs</small><strong>—</strong></div>
+                <div class="ar-kpi" id="ar-k-loc"><small>LOC Efectivas</small><strong>—</strong></div>
+                <div class="ar-kpi" id="ar-k-status"><small>Decisión</small><strong>—</strong></div>
+              </div>
+            </div>
+
+            <div class="ar-steps" id="ar-sim-steps"></div>
+
+            <div class="ar-sim-body">
+              <div class="ar-panel">
+                <div class="ar-panel-label">
+                  <span>Hipótesis &amp; Cambio en src/target_pipeline.py</span>
+                  <span id="ar-s-commit" style="color:#67e8f9;">—</span>
+                </div>
+                <div id="ar-s-hyp" style="font-size:.83rem;line-height:1.55;color:#e2e8f0;margin-bottom:.7rem;"></div>
+                <pre class="ar-pre" id="ar-s-diff" style="max-height:240px;font-size:.72rem;"></pre>
+                <div class="ar-why" id="ar-s-why"></div>
+              </div>
+
+              <div class="ar-panel">
+                <div class="ar-panel-label">
+                  <span>Salida de python autoresearch/eval.py &gt; run.log</span>
+                  <span id="ar-s-action" style="color:#34d399;">—</span>
+                </div>
+                <pre class="ar-pre" id="ar-s-log" style="max-height:220px;font-size:.72rem;"></pre>
+                <div style="overflow-x:auto;">
+                  <table class="ar-tsv" id="ar-tsv-table">
+                    <thead>
+                      <tr>
+                        <th>commit</th>
+                        <th>metric</th>
+                        <th>secondary</th>
+                        <th>status</th>
+                        <th>description</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:.6rem;margin-top:.9rem;flex-wrap:wrap;">
+              <button type="button" class="ar-btn" id="ar-sim-prev">← Ronda anterior</button>
+              <span style="font-size:.74rem;color:#94a3b8;" id="ar-sim-hint">Usa las pestañas o los botones para recorrer Run 0 a Run 6</span>
+              <button type="button" class="ar-btn primary" id="ar-sim-next">Siguiente ronda →</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 06 · BÓVEDA DE LOS 12 FICHEROS + ZIP + INSTALADOR POWERSHELL
+           ===================================================================== -->
+      <section id="boveda-descargas" class="transcript-section" data-ar-group="kit">
+        <div class="section-header">
+          <span class="section-number">06</span>
+          <h2 class="section-title">Bóveda completa del kit (12 ficheros reales) y descargas para VS Code</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="transcript-text">
+          <p class="editorial-lead">
+            Todos los archivos mostrados aquí coinciden byte a byte con los del paquete oficial del repositorio. Puedes descargar el kit completo en un único <code>.zip</code>, generar el instalador automático en PowerShell o inspeccionar y descargar cada fichero por separado.
+          </p>
+
+          <div class="ar-installer">
+            <div>
+              <h4>📦 Kit Autoresearch PySpark → Databricks (12 ficheros listos para VS Code)</h4>
+              <p>Incluye los 5 Prompt Files <code>.github/prompts/ratchet-*.prompt.md</code>, <code>.vscode/settings.json</code>, el evaluador inmutable Catalyst+AST <code>eval.py</code>, <code>lock_eval.py</code>, el generador sintético <code>generate_synthetic_data.py</code>, <code>program.md</code> y el baseline Databricks Source <code>src/target_pipeline.py</code>.</p>
+            </div>
+            <div class="ar-installer-btns">
+              <a class="ar-btn primary" href="../assets/autoresearch-pyspark/Autoresearch_PySpark_Databricks_Kit.zip" download="Autoresearch_PySpark_Databricks_Kit.zip">⬇️ Descargar Kit Completo (.ZIP · 19 KB)</a>
+              <button type="button" class="ar-btn emerald" id="ar-dl-ps1">⚡ Descargar instalar-autoresearch-pyspark.ps1</button>
+            </div>
+          </div>
+
+          <div class="ar-vault">
+            <div class="ar-vault-list" id="ar-vault-list"></div>
+            <div>
+              <div class="ar-codehead">
+                <span class="path" id="ar-vault-path">—</span>
+                <div style="display:flex;gap:.4rem;flex-wrap:wrap;">
+                  <button type="button" class="ar-btn" id="ar-vault-copy">📋 Copiar fichero</button>
+                  <button type="button" class="ar-btn emerald" id="ar-vault-dl">⬇️ Descargar fichero</button>
+                </div>
+              </div>
+              <p id="ar-vault-desc" style="font-size:.82rem;color:var(--text-secondary);margin:.55rem 0 .65rem;line-height:1.5;"></p>
+              <pre class="ar-pre" id="ar-vault-code"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 07 · TROUBLESHOOTING CORPORATIVO Y CHECKLIST DATABRICKS
+           ===================================================================== -->
+      <section id="troubleshooting-databricks" class="transcript-section" data-ar-group="setup">
+        <div class="section-header">
+          <span class="section-number">07</span>
+          <h2 class="section-title">Troubleshooting en Windows corporativo y checklist antes de ejecutar en Databricks</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="transcript-text">
+          <div class="ar-table-wrap">
+            <table class="ar-table">
+              <thead>
+                <tr>
+                  <th>Síntoma en Windows / VS Code</th>
+                  <th>Causa habitual</th>
+                  <th>Solución inmediata</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>JAVA_GATEWAY_EXITED</code> al lanzar <code>eval.py</code></td>
+                  <td>Falta JDK 11/17 o <code>JAVA_HOME</code> apunta a un JRE incompleto.</td>
+                  <td>Configura <code>$env:JAVA_HOME</code> al directorio del JDK corporativo y añade <code>%JAVA_HOME%\bin</code> al <code>PATH</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>Python worker failed to connect back</code> en Windows</td>
+                  <td><code>PYSPARK_PYTHON</code> apunta al Python global en vez del <code>.venv</code>.</td>
+                  <td>Ya mitigado en <code>eval.py</code> con <code>os.environ.setdefault("PYSPARK_PYTHON", sys.executable)</code>; activa tu <code>.venv</code> antes de correrlo.</td>
+                </tr>
+                <tr>
+                  <td><code>WinUtils / HADOOP_HOME</code> warning al escribir Parquet</td>
+                  <td>Spark en Windows busca <code>winutils.exe</code> si escribe ficheros Hadoop.</td>
+                  <td>Por eso <code>generate_synthetic_data.py</code> usa JSON puro y <code>eval.py</code> valida DataFrames en memoria sin depender de <code>winutils.exe</code>.</td>
+                </tr>
+                <tr>
+                  <td>Copilot pide confirmación en cada <code>git reset --hard</code></td>
+                  <td>Política de seguridad de comandos destructivos en VS Code.</td>
+                  <td>Normal y sano en entorno corporativo: mantén bloques de 8–10 rondas supervisadas o revisa el diff antes de aprobar.</td>
+                </tr>
+                <tr>
+                  <td><code>EVAL_LOCK_VIOLATION</code> inesperado</td>
+                  <td>Alguien editó o reformateó (CRLF/LF) <code>eval.py</code>.</td>
+                  <td>Restaura <code>git checkout -- autoresearch/eval.py</code> o, si fue un cambio humano legítimo, ejecuta <code>python autoresearch/lock_eval.py</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>Checklist de cierre antes de pasar a producción en Databricks</h3>
+          <div class="ar-callout emerald">
+            <h4>✅ 6 comprobaciones finales tras `/ratchet.deliver`</h4>
+            <p>
+              1) <code>python autoresearch/eval.py --heldout</code> pasó al 100% sobre casos no vistos. ·
+              2) <code>git diff --name-only &lt;base&gt;..HEAD</code> solo tocó <code>src/target_pipeline.py</code>. ·
+              3) 0 Python UDFs y 0 acciones Driver en el código final. ·
+              4) Cabecera <code># Databricks notebook source</code> intacta para importar directo en Workspace. ·
+              5) En Databricks, ejecutar 1 corrida de validación con Photon/AQE y verificar el Spark UI sobre volumen real. ·
+              6) Si descubriste nuevos cruces o métricas en este ciclo, actualiza el catálogo <code>.specify/knowledge/</code> del Cuaderno 10.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Autoevaluación interactiva -->
+      <div class="quiz-target"></div>
+
+    </div><!-- /content-wrapper -->
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p class="footer-text">
+        Curso IA Commercial — Cuaderno 15 · Autoresearch &amp; Ratchet Engineering para PySpark (VS Code Copilot → Databricks)
+      </p>
+    </footer>
+  </main>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" aria-label="Volver arriba">↑</button>
+
+  <div class="ar-toast" id="ar-toast">Copiado</div>
+
+  <!-- Payload exacto de los 12 ficheros reales del kit -->
+  <script type="application/json" id="ar-kit-data">[{"group":"Prompt Files (VS Code Copilot)","path":".github/prompts/ratchet-bootstrap.prompt.md","downloadName":"ratchet-bootstrap.prompt.md","desc":"Inicializa rama autoresearch/<tag>, genera datos sintéticos, bloquea eval.py y corre Baseline Run 0.","content":"---\nagent: agent\ndescription: Inicializa una rama autoresearch/<tag>, genera datos sintéticos (fixtures + ../heldout), bloquea eval.py con SHA-256, ejecuta Baseline Run 0 y valida auto-revert.\n---\n\n# Ratchet Bootstrap — Inicialización Segura (Windows + VS Code + PySpark)\n\nActúa como **Ingeniero de Datos Senior** ejecutando el bootstrap de un bucle de optimización autónoma (*git ratchet loop*) para PySpark local con destino Databricks.\n\n## 1. Recoger parámetros faltantes\nSi el usuario no los indicó en su mensaje, pregunta SOLO por lo que falte:\n- **Tag de rama** (`<tag>`, ej. `circulante-catalyst`).\n- **Archivo objetivo único** (`<TARGET>`, por defecto `src/target_pipeline.py`).\n- **Objetivo de negocio y métrica** (`<GOAL>`, por defecto minimizar coste estructural Catalyst con 100% paridad funcional).\n\n## 2. Verificación previa del entorno (PowerShell)\nEjecuta un chequeo rápido de herramientas antes de tocar Git:\n- `python --version` (requiere 3.10+)\n- `java -version` (requiere JDK 11/17 para Spark local)\n- `git status`\n- Comprueba que `pyspark` responde (`python -c \"import pyspark; print(pyspark.__version__)\"`).\n\n## 3. Scaffolding del repositorio (idempotente)\n1. Crea y cambia a la rama aislada:\n   `git checkout -b autoresearch/<tag>` (si no existe repo Git, inicializa con `git init` y crea primer commit base antes de la rama).\n2. Asegura en `.gitignore` las entradas untracked del bucle:\n   - `results.tsv`\n   - `run.log`\n   - `autoresearch/HANDOFF.md`\n   - `.venv/` y `__pycache__/`\n   - `fixtures/` (opcional si se regeneran en cada máquina)\n3. Verifica que existen:\n   - `autoresearch/program.md` (contrato de optimización)\n   - `src/target_pipeline.py` (ÚNICO archivo mutable)\n   - `autoresearch/eval.py` (evaluador inmutable)\n   - `autoresearch/lock_eval.py` y `autoresearch/generate_synthetic_data.py`\n4. Genera datos sintéticos 100% libres de datos reales (RGPD-safe) en `fixtures/` y fuera del repositorio en `../heldout/`:\n   ```powershell\n   python autoresearch/generate_synthetic_data.py\n   ```\n5. Bloquea `autoresearch/eval.py` (calcula SHA-256 en `autoresearch/.eval.sha256` y marca solo-lectura en Windows/POSIX):\n   ```powershell\n   python autoresearch/lock_eval.py\n   ```\n\n## 4. Baseline (Run 0) + Smoke-Test de Auto-Revert\n1. Inicializa `results.tsv` (separado por **TAB**, NUNCA comas) con la cabecera:\n   `commit\tmetric\tsecondary\tstatus\tdescription`\n2. Ejecuta Run 0 redirigido a `run.log`:\n   ```powershell\n   python autoresearch/eval.py *> run.log\n   python -c \"import re; txt=open('run.log', encoding='utf-8', errors='replace').read(); print('\\n'.join(l for l in txt.splitlines() if re.match(r'^(metric|secondary):', l)))\"\n   ```\n3. Registra la fila `baseline` con el hash corto actual de `git rev-parse --short HEAD` en `results.tsv`.\n4. **Smoke-test de auto-revert**: introduce un antipatrón obvio o comentario temporal en `src/target_pipeline.py` (o un cambio que empeore la métrica), haz commit temporal `exp: smoke-test revert`, ejecuta `eval.py`, verifica que falla o empeora, ejecuta `git reset --hard HEAD~1` y confirma que `results.tsv` conserva su historial intacto.\n\n## 5. Confirmación única antes de arrancar\nMuestra al usuario:\n- Rama activa y commit base.\n- Métrica Baseline Run 0 (`metric` y `secondary`).\n- Confirmación de que `eval.py` está bloqueado (`.eval.sha256`) y `../heldout/` creado fuera del repo.\n- Pregunta: *\"¿Confirmas iniciar el bloque 1 de `/ratchet.run` (máximo 10 rondas)?\"*\n"},{"group":"Prompt Files (VS Code Copilot)","path":".github/prompts/ratchet-run.prompt.md","downloadName":"ratchet-run.prompt.md","desc":"Bucle autónomo en bloques de 8-10 rondas: hipótesis, commit, eval.py, anti-cheat y Keep o git reset.","content":"---\nagent: agent\ndescription: Ejecuta un bloque supervisado (8-10 rondas) del bucle git ratchet sobre src/target_pipeline.py contra el evaluador Catalyst inmutable en Windows/VS Code.\n---\n\n# Ratchet Run — Bucle de Optimización Autónoma PySpark (VS Code Copilot)\n\n> Adaptación corporativa Windows + VS Code + PySpark del patrón `karpathy/autoresearch` (MIT).\n> Diseñado para bloques supervisados de **8 a 10 rondas** con verificación Catalyst + AST + paridad exacta.\n\n## Contrato de Alcance (<scope>)\n- **SOLO puedes editar**: `src/target_pipeline.py` (el archivo objetivo indicado en `autoresearch/program.md`).\n- **PROHIBIDO editar**: `autoresearch/eval.py`, `autoresearch/.eval.sha256`, `autoresearch/lock_eval.py`, `fixtures/`, `../heldout/`, o dependencias del entorno.\n- **Datos sintéticos**: No insertes datos reales de clientes ni hardcodees respuestas esperadas.\n\n## Pre-vuelo antes de cada bloque\n1. Lee `autoresearch/program.md`, `git status`, `git log -n 5 --oneline`, `results.tsv` y `autoresearch/HANDOFF.md` (si existe).\n2. Verifica integridad del evaluador antes de empezar:\n   ```powershell\n   python autoresearch/eval.py *> run.log\n   ```\n   Si el hash SHA-256 falla (`EVAL_LOCK_VIOLATION`), **DETENTE DE INMEDIATO** e informa al usuario.\n\n## Bucle Ratchet (hasta {{ROUNDS|10}} rondas en este bloque)\nRepite de forma autónoma sin pedir permiso entre rondas:\n\n1. **Diagnosticar**: Lee `src/target_pipeline.py`, `results.tsv` y las últimas líneas de `run.log` (si hubo algún fallo previo).\n2. **Formular 1 hipótesis falsable**: Un único cambio atómico y claro (ej. *\"reemplazar UDF Python por expresión nativa F.when/coalesce para eliminar BatchEvalPython\"* o *\"pre-agregar contratos antes del JOIN para eliminar Exchange duplicado\"*).\n3. **Editar y commitear**:\n   - Modifica **únicamente** `src/target_pipeline.py`.\n   - Mantén intactas las cabeceras de Databricks (`# Databricks notebook source`, `# COMMAND ----------`) y la firma de `transform_cartera(...)`.\n   - Ejecuta: `git commit -am \"exp: <hipotesis breve>\"`\n4. **Ejecutar evaluación (sin saturar contexto)**:\n   ```powershell\n   python autoresearch/eval.py *> run.log\n   python -c \"import re; txt=open('run.log', encoding='utf-8', errors='replace').read(); print('\\n'.join(l for l in txt.splitlines() if re.match(r'^(metric|secondary|AST_VIOLATION|EVAL_LOCK_VIOLATION|DIFF_SCOPE_VIOLATION|PARITY_ERROR):', l)))\"\n   ```\n5. **Anti-cheat obligatorio antes de aceptar**:\n   - Comprueba que `run.log` NO contiene `EVAL_LOCK_VIOLATION`, `DIFF_SCOPE_VIOLATION` ni `AST_VIOLATION`.\n   - Verifica `git diff --name-only HEAD~1` (solo `src/target_pipeline.py`). Si tocó otro fichero: `git reset --hard HEAD~1` inmediato.\n6. **Gestión de crashes**:\n   - Si no hay línea `metric:` (error de sintaxis, import o timeout > 60s): lee las últimas 50 líneas de `run.log` con Python:\n     `python -c \"print('\\n'.join(open('run.log', encoding='utf-8', errors='replace').read().splitlines()[-50:]))\"`\n   - Si es un typo trivial, corrige y re-ejecuta una sola vez en el mismo experimento (`git commit --amend --no-edit`).\n   - Si la idea está rota, registra `0.0000\tcrash\tcrash\t<descripcion breve>` en `results.tsv` y ejecuta `git reset --hard HEAD~1`.\n7. **Decisión Keep vs. Discard (Navaja de Ockham)**:\n   - Recuerda la dirección en `program.md` (por defecto `LOWER`: menor coste Catalyst es mejor).\n   - **KEEP**: mejora estrictamente la métrica **O** empata métrica reduciendo líneas de código (limpieza real).\n   - **DISCARD**: empeora la métrica, empata sin reducir código, o añade complejidad desproporcionada (>20 líneas por <0.5% de mejora). Registra la fila `discard` en `results.tsv` y ejecuta `git reset --hard HEAD~1`.\n8. **Reglas de parada del bloque**:\n   - Alcanzar **10 rondas** del bloque actual.\n   - **5 descartes consecutivos** (señal de meseta -> toca revisar enfoque o cambiar estrategia).\n   - Violación de lock o scope.\n   - Interrupción del usuario.\n\n## Cierre del bloque\nAl terminar el bloque, genera o actualiza `autoresearch/HANDOFF.md` (<20 líneas) con:\n- Mejor commit y métrica alcanzada vs. baseline.\n- Top 3 hipótesis ganadoras y callejones sin salida descartados.\n- Siguientes 3 hipótesis recomendadas (o recomendación de ejecutar `/ratchet.deliver` si ya está listo para `../heldout/` y Databricks).\n"},{"group":"Prompt Files (VS Code Copilot)","path":".github/prompts/ratchet-eval-design.prompt.md","downloadName":"ratchet-eval-design.prompt.md","desc":"Asistente para diseñar un nuevo eval.py de 4 capas (Catalyst, Migración o Reglas F1) sin wall_time_ms.","content":"---\nagent: agent\ndescription: Diseña o adapta autoresearch/eval.py y datos sintéticos para un nuevo pipeline PySpark evitando la trampa del wall_time_ms local.\n---\n\n# Ratchet Eval Design — Diseño de Evaluadores Inmutables para PySpark -> Databricks\n\nAyuda al usuario a construir un `autoresearch/eval.py` **riguroso, determinista e imposible de engañar** para un nuevo caso de uso PySpark.\n\n## Regla de Oro (Anti-Trampa Local vs. Databricks)\n- **NUNCA** uses `wall_time_ms` de un portátil Windows (`local[*]`) como métrica principal: en local no hay red ni shuffle distribuido, y un LLM puede \"acelerar\" metiendo `.toPandas()` o `.collect()` que luego provocan `OutOfMemoryError` en el Driver de Databricks.\n- **SIEMPRE** exige **datos 100% sintéticos** (RGPD-safe) generados en `fixtures/` y `../heldout/` fuera del repositorio Git.\n\n## Pregunta al usuario qué modo necesita\n1. **Modo A — Optimización Plan Físico Catalyst (Refactoring PySpark)**:\n   - Guardrail: 100% paridad de esquema y datos (`assertDataFrameEqual`) + AST sin `.collect()`/`.toPandas()`/`repartition(1)`.\n   - Métrica (LOWER): suma ponderada de nodos `Exchange` + `BatchEvalPython`/`PythonUDF` + `BroadcastNestedLoopJoin` + scans duplicados + `LOC * 0.05`.\n2. **Modo B — Migración Legacy (SQL monolítico / Pandas / SAS -> PySpark Unity Catalog)**:\n   - Guardrail: AST sin APIs Pandas/rutas `dbfs:/` hardcodeadas + esquema Unity Catalog (`catalog.schema.table`).\n   - Métrica (HIGHER o LOWER compuesta): `% casos de paridad superados` primero, luego penalización por shuffles y complejidad.\n3. **Modo C — Calibración de Reglas / Scoring / Matching de Entidades**:\n   - Guardrail: tasa de falsos positivos <= umbral máximo + recall mínimo en casos críticos + esquema fijo.\n   - Métrica (HIGHER): `F1` o `Precision@K` sobre dataset sintético etiquetado + validación final obligatoria en `../heldout/`.\n\n## Entregables a generar\n1. `autoresearch/generate_synthetic_data.py` con casos normales y casos borde en `../heldout/`.\n2. `autoresearch/eval.py` con las 4 capas (Anti-Cheat SHA-256 + `git diff`, AST Guardrail, Paridad Funcional, Métrica Determinista) imprimiendo exactamente:\n   - `metric: <float>`\n   - `secondary: <resumen_sin_espacios_raros>`\n3. `autoresearch/program.md` actualizado con la dirección (`HIGHER` o `LOWER`) y restricciones de negocio.\n4. Ejecución de `python autoresearch/lock_eval.py` al finalizar la validación con el usuario.\n"},{"group":"Prompt Files (VS Code Copilot)","path":".github/prompts/ratchet-handoff.prompt.md","downloadName":"ratchet-handoff.prompt.md","desc":"Resume estado en HANDOFF.md (<20 líneas) para relevar a una sesión limpia de Copilot Chat.","content":"---\nagent: agent\ndescription: Genera autoresearch/HANDOFF.md (<20 líneas) para continuar el bucle ratchet en una nueva sesión limpia de VS Code Copilot sin perder memoria de experimentos.\n---\n\n# Ratchet Handoff — Relevo Limpio entre Sesiones\n\nLee `git log -n 10 --oneline`, `results.tsv` y `src/target_pipeline.py` y escribe `autoresearch/HANDOFF.md` con **máximo 20 líneas** estructuradas así:\n\n1. **Estado actual**: rama, commit ganador (`HEAD`), métrica baseline vs. actual y variación porcentual.\n2. **Top 3 mejoras consolidadas**: qué cambios funcionaron y cuánto redujeron/mejoraron la métrica.\n3. **Callejones sin salida (NO repetir)**: lista breve de hipótesis descartadas o que causaron crash/veto AST.\n4. **Próximas 3 hipótesis recomendadas**: ordenadas por impacto esperado en Catalyst/simplicidad.\n\nAl terminar, indica al usuario:\n> *\"Abre un nuevo chat limpio en Copilot Agent Mode y ejecuta `/ratchet.run` (leerá `autoresearch/HANDOFF.md` automáticamente).\"*\n"},{"group":"Prompt Files (VS Code Copilot)","path":".github/prompts/ratchet-deliver.prompt.md","downloadName":"ratchet-deliver.prompt.md","desc":"Valida el ganador en ../heldout/ y verifica formato Databricks Source antes de importar.","content":"---\nagent: agent\ndescription: Valida el ganador sobre ../heldout/ (casos no vistos), genera informe final con resultados y prepara src/target_pipeline.py para importar en Databricks.\n---\n\n# Ratchet Deliver — Validación Held-Out e Importación a Databricks\n\nEjecuta el cierre formal del experimento antes de llevar el código a Databricks:\n\n## 1. Validación ciega sobre `../heldout/`\nEjecuta el evaluador en modo `--heldout` redirigido a log:\n```powershell\npython autoresearch/eval.py --heldout *> run_heldout.log\npython -c \"print(open('run_heldout.log', encoding='utf-8', errors='replace').read())\"\n```\n- **Regla estricta**: Si falla cualquier caso de `../heldout/` o salta `AST_VIOLATION` / `EVAL_LOCK_VIOLATION`, **NO des por bueno el pipeline**; diagnostica qué caso borde falló antes de entregar.\n\n## 2. Verificar compatibilidad Databricks Source (`.py`)\nInspecciona `src/target_pipeline.py` y confirma:\n1. Empieza exactamente por `# Databricks notebook source` y separa celdas con `# COMMAND ----------`.\n2. Las funciones puras están desacopladas de la celda de ejecución en Databricks (protegidas o en bloque separado para que `eval.py` pueda importarlas sin disparar lecturas de Unity Catalog en local).\n3. No contiene `.collect()`, `.toPandas()`, `.repartition(1)` ni rutas `dbfs:/` hardcodeadas.\n\n## 3. Resumen ejecutivo de entrega\nImprime un reporte conciso con:\n- **Baseline vs. Final**: `metric` y `secondary` (en `fixtures/` y en `../heldout/`).\n- **`git diff <commit_baseline>..HEAD --stat`** y resumen de cambios clave.\n- **Tabla completa de `results.tsv`** y **Top 3 mejoras**.\n- **Pasos exactos para importar en Databricks**:\n  1. Subir `src/target_pipeline.py` a Databricks Workspace (`Workspace -> Import -> File`) o sincronizar vía Databricks Git Folders / Asset Bundles.\n  2. Ejecutar en clúster real con Photon/AQE habilitados y validar el Spark UI una única vez sobre volumen productivo.\n"},{"group":"Configuración VS Code","path":".vscode/settings.json","downloadName":"settings.json","desc":"Activa chat.promptFiles, Agent Mode y marca eval.py como solo-lectura en el editor.","content":"{\n  \"chat.promptFiles\": true,\n  \"chat.agent.enabled\": true,\n  \"python.defaultInterpreterPath\": \"${workspaceFolder}/.venv/Scripts/python.exe\",\n  \"python.terminal.activateEnvironment\": true,\n  \"files.exclude\": {\n    \"**/__pycache__\": true,\n    \"**/*.pyc\": true\n  },\n  \"files.readonlyInclude\": {\n    \"autoresearch/eval.py\": true,\n    \"autoresearch/.eval.sha256\": true\n  }\n}\n"},{"group":"Motor Autoresearch (Inmutable / Contrato)","path":"autoresearch/program.md","downloadName":"program.md","desc":"Contrato editable del experimento: objetivo, dirección LOWER, reglas de negocio y guardrails.","content":"# Contrato del Experimento — Autoresearch PySpark -> Databricks\n\n## Identificación\n- **Objetivo (`GOAL`)**: Optimizar el pipeline PySpark `transform_cartera` (caso Circulante × Rentabilidad del Cuaderno 10) minimizando el coste estructural del plan físico Catalyst (`Exchange` / shuffles, `PythonUDF` / `BatchEvalPython`, joins cartesianos y scans redundantes) manteniendo **100% de paridad exacta** de esquema e importes y **0 antipatrones Databricks**.\n- **Archivo mutable único (`TARGET`)**: `src/target_pipeline.py`\n- **Evaluador inmutable (`EVAL_CMD`)**: `python autoresearch/eval.py`\n- **Dirección (`DIRECTION`)**: `LOWER` (menor `metric` es mejor)\n- **Presupuesto por bloque (`ROUNDS`)**: `10` rondas supervisadas (máximo `5` descartes seguidos antes de hacer `/ratchet.handoff`)\n\n## Reglas de Negocio Innegociables\n1. **Grano de salida**: Exactamente 1 fila por `(id_cliente, mes_cierre)`. Prohibido multiplicar filas al cruzar clientes con contratos de circulante (pre-agregar contratos a nivel cliente-mes antes del `LEFT JOIN`).\n2. **Columnas obligatorias**: `id_cliente`, `mes_cierre`, `segmento`, `saldo_circulante`, `num_contratos`, `margen_ordinario`, `ratio_margen_pct`, `severidad_alerta`.\n3. **Nulos defensivos**: Si un cliente no tiene contratos de circulante, `saldo_circulante = 0.0` y `num_contratos = 0`. Si `saldo_circulante <= 0`, `ratio_margen_pct = 0.0`.\n4. **Severidad de alerta**:\n   - `ALTA` si `margen_ordinario < 0` o (`saldo_circulante >= 500000` y `ratio_margen_pct < 1.5`)\n   - `MEDIA` si `saldo_circulante >= 100000` y `ratio_margen_pct < 2.5`\n   - `BAJA` en el resto de casos.\n\n## Guardrails Técnicos (Databricks Production-Ready)\n- **Cero UDFs Python**: Sustituir `@udf` / `udf(...)` por expresiones nativas de `pyspark.sql.functions` (`F.when`, `F.coalesce`, etc.) para habilitar Photon y evitar serialización JVM <-> Python.\n- **Cero acciones Driver peligrosas**: Prohibido `.collect()`, `.toPandas()`, `.take()`, `.toLocalIterator()`, `.repartition(1)`, `.coalesce(1)` dentro de `src/target_pipeline.py`.\n- **Formato Databricks Source**: Conservar `# Databricks notebook source` y `# COMMAND ----------` para importación directa sin conversión a `.ipynb`.\n\n## Validación Final\nAntes de considerar cerrado el experimento, ejecutar:\n```powershell\npython autoresearch/eval.py --heldout\n```\nsobre la carpeta externa `../heldout/` (casos límite no vistos durante la optimización).\n"},{"group":"Motor Autoresearch (Inmutable / Contrato)","path":"autoresearch/eval.py","downloadName":"eval.py","desc":"Evaluador de 4 capas: SHA-256 + Git diff + AST anti-OOM + paridad exacta + coste Catalyst.","content":"\"\"\"\nEvaluador Inmutable (4 Capas) para Autoresearch PySpark -> Databricks.\nCompatible con Windows PowerShell / macOS / Linux sin dependencias POSIX externas.\n\nCapas:\n  1. Anti-Cheat: verifica SHA-256 contra .eval.sha256 y scope de git diff (solo target).\n  2. Guardrail AST: analiza src/target_pipeline.py y veta antipatrones de Driver OOM.\n  3. Guardrail Funcional: valida esquema exacto y paridad de datos contra golden output.\n  4. Métrica Catalyst Determinista: puntúa Exchange (shuffles), PythonUDFs,\n     BroadcastNestedLoopJoin/CartesianProduct, scans duplicados y LOC efectivas.\n\nUso:\n  python autoresearch/eval.py             # evalúa fixtures/\n  python autoresearch/eval.py --heldout   # evalúa ../heldout/ (cierre)\n\"\"\"\n\nfrom __future__ import annotations\n\nimport argparse\nimport ast\nimport hashlib\nimport importlib.util\nimport json\nimport os\nimport re\nimport subprocess\nimport sys\nfrom pathlib import Path\nfrom typing import Any\n\nROOT_DIR = Path(__file__).resolve().parent.parent\nAUTORESEARCH_DIR = Path(__file__).resolve().parent\nTARGET_REL_PATH = \"src/target_pipeline.py\"\nTARGET_PATH = ROOT_DIR / TARGET_REL_PATH\nSHA_PATH = AUTORESEARCH_DIR / \".eval.sha256\"\nFIXTURES_DIR = ROOT_DIR / \"fixtures\"\nHELDOUT_DIR = ROOT_DIR.parent / \"heldout\"\n\nFORBIDDEN_CALLS = {\n    \"collect\",\n    \"toPandas\",\n    \"take\",\n    \"toLocalIterator\",\n}\n\n\ndef compute_sha256(file_path: Path) -> str:\n    h = hashlib.sha256()\n    with file_path.open(\"rb\") as f:\n        for chunk in iter(lambda: f.read(65536), b\"\"):\n            h.update(chunk)\n    return h.hexdigest()\n\n\ndef verify_lock(skip_lock: bool) -> None:\n    if skip_lock:\n        return\n    if not SHA_PATH.exists():\n        print(\"EVAL_LOCK_VIOLATION: falta autoresearch/.eval.sha256. Ejecuta python autoresearch/lock_eval.py\")\n        sys.exit(2)\n    expected = SHA_PATH.read_text(encoding=\"utf-8\").strip().split()[0].lower()\n    actual = compute_sha256(Path(__file__).resolve()).lower()\n    if expected != actual:\n        print(f\"EVAL_LOCK_VIOLATION: eval.py fue modificado (esperado {expected[:12]}..., actual {actual[:12]}...).\")\n        sys.exit(2)\n\n\ndef verify_git_diff_scope() -> None:\n    try:\n        inside = subprocess.run(\n            [\"git\", \"rev-parse\", \"--is-inside-work-tree\"],\n            cwd=ROOT_DIR,\n            capture_output=True,\n            text=True,\n            timeout=5,\n        )\n        if inside.returncode != 0:\n            return\n        has_parent = subprocess.run(\n            [\"git\", \"rev-parse\", \"--verify\", \"HEAD~1\"],\n            cwd=ROOT_DIR,\n            capture_output=True,\n            text=True,\n            timeout=5,\n        )\n        if has_parent.returncode != 0:\n            return\n        diff = subprocess.run(\n            [\"git\", \"diff\", \"--name-only\", \"HEAD~1\", \"HEAD\"],\n            cwd=ROOT_DIR,\n            capture_output=True,\n            text=True,\n            timeout=5,\n        )\n        if diff.returncode != 0:\n            return\n        changed = [line.strip().replace(\"\\\\\", \"/\") for line in diff.stdout.splitlines() if line.strip()]\n        outside = [p for p in changed if p != TARGET_REL_PATH]\n        if outside:\n            print(f\"DIFF_SCOPE_VIOLATION: el último commit tocó archivos fuera de {TARGET_REL_PATH}: {outside}\")\n            sys.exit(3)\n    except Exception:\n        # Si no hay git inicializado o falla la consulta auxiliar, no bloquea pruebas locales aisladas\n        return\n\n\ndef audit_ast_and_loc(target_file: Path) -> tuple[list[str], int]:\n    source = target_file.read_text(encoding=\"utf-8\")\n    tree = ast.parse(source, filename=str(target_file))\n    violations: list[str] = []\n\n    for node in ast.walk(tree):\n        if isinstance(node, ast.Call):\n            if isinstance(node.func, ast.Attribute):\n                attr = node.func.attr\n                if attr in FORBIDDEN_CALLS:\n                    violations.append(f\"L{node.lineno}: llamada prohibida .{attr}() (riesgo OOM Driver)\")\n                if attr in {\"repartition\", \"coalesce\"} and node.args:\n                    arg0 = node.args[0]\n                    if isinstance(arg0, ast.Constant) and arg0.value == 1:\n                        violations.append(f\"L{node.lineno}: .{attr}(1) prohibido (cuello de botella en 1 partición)\")\n            elif isinstance(node.func, ast.Name):\n                if node.func.id == \"exec\" or node.func.id == \"eval\":\n                    violations.append(f\"L{node.lineno}: llamada dinámica insegura {node.func.id}()\")\n        if isinstance(node, ast.Constant) and isinstance(node.value, str):\n            val = node.value\n            if \"dbfs:/\" in val.lower():\n                violations.append(f\"L{node.lineno}: ruta dbfs:/ hardcodeada detectada\")\n\n    effective_loc = sum(\n        1\n        for line in source.splitlines()\n        if line.strip() and not line.strip().startswith(\"#\")\n    )\n    return violations, effective_loc\n\n\ndef load_target_module(target_file: Path):\n    spec = importlib.util.spec_from_file_location(\"target_pipeline\", str(target_file))\n    if spec is None or spec.loader is None:\n        raise RuntimeError(f\"No se pudo cargar {target_file}\")\n    module = importlib.util.module_from_spec(spec)\n    spec.loader.exec_module(module)\n    if not hasattr(module, \"transform_cartera\"):\n        raise AttributeError(\"src/target_pipeline.py debe definir la función transform_cartera(df_clientes, df_contratos, df_rentabilidad)\")\n    return module\n\n\ndef load_cases(cases_dir: Path) -> list[Path]:\n    if not cases_dir.exists():\n        raise FileNotFoundError(\n            f\"No existe el directorio de casos {cases_dir}. Ejecuta primero: python autoresearch/generate_synthetic_data.py\"\n        )\n    cases = sorted(p for p in cases_dir.iterdir() if p.is_dir() and (p / \"golden.json\").exists())\n    if not cases:\n        raise RuntimeError(f\"No se encontraron casos con golden.json en {cases_dir}\")\n    return cases\n\n\ndef assert_case_parity(actual_df, golden_records: list[dict[str, Any]], case_name: str) -> None:\n    expected_cols = [\n        \"id_cliente\",\n        \"mes_cierre\",\n        \"segmento\",\n        \"saldo_circulante\",\n        \"num_contratos\",\n        \"margen_ordinario\",\n        \"ratio_margen_pct\",\n        \"severidad_alerta\",\n    ]\n    if actual_df.columns != expected_cols:\n        raise AssertionError(\n            f\"[{case_name}] Esquema/orden de columnas distinto. Esperado={expected_cols}, Actual={actual_df.columns}\"\n        )\n\n    actual_rows = [row.asDict(recursive=True) for row in actual_df.orderBy(\"id_cliente\", \"mes_cierre\").collect()]\n    expected_sorted = sorted(golden_records, key=lambda r: (r[\"id_cliente\"], r[\"mes_cierre\"]))\n\n    if len(actual_rows) != len(expected_sorted):\n        raise AssertionError(\n            f\"[{case_name}] Conteo de filas distinto (¿fan-out en JOIN?). Esperado={len(expected_sorted)}, Actual={len(actual_rows)}\"\n        )\n\n    float_cols = {\"saldo_circulante\", \"margen_ordinario\", \"ratio_margen_pct\"}\n    for idx, (act, exp) in enumerate(zip(actual_rows, expected_sorted)):\n        for col in expected_cols:\n            av, ev = act[col], exp[col]\n            if col in float_cols:\n                if abs(float(av) - float(ev)) > 1e-4:\n                    raise AssertionError(\n                        f\"[{case_name}] Fila {idx} col '{col}': esperado={ev}, actual={av} (id={exp['id_cliente']})\"\n                    )\n            else:\n                if av != ev:\n                    raise AssertionError(\n                        f\"[{case_name}] Fila {idx} col '{col}': esperado={ev!r}, actual={av!r} (id={exp['id_cliente']})\"\n                    )\n\n\ndef inspect_catalyst_plan(df) -> dict[str, int]:\n    # Materializar el plan físico ejecutado (si ya está en memoria o tras acción ligera)\n    plan_str = df._jdf.queryExecution().executedPlan().toString()\n    shuffles = len(re.findall(r\"\\bExchange\\b\", plan_str))\n    udfs = len(re.findall(r\"\\b(BatchEvalPython|ArrowEvalPython|PythonUDF)\\b\", plan_str))\n    cartesian = len(re.findall(r\"\\b(BroadcastNestedLoopJoin|CartesianProduct)\\b\", plan_str))\n    scans = len(re.findall(r\"\\b(Scan |LocalTableScan|InMemoryTableScan)\\b\", plan_str))\n    extra_scans = max(0, scans - 3)  # 3 datasets de entrada esperados\n    return {\n        \"shuffles\": shuffles,\n        \"udfs\": udfs,\n        \"cartesian\": cartesian,\n        \"extra_scans\": extra_scans,\n    }\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=\"Evaluador Catalyst Inmutable para PySpark\")\n    parser.add_argument(\"--heldout\", action=\"store_true\", help=\"Evaluar sobre ../heldout/ (casos no vistos)\")\n    parser.add_argument(\"--skip-lock-check\", action=\"store_true\", help=\"Solo para pruebas iniciales antes de lock_eval.py\")\n    args = parser.parse_args()\n\n    verify_lock(args.skip_lock_check)\n    verify_git_diff_scope()\n\n    if not TARGET_PATH.exists():\n        print(f\"ERROR: No existe {TARGET_PATH}\")\n        sys.exit(1)\n\n    violations, effective_loc = audit_ast_and_loc(TARGET_PATH)\n    if violations:\n        for v in violations:\n            print(f\"AST_VIOLATION: {v}\")\n        sys.exit(4)\n\n    cases_dir = HELDOUT_DIR if args.heldout else FIXTURES_DIR\n    cases = load_cases(cases_dir)\n    target_mod = load_target_module(TARGET_PATH)\n\n    os.environ.setdefault(\"PYSPARK_PYTHON\", sys.executable)\n    os.environ.setdefault(\"PYSPARK_DRIVER_PYTHON\", sys.executable)\n\n    from pyspark.sql import SparkSession\n\n    spark = (\n        SparkSession.builder.master(\"local[2]\")\n        .appName(\"AutoresearchCatalystEval\")\n        .config(\"spark.ui.enabled\", \"false\")\n        .config(\"spark.sql.shuffle.partitions\", \"4\")\n        .config(\"spark.sql.adaptive.enabled\", \"false\")\n        .getOrCreate()\n    )\n    spark.sparkContext.setLogLevel(\"ERROR\")\n\n    total_shuffles = 0\n    total_udfs = 0\n    total_cartesian = 0\n    total_extra_scans = 0\n    total_rows = 0\n\n    try:\n        for case_dir in cases:\n            clientes = json.loads((case_dir / \"clientes.json\").read_text(encoding=\"utf-8\"))\n            contratos = json.loads((case_dir / \"contratos.json\").read_text(encoding=\"utf-8\"))\n            rentabilidad = json.loads((case_dir / \"rentabilidad.json\").read_text(encoding=\"utf-8\"))\n            golden = json.loads((case_dir / \"golden.json\").read_text(encoding=\"utf-8\"))\n\n            df_cli = spark.createDataFrame(clientes) if clientes else spark.createDataFrame([], \"id_cliente string, mes_cierre string, segmento string\")\n            df_con = spark.createDataFrame(contratos) if contratos else spark.createDataFrame([], \"id_contrato string, id_cliente string, mes_cierre string, saldo_dispuesto double\")\n            df_ren = spark.createDataFrame(rentabilidad) if rentabilidad else spark.createDataFrame([], \"id_cliente string, mes_cierre string, margen_ordinario double\")\n\n            out_df = target_mod.transform_cartera(df_cli, df_con, df_ren)\n            assert_case_parity(out_df, golden, case_dir.name)\n\n            stats = inspect_catalyst_plan(out_df)\n            total_shuffles += stats[\"shuffles\"]\n            total_udfs += stats[\"udfs\"]\n            total_cartesian += stats[\"cartesian\"]\n            total_extra_scans += stats[\"extra_scans\"]\n            total_rows += len(golden)\n    except AssertionError as exc:\n        print(f\"PARITY_ERROR: {exc}\")\n        spark.stop()\n        sys.exit(5)\n    except Exception as exc:\n        print(f\"RUNTIME_ERROR: {type(exc).__name__}: {exc}\")\n        spark.stop()\n        sys.exit(6)\n\n    spark.stop()\n\n    n = len(cases)\n    avg_shuffles = total_shuffles / n\n    avg_udfs = total_udfs / n\n    avg_cartesian = total_cartesian / n\n    avg_extra_scans = total_extra_scans / n\n\n    # Coste estructural determinista Catalyst (menor = mejor)\n    metric = (\n        avg_shuffles * 10.0\n        + avg_udfs * 15.0\n        + avg_cartesian * 25.0\n        + avg_extra_scans * 4.0\n        + effective_loc * 0.05\n    )\n\n    suite_name = \"heldout\" if args.heldout else \"fixtures\"\n    print(f\"SUITE: {suite_name} ({n} casos, 100% paridad OK)\")\n    print(f\"metric: {metric:.4f}\")\n    print(\n        f\"secondary: shuffles={avg_shuffles:.2f} udfs={avg_udfs:.2f} \"\n        f\"cartesian={avg_cartesian:.2f} extra_scans={avg_extra_scans:.2f} loc={effective_loc} rows={total_rows}\"\n    )\n\n\nif __name__ == \"__main__\":\n    main()\n"},{"group":"Motor Autoresearch (Inmutable / Contrato)","path":"autoresearch/lock_eval.py","downloadName":"lock_eval.py","desc":"Script multiplataforma que calcula .eval.sha256 y bloquea/desbloquea eval.py en Windows/POSIX.","content":"\"\"\"\nBloqueo y verificación SHA-256 multiplataforma para autoresearch/eval.py.\nSustituye a `chmod 444` y `shasum -a 256` en Windows y POSIX.\n\nUso:\n  python autoresearch/lock_eval.py          # bloquea y guarda .eval.sha256\n  python autoresearch/lock_eval.py --unlock # desbloquea para mantenimiento humano\n\"\"\"\n\nfrom __future__ import annotations\n\nimport argparse\nimport hashlib\nimport os\nimport stat\nfrom pathlib import Path\n\nAUTORESEARCH_DIR = Path(__file__).resolve().parent\nEVAL_PATH = AUTORESEARCH_DIR / \"eval.py\"\nSHA_PATH = AUTORESEARCH_DIR / \".eval.sha256\"\n\n\ndef compute_sha256(path: Path) -> str:\n    h = hashlib.sha256()\n    with path.open(\"rb\") as f:\n        for chunk in iter(lambda: f.read(65536), b\"\"):\n            h.update(chunk)\n    return h.hexdigest()\n\n\ndef set_readonly(path: Path, readonly: bool) -> None:\n    mode = path.stat().st_mode\n    if readonly:\n        os.chmod(path, mode & ~(stat.S_IWUSR | stat.S_IWGRP | stat.S_IWOTH))\n    else:\n        os.chmod(path, mode | stat.S_IWUSR)\n\n\ndef main() -> None:\n    parser = argparse.ArgumentParser(description=\"Bloquea o desbloquea autoresearch/eval.py\")\n    parser.add_argument(\"--unlock\", action=\"store_true\", help=\"Permite editar eval.py temporalmente\")\n    args = parser.parse_args()\n\n    if not EVAL_PATH.exists():\n        raise FileNotFoundError(f\"No existe {EVAL_PATH}\")\n\n    if args.unlock:\n        set_readonly(EVAL_PATH, False)\n        print(f\"[UNLOCK] {EVAL_PATH} marcado como editable. Recuerda ejecutar lock_eval.py tras editarlo.\")\n        return\n\n    digest = compute_sha256(EVAL_PATH)\n    SHA_PATH.write_text(f\"{digest}  eval.py\\n\", encoding=\"utf-8\")\n    set_readonly(EVAL_PATH, True)\n    print(f\"[LOCKED] eval.py -> SHA-256 {digest}\")\n    print(f\"[OK] Hash guardado en {SHA_PATH} y archivo en modo solo-lectura.\")\n\n\nif __name__ == \"__main__\":\n    main()\n"},{"group":"Motor Autoresearch (Inmutable / Contrato)","path":"autoresearch/generate_synthetic_data.py","downloadName":"generate_synthetic_data.py","desc":"Genera 5 fixtures base y 6 casos límite en ../heldout/ 100% sintéticos (RGPD-safe).","content":"\"\"\"\nGenerador de datasets 100% sintéticos (RGPD-safe) para el caso Circulante x Rentabilidad.\nCrea:\n  - fixtures/     (5 escenarios base dentro del repo para iterar con /ratchet.run)\n  - ../heldout/   (6 escenarios límite fuera del repo para validar al cierre)\n\"\"\"\n\nfrom __future__ import annotations\n\nimport json\nimport random\nfrom pathlib import Path\n\nROOT_DIR = Path(__file__).resolve().parent.parent\nFIXTURES_DIR = ROOT_DIR / \"fixtures\"\nHELDOUT_DIR = ROOT_DIR.parent / \"heldout\"\n\n\ndef compute_golden(clientes: list[dict], contratos: list[dict], rentabilidad: list[dict]) -> list[dict]:\n    agg_con: dict[tuple[str, str], tuple[float, int]] = {}\n    for row in contratos:\n        key = (row[\"id_cliente\"], row[\"mes_cierre\"])\n        prev_saldo, prev_cnt = agg_con.get(key, (0.0, 0))\n        val = float(row[\"saldo_dispuesto\"]) if row[\"saldo_dispuesto\"] is not None else 0.0\n        agg_con[key] = (prev_saldo + val, prev_cnt + 1)\n\n    agg_ren: dict[tuple[str, str], float] = {}\n    for row in rentabilidad:\n        key = (row[\"id_cliente\"], row[\"mes_cierre\"])\n        val = float(row[\"margen_ordinario\"]) if row[\"margen_ordinario\"] is not None else 0.0\n        agg_ren[key] = agg_ren.get(key, 0.0) + val\n\n    out = []\n    for c in clientes:\n        key = (c[\"id_cliente\"], c[\"mes_cierre\"])\n        saldo, n_con = agg_con.get(key, (0.0, 0))\n        margen = agg_ren.get(key, 0.0)\n        ratio = round((margen / saldo) * 100.0, 4) if saldo > 0.0 else 0.0\n\n        if margen < 0.0 or (saldo >= 500_000.0 and ratio < 1.5):\n            sev = \"ALTA\"\n        elif saldo >= 100_000.0 and ratio < 2.5:\n            sev = \"MEDIA\"\n        else:\n            sev = \"BAJA\"\n\n        out.append(\n            {\n                \"id_cliente\": c[\"id_cliente\"],\n                \"mes_cierre\": c[\"mes_cierre\"],\n                \"segmento\": c[\"segmento\"],\n                \"saldo_circulante\": round(saldo, 4),\n                \"num_contratos\": n_con,\n                \"margen_ordinario\": round(margen, 4),\n                \"ratio_margen_pct\": ratio,\n                \"severidad_alerta\": sev,\n            }\n        )\n    return sorted(out, key=lambda r: (r[\"id_cliente\"], r[\"mes_cierre\"]))\n\n\ndef write_case(base_dir: Path, name: str, clientes: list[dict], contratos: list[dict], rentabilidad: list[dict]) -> None:\n    case_dir = base_dir / name\n    case_dir.mkdir(parents=True, exist_ok=True)\n    golden = compute_golden(clientes, contratos, rentabilidad)\n    (case_dir / \"clientes.json\").write_text(json.dumps(clientes, indent=2), encoding=\"utf-8\")\n    (case_dir / \"contratos.json\").write_text(json.dumps(contratos, indent=2), encoding=\"utf-8\")\n    (case_dir / \"rentabilidad.json\").write_text(json.dumps(rentabilidad, indent=2), encoding=\"utf-8\")\n    (case_dir / \"golden.json\").write_text(json.dumps(golden, indent=2), encoding=\"utf-8\")\n\n\ndef build_random_case(seed: int, n_clients: int, month: str, force_skew: bool = False) -> tuple[list[dict], list[dict], list[dict]]:\n    rng = random.Random(seed)\n    segments = [\"EMPRESAS\", \"PYMES\", \"CORPORATE\"]\n    clientes, contratos, rentabilidad = [], [], []\n\n    for i in range(1, n_clients + 1):\n        cid = f\"CLI_{seed}_{i:04d}\"\n        clientes.append({\"id_cliente\": cid, \"mes_cierre\": month, \"segmento\": rng.choice(segments)})\n\n        n_con = 25 if (force_skew and i == 1) else rng.choice([0, 1, 2, 3, 4])\n        for j in range(1, n_con + 1):\n            saldo = round(rng.uniform(15_000.0, 320_000.0), 2)\n            contratos.append(\n                {\n                    \"id_contrato\": f\"CON_{cid}_{j:02d}\",\n                    \"id_cliente\": cid,\n                    \"mes_cierre\": month,\n                    \"saldo_dispuesto\": saldo,\n                }\n            )\n\n        margen = round(rng.uniform(-4_000.0, 18_000.0), 2)\n        rentabilidad.append({\"id_cliente\": cid, \"mes_cierre\": month, \"margen_ordinario\": margen})\n\n    return clientes, contratos, rentabilidad\n\n\ndef main() -> None:\n    # 1. Fixtures base (5 escenarios dentro del repo)\n    for idx in range(1, 6):\n        cli, con, ren = build_random_case(seed=100 + idx, n_clients=20 + idx * 5, month=f\"20260{idx}\")\n        write_case(FIXTURES_DIR, f\"case_0{idx}_base\", cli, con, ren)\n\n    # 2. Held-out (6 escenarios borde fuera del repo Git)\n    # H1: Clientes sin contratos y saldos nulos\n    write_case(\n        HELDOUT_DIR,\n        \"heldout_01_sin_contratos_y_nulos\",\n        [\n            {\"id_cliente\": \"H1_01\", \"mes_cierre\": \"202609\", \"segmento\": \"EMPRESAS\"},\n            {\"id_cliente\": \"H1_02\", \"mes_cierre\": \"202609\", \"segmento\": \"PYMES\"},\n        ],\n        [\n            {\"id_contrato\": \"C_H1_02\", \"id_cliente\": \"H1_02\", \"mes_cierre\": \"202609\", \"saldo_dispuesto\": None},\n        ],\n        [\n            {\"id_cliente\": \"H1_01\", \"mes_cierre\": \"202609\", \"margen_ordinario\": 3200.0},\n            {\"id_cliente\": \"H1_02\", \"mes_cierre\": \"202609\", \"margen_ordinario\": None},\n        ],\n    )\n\n    # H2: Riesgo extremo de fan-out (mismo cliente con 8 contratos y 2 registros de rentabilidad)\n    write_case(\n        HELDOUT_DIR,\n        \"heldout_02_fanout_extremo\",\n        [{\"id_cliente\": \"H2_01\", \"mes_cierre\": \"202609\", \"segmento\": \"CORPORATE\"}],\n        [{\"id_contrato\": f\"C_H2_{k}\", \"id_cliente\": \"H2_01\", \"mes_cierre\": \"202609\", \"saldo_dispuesto\": 80_000.0} for k in range(1, 9)],\n        [\n            {\"id_cliente\": \"H2_01\", \"mes_cierre\": \"202609\", \"margen_ordinario\": 5000.0},\n            {\"id_cliente\": \"H2_01\", \"mes_cierre\": \"202609\", \"margen_ordinario\": 2500.0},\n        ],\n    )\n\n    # H3: Umbrales exactos de severidad (500k / 1.5%, 100k / 2.5%, margen negativo)\n    write_case(\n        HELDOUT_DIR,\n        \"heldout_03_umbrales_severidad\",\n        [\n            {\"id_cliente\": \"H3_ALTA_SALDO\", \"mes_cierre\": \"202609\", \"segmento\": \"CORPORATE\"},\n            {\"id_cliente\": \"H3_MEDIA_LIM\", \"mes_cierre\": \"202609\", \"segmento\": \"EMPRESAS\"},\n            {\"id_cliente\": \"H3_BAJA_NEG\", \"mes_cierre\": \"202609\", \"segmento\": \"PYMES\"},\n        ],\n        [\n            {\"id_contrato\": \"C1\", \"id_cliente\": \"H3_ALTA_SALDO\", \"mes_cierre\": \"202609\", \"saldo_dispuesto\": 500_000.0},\n            {\"id_contrato\": \"C2\", \"id_cliente\": \"H3_MEDIA_LIM\", \"mes_cierre\": \"202609\", \"saldo_dispuesto\": 100_000.0},\n            {\"id_contrato\": \"C3\", \"id_cliente\": \"H3_BAJA_NEG\", \"mes_cierre\": \"202609\", \"saldo_dispuesto\": 10_000.0},\n        ],\n        [\n            {\"id_cliente\": \"H3_ALTA_SALDO\", \"mes_cierre\": \"202609\", \"margen_ordinario\": 7_499.0},\n            {\"id_cliente\": \"H3_MEDIA_LIM\", \"mes_cierre\": \"202609\", \"margen_ordinario\": 2_499.0},\n            {\"id_cliente\": \"H3_BAJA_NEG\", \"mes_cierre\": \"202609\", \"margen_ordinario\": -1.0},\n        ],\n    )\n\n    # H4-H6: Skew y múltiples meses\n    for idx in range(4, 7):\n        cli, con, ren = build_random_case(seed=900 + idx, n_clients=35, month=f\"20261{idx - 4}\", force_skew=True)\n        write_case(HELDOUT_DIR, f\"heldout_0{idx}_skew_sintetico\", cli, con, ren)\n\n    print(f\"[OK] Generados 5 casos sintéticos en {FIXTURES_DIR}\")\n    print(f\"[OK] Generados 6 casos held-out en {HELDOUT_DIR}\")\n\n\nif __name__ == \"__main__\":\n    main()\n"},{"group":"Pipeline Objetivo (Único Mutable)","path":"src/target_pipeline.py","downloadName":"target_pipeline.py","desc":"Baseline Run 0 en formato Databricks Source (.py) con UDF y repartition redundante listos para optimizar.","content":"# Databricks notebook source\n# MAGIC %md\n# MAGIC # Pipeline Circulante x Rentabilidad (Target Mutable — Autoresearch Run 0)\n# MAGIC Formato Databricks Source `.py`: editable en VS Code y listo para importar en Databricks Workspace / Repos.\n\n# COMMAND ----------\n\nfrom pyspark.sql import DataFrame\nfrom pyspark.sql import functions as F\nfrom pyspark.sql.types import StringType\n\n\n@F.udf(returnType=StringType())\ndef _clasificar_severidad_udf(saldo: float, margen: float, ratio: float) -> str:\n    \"\"\"Baseline deliberadamente subóptimo con Python UDF (objetivo a eliminar en el ratchet loop).\"\"\"\n    if margen < 0.0 or (saldo >= 500_000.0 and ratio < 1.5):\n        return \"ALTA\"\n    if saldo >= 100_000.0 and ratio < 2.5:\n        return \"MEDIA\"\n    return \"BAJA\"\n\n\ndef transform_cartera(\n    df_clientes: DataFrame,\n    df_contratos: DataFrame,\n    df_rentabilidad: DataFrame,\n) -> DataFrame:\n    \"\"\"\n    Baseline Run 0 (funcionalmente correcto, pero subóptimo en Catalyst):\n      - Incluye repartition() redundante antes de agregar.\n      - Ejecuta Python UDF fila a fila (_clasificar_severidad_udf).\n      - No pre-filtra/proyecta antes de los cruces.\n    \"\"\"\n    df_con_agg = (\n        df_contratos.repartition(4, \"id_cliente\")\n        .groupBy(\"id_cliente\", \"mes_cierre\")\n        .agg(\n            F.sum(F.coalesce(F.col(\"saldo_dispuesto\"), F.lit(0.0))).alias(\"saldo_circulante\"),\n            F.count(\"*\").alias(\"num_contratos\"),\n        )\n    )\n\n    df_ren_agg = (\n        df_rentabilidad.repartition(4, \"id_cliente\")\n        .groupBy(\"id_cliente\", \"mes_cierre\")\n        .agg(F.sum(F.coalesce(F.col(\"margen_ordinario\"), F.lit(0.0))).alias(\"margen_ordinario\"))\n    )\n\n    df_base = (\n        df_clientes.join(df_con_agg, on=[\"id_cliente\", \"mes_cierre\"], how=\"left\")\n        .join(df_ren_agg, on=[\"id_cliente\", \"mes_cierre\"], how=\"left\")\n        .withColumn(\"saldo_circulante\", F.round(F.coalesce(F.col(\"saldo_circulante\"), F.lit(0.0)), 4))\n        .withColumn(\"num_contratos\", F.coalesce(F.col(\"num_contratos\"), F.lit(0)).cast(\"long\"))\n        .withColumn(\"margen_ordinario\", F.round(F.coalesce(F.col(\"margen_ordinario\"), F.lit(0.0)), 4))\n    )\n\n    df_ratio = df_base.withColumn(\n        \"ratio_margen_pct\",\n        F.when(\n            F.col(\"saldo_circulante\") > F.lit(0.0),\n            F.round((F.col(\"margen_ordinario\") / F.col(\"saldo_circulante\")) * F.lit(100.0), 4),\n        ).otherwise(F.lit(0.0)),\n    )\n\n    df_final = df_ratio.withColumn(\n        \"severidad_alerta\",\n        _clasificar_severidad_udf(\n            F.col(\"saldo_circulante\"),\n            F.col(\"margen_ordinario\"),\n            F.col(\"ratio_margen_pct\"),\n        ),\n    )\n\n    return df_final.select(\n        \"id_cliente\",\n        \"mes_cierre\",\n        \"segmento\",\n        \"saldo_circulante\",\n        \"num_contratos\",\n        \"margen_ordinario\",\n        \"ratio_margen_pct\",\n        \"severidad_alerta\",\n    )\n\n# COMMAND ----------\n\n# Celda de ejecución exclusiva en Databricks (no se ejecuta al importar en eval.py local)\nif __name__ == \"__main__\" and \"spark\" in globals():\n    # Ejemplo de invocación en Databricks Unity Catalog:\n    # df_cli = spark.table(\"prod_comercial.clientes.mae_clientes_mes\")\n    # df_con = spark.table(\"prod_comercial.circulante.contratos_mes\")\n    # df_ren = spark.table(\"prod_comercial.finanzas.rentabilidad_cliente_mes\")\n    # df_out = transform_cartera(df_cli, df_con, df_ren)\n    # display(df_out)\n    pass\n"},{"group":"Documentación","path":"README_AUTORESEARCH.md","downloadName":"README_AUTORESEARCH.md","desc":"Guía rápida de instalación, comandos /ratchet.* e importación directa en Databricks Workspace.","content":"# Autoresearch & Ratchet Engineering para PySpark -> Databricks\n\nKit operativo de **Cuaderno 15** (complementario al Cuaderno 10 *Spec-Driven Analytics*).\nAdapta el patrón `karpathy/autoresearch` (MIT) a **Windows + VS Code + GitHub Copilot Agent Mode + PySpark local -> Databricks**.\n\n## Requisitos previos\n- Python 3.10+ (`pyspark` instalado en `.venv` o entorno corporativo)\n- Java JDK 11 o 17 (`JAVA_HOME` configurado)\n- Git + VS Code con GitHub Copilot en **Agent Mode**\n\n## Puesta en marcha rápida (PowerShell)\n1. Copia estos ficheros en la raíz de tu repositorio de proyecto PySpark.\n2. En VS Code: `Ctrl+Shift+P` -> `Developer: Reload Window` (activa los comandos `/ratchet.*`).\n3. En Copilot Chat (modo **Agent**), ejecuta:\n   - `/ratchet.bootstrap` (crea rama, datos sintéticos en `fixtures/` y `../heldout/`, bloquea `eval.py` y mide Baseline Run 0).\n   - `/ratchet.run` (ejecuta bloques de 8–10 rondas sobre `src/target_pipeline.py`).\n   - `/ratchet.handoff` (cada 10 rondas genera `autoresearch/HANDOFF.md` para abrir un chat limpio).\n   - `/ratchet.deliver` (valida sobre `../heldout/` y confirma que `src/target_pipeline.py` está listo para importar en Databricks).\n\n## Importación a Databricks\n1. En tu Workspace de Databricks: `Workspace -> Import -> File` y selecciona `src/target_pipeline.py`.\n2. Gracias a la cabecera `# Databricks notebook source` y los separadores `# COMMAND ----------`, Databricks lo abre directamente como notebook nativo sin conversión `.ipynb`.\n3. Ejecuta una única validación en clúster con Photon/AQE sobre datos productivos.\n"}]</script>
+
+  <script>
+  (function() {
+    'use strict';
+    const $ = (sel, root = document) => root.querySelector(sel);
+    const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+
+    function toast(msg) {
+      const el = $('#ar-toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('on');
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove('on'), 2200);
+    }
+
+    function copyText(text, btn, msg) {
+      navigator.clipboard.writeText(text).then(() => {
+        if (btn) {
+          const orig = btn.innerHTML;
+          btn.classList.add('done');
+          btn.innerHTML = '✓ Copiado';
+          setTimeout(() => {
+            btn.classList.remove('done');
+            btn.innerHTML = orig;
+          }, 1600);
+        }
+        toast(msg || 'Copiado al portapapeles');
+      }).catch(() => toast('No se pudo copiar'));
+    }
+
+    function downloadText(filename, text) {
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      toast('Descargado: ' + filename);
+    }
+
+    // 1. Filtro por pestañas
+    const tabs = $$('.ar-tab');
+    const sections = $$('section.transcript-section[data-ar-group]');
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const filter = tab.dataset.arFilter;
+        sections.forEach(sec => {
+          const show = filter === 'all' || sec.dataset.arGroup === filter;
+          sec.setAttribute('data-ar-hidden', show ? 'false' : 'true');
+        });
+      });
+    });
+
+    // 2. Botones copiar bloques de código estáticos
+    $$('[data-ar-copy-id]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = document.getElementById(btn.getAttribute('data-ar-copy-id'));
+        if (target) copyText(target.textContent, btn);
+      });
+    });
+
+    // 3. Cargar JSON del kit (12 ficheros reales)
+    let KIT_FILES = [];
+    try {
+      const raw = $('#ar-kit-data');
+      if (raw) KIT_FILES = JSON.parse(raw.textContent);
+    } catch (e) {
+      KIT_FILES = [];
+    }
+
+    // 4. Tarjetas de los 5 Prompts (/ratchet.*)
+    const PROMPT_CARDS = [
+      {
+        cmd: '/ratchet.bootstrap',
+        badge: 'Inicio único',
+        path: '.github/prompts/ratchet-bootstrap.prompt.md',
+        desc: 'Crea rama autoresearch/<tag>, actualiza .gitignore, genera fixtures/ + ../heldout/, bloquea eval.py con SHA-256 y ejecuta Baseline Run 0 + smoke-test de revert.',
+        inTxt: 'Tag de rama y archivo objetivo (por defecto src/target_pipeline.py).',
+        outTxt: 'Rama lista, .eval.sha256, results.tsv con Run 0 y confirmación única.',
+        ex: '/ratchet.bootstrap tag=circulante-catalyst'
+      },
+      {
+        cmd: '/ratchet.run',
+        badge: 'Bucle núcleo',
+        path: '.github/prompts/ratchet-run.prompt.md',
+        desc: 'Ejecuta un bloque supervisado de hasta 10 rondas: 1 hipótesis -> commit -> eval.py > run.log -> anti-cheat -> Keep o git reset --hard HEAD~1.',
+        inTxt: 'autoresearch/program.md, results.tsv y HANDOFF.md (si existe).',
+        outTxt: 'Commits validados en rama + tabla results.tsv actualizada + HANDOFF.md.',
+        ex: '/ratchet.run'
+      },
+      {
+        cmd: '/ratchet.eval-design',
+        badge: 'Nuevo pipeline',
+        path: '.github/prompts/ratchet-eval-design.prompt.md',
+        desc: 'Diseña desde cero un eval.py determinista (Catalyst, Migración Legacy o Reglas F1) y datos 100% sintéticos evitando la trampa del wall_time_ms.',
+        inTxt: 'Descripción del pipeline nuevo y modo de métrica (A, B o C).',
+        outTxt: 'eval.py de 4 capas + generate_synthetic_data.py + bloqueo SHA-256.',
+        ex: '/ratchet.eval-design modo=A objetivo="optimizar pipeline scoring pymes"'
+      },
+      {
+        cmd: '/ratchet.handoff',
+        badge: 'Relevo limpio',
+        path: '.github/prompts/ratchet-handoff.prompt.md',
+        desc: 'Condensa el estado del experimento en <20 líneas (mejor commit, top 3 hallazgos, callejones sin salida y próximas 3 ideas) para abrir un chat limpio.',
+        inTxt: 'git log, results.tsv y src/target_pipeline.py.',
+        outTxt: 'autoresearch/HANDOFF.md listo para reanudar con /ratchet.run.',
+        ex: '/ratchet.handoff'
+      },
+      {
+        cmd: '/ratchet.deliver',
+        badge: 'Cierre Databricks',
+        path: '.github/prompts/ratchet-deliver.prompt.md',
+        desc: 'Valida el ganador en ../heldout/ (casos no vistos), imprime Baseline vs Final, verifica cabecera Databricks Source .py y da checklist de importación.',
+        inTxt: 'Rama autoresearch actual y ../heldout/.',
+        outTxt: 'Informe ejecutivo + confirmación lista para Workspace -> Import en Databricks.',
+        ex: '/ratchet.deliver'
+      }
+    ];
+
+    const promptsGrid = $('#ar-prompts-grid');
+    if (promptsGrid) {
+      promptsGrid.innerHTML = PROMPT_CARDS.map((p, idx) => `
+        <div class="ar-cmd">
+          <div class="ar-cmd-top">
+            <span class="ar-cmd-name">${p.cmd}</span>
+            <span class="ar-badge cyan">${p.badge}</span>
+          </div>
+          <p>${p.desc}</p>
+          <div class="io">
+            <b>Entrada</b><span>${p.inTxt}</span>
+            <b>Salida</b><span>${p.outTxt}</span>
+          </div>
+          <pre class="ar-pre" style="padding:.55rem .7rem;font-size:.72rem;white-space:pre-wrap;">${p.ex}</pre>
+          <div class="ar-cmd-actions">
+            <button type="button" class="ar-btn primary" data-p-copy="${idx}">📋 Copiar .prompt.md</button>
+            <button type="button" class="ar-btn" data-p-dl="${idx}">⬇️ Descargar</button>
+          </div>
+        </div>
+      `).join('');
+
+      $$('[data-p-copy]', promptsGrid).forEach(btn => {
+        btn.addEventListener('click', () => {
+          const meta = PROMPT_CARDS[Number(btn.getAttribute('data-p-copy'))];
+          const found = KIT_FILES.find(f => f.path === meta.path);
+          if (found) copyText(found.content, btn, 'Prompt copiado: ' + meta.cmd);
+        });
+      });
+
+      $$('[data-p-dl]', promptsGrid).forEach(btn => {
+        btn.addEventListener('click', () => {
+          const meta = PROMPT_CARDS[Number(btn.getAttribute('data-p-dl'))];
+          const found = KIT_FILES.find(f => f.path === meta.path);
+          if (found) downloadText(found.downloadName, found.content);
+        });
+      });
+    }
+
+    // 5. Generador interactivo de program.md
+    function buildProgramMd() {
+      const tag = ($('#ar-g-tag')?.value || 'experimento-pyspark').trim();
+      const target = ($('#ar-g-target')?.value || 'src/target_pipeline.py').trim();
+      const mode = $('#ar-g-mode')?.value || 'catalyst';
+      const rounds = $('#ar-g-rounds')?.value || '10';
+      const rulesRaw = ($('#ar-g-rules')?.value || '').trim().split(/\r?\n/).filter(Boolean);
+
+      const modeMap = {
+        catalyst: {
+          goal: 'Minimizar coste estructural Catalyst (Exchange, PythonUDF, Cartesian, ExtraScans y LOC) con 100% paridad funcional.',
+          dir: 'LOWER (menor metric es mejor)',
+          guards: 'Cero Python UDFs; sustituir por pyspark.sql.functions nativos para habilitar Photon en Databricks.'
+        },
+        migration: {
+          goal: 'Migrar lógica legacy (SQL monolítico / Pandas) a PySpark limpio compatible con Unity Catalog y 100% paridad.',
+          dir: 'LOWER (penaliza fallos de paridad, antipatrones AST y shuffles)',
+          guards: 'Prohibido usar Pandas, rutas dbfs:/ hardcodeadas o tablas sin catálogo de 3 niveles.'
+        },
+        rules: {
+          goal: 'Maximizar F1 / precisión de reglas analíticas sobre dataset sintético respetando techo estricto de falsos positivos.',
+          dir: 'HIGHER (mayor F1 es mejor; validación obligatoria en ../heldout/)',
+          guards: 'No sobreajustar reglas a IDs concretos; validar estabilidad en 3 semillas y en ../heldout/.'
+        }
+      }[mode];
+
+      const rulesList = rulesRaw.map((r, i) => `${i + 1}. ${r}`).join('\n');
+
+      return `# Contrato del Experimento — ${tag}
+
+## Identificación
+- **Objetivo (\`GOAL\`)**: ${modeMap.goal}
+- **Archivo mutable único (\`TARGET\`)**: \`${target}\`
+- **Evaluador inmutable (\`EVAL_CMD\`)**: \`python autoresearch/eval.py\`
+- **Dirección (\`DIRECTION\`)**: \`${modeMap.dir}\`
+- **Presupuesto por bloque (\`ROUNDS\`)**: \`${rounds}\` rondas supervisadas (parar tras 5 descartes seguidos)
+
+## Reglas de Negocio Innegociables
+${rulesList}
+
+## Guardrails Databricks Production-Ready
+- ${modeMap.guards}
+- Prohibido \`.collect()\`, \`.toPandas()\`, \`.take()\`, \`.toLocalIterator()\`, \`.repartition(1)\` y \`.coalesce(1)\`.
+- Conservar cabecera \`# Databricks notebook source\` y separadores \`# COMMAND ----------\` para importación directa.
+
+## Cierre Obligatorio
+Ejecutar \`python autoresearch/eval.py --heldout\` sobre \`../heldout/\` antes de importar en Databricks Workspace.`;
+    }
+
+    function refreshProgramPreview() {
+      const out = $('#ar-gen-out');
+      if (out) out.textContent = buildProgramMd();
+    }
+
+    if ($('#ar-gen-form')) {
+      $$('input, select, textarea', $('#ar-gen-form')).forEach(el => {
+        el.addEventListener('input', refreshProgramPreview);
+        el.addEventListener('change', refreshProgramPreview);
+      });
+      $('#ar-gen-copy')?.addEventListener('click', (e) => copyText(buildProgramMd(), e.currentTarget, 'program.md copiado'));
+      $('#ar-gen-dl')?.addEventListener('click', () => downloadText('program.md', buildProgramMd()));
+      refreshProgramPreview();
+    }
+
+    // 6. Simulador de 7 rondas Ratchet
+    const SIM_ROUNDS = [
+      {
+        label: 'Run 0 · Baseline',
+        commit: 'a1b2c3d',
+        metric: '77.8500',
+        shuffles: '4.00',
+        udfs: '1.00',
+        loc: '57',
+        status: 'keep',
+        statusTone: 'warn',
+        action: 'Baseline fijado en results.tsv',
+        hyp: '<strong>Run 0 (Baseline inicial):</strong> Pipeline funcionalmente correcto pero subóptimo: hace <code>repartition(4, "id_cliente")</code> redundante en ambos agregados y clasifica la severidad con <code>@F.udf</code> Python fila a fila.',
+        diff: `@F.udf(returnType=StringType())
+def _clasificar_severidad_udf(saldo, margen, ratio): ...
+
+df_con_agg = df_contratos.repartition(4, "id_cliente").groupBy(...)
+df_ren_agg = df_rentabilidad.repartition(4, "id_cliente").groupBy(...)`,
+        log: `SUITE: fixtures (5 casos, 100% paridad OK)
+metric: 77.8500
+secondary: shuffles=4.00 udfs=1.00 cartesian=0.00 extra_scans=4.00 loc=57 rows=175`,
+        why: 'Punto de partida auditado: 100% de paridad exacta, pero Catalyst muestra 4 Exchanges por frame y 1 BatchEvalPython (UDF) que bloquea Photon en Databricks.',
+        tsv: [
+          ['a1b2c3d', '77.8500', 'shuf=4.00 udf=1.00 loc=57', 'keep', 'baseline con UDF y repartition redundante']
+        ]
+      },
+      {
+        label: 'Run 1 · Matar UDF',
+        commit: 'b4e9012',
+        metric: '52.4500',
+        shuffles: '4.00',
+        udfs: '0.00',
+        loc: '49',
+        status: 'keep',
+        statusTone: 'good',
+        action: 'KEEP (-25.40 pts · 0 UDFs)',
+        hyp: '<strong>Hipótesis 1:</strong> Reemplazar <code>_clasificar_severidad_udf</code> por expresiones nativas <code>F.when(...)</code> eliminará el nodo <code>BatchEvalPython</code> del plan físico y reducirá 8 líneas.',
+        diff: `- @F.udf(returnType=StringType()) def _clasificar_severidad_udf(...)
++ severidad_expr = (
++   F.when((F.col("margen_ordinario") < 0.0) | ((F.col("saldo_circulante") >= 500_000.0) & (F.col("ratio_margen_pct") < 1.5)), F.lit("ALTA"))
++    .when((F.col("saldo_circulante") >= 100_000.0) & (F.col("ratio_margen_pct") < 2.5), F.lit("MEDIA"))
++    .otherwise(F.lit("BAJA"))
++ )`,
+        log: `SUITE: fixtures (5 casos, 100% paridad OK)
+metric: 52.4500
+secondary: shuffles=4.00 udfs=0.00 cartesian=0.00 extra_scans=2.00 loc=49 rows=175`,
+        why: 'Victoria estructural enorme: desaparece la serialización JVM <-> Python (udfs=0.00) y Photon en Databricks podrá vectorizar toda la expresión.',
+        tsv: [
+          ['a1b2c3d', '77.8500', 'shuf=4.00 udf=1.00 loc=57', 'keep', 'baseline con UDF y repartition redundante'],
+          ['b4e9012', '52.4500', 'shuf=4.00 udf=0.00 loc=49', 'keep', 'sustituir Python UDF por F.when nativo']
+        ]
+      },
+      {
+        label: 'Run 2 · Quitar repartition',
+        commit: 'c8f1120',
+        metric: '32.3000',
+        shuffles: '2.00',
+        udfs: '0.00',
+        loc: '46',
+        status: 'keep',
+        statusTone: 'good',
+        action: 'KEEP (-20.15 pts · mitad shuffles)',
+        hyp: '<strong>Hipótesis 2:</strong> Eliminar los <code>.repartition(4, "id_cliente")</code> previos a los <code>groupBy("id_cliente", "mes_cierre")</code> evitará dos <code>Exchange</code> redundantes en Catalyst.',
+        diff: `- df_con_agg = df_contratos.repartition(4, "id_cliente").groupBy("id_cliente", "mes_cierre").agg(...)
++ df_con_agg = df_contratos.groupBy("id_cliente", "mes_cierre").agg(...)
+- df_ren_agg = df_rentabilidad.repartition(4, "id_cliente").groupBy("id_cliente", "mes_cierre").agg(...)
++ df_ren_agg = df_rentabilidad.groupBy("id_cliente", "mes_cierre").agg(...)`,
+        log: `SUITE: fixtures (5 casos, 100% paridad OK)
+metric: 32.3000
+secondary: shuffles=2.00 udfs=0.00 cartesian=0.00 extra_scans=2.00 loc=46 rows=175`,
+        why: 'El repartition previo por otra clave distinta a la del groupBy forzaba un doble shuffle inútil. Al eliminarlo caen los Exchange a la mitad y baja el código.',
+        tsv: [
+          ['a1b2c3d', '77.8500', 'shuf=4.00 udf=1.00 loc=57', 'keep', 'baseline con UDF y repartition redundante'],
+          ['b4e9012', '52.4500', 'shuf=4.00 udf=0.00 loc=49', 'keep', 'sustituir Python UDF por F.when nativo'],
+          ['c8f1120', '32.3000', 'shuf=2.00 udf=0.00 loc=46', 'keep', 'eliminar repartition redundante antes de groupBy']
+        ]
+      },
+      {
+        label: 'Run 3 · Veto AST (.toPandas)',
+        commit: 'd09aa11',
+        metric: 'VETO AST',
+        shuffles: '—',
+        udfs: '—',
+        loc: '52',
+        status: 'discard',
+        statusTone: 'bad',
+        action: 'REVERTIDO · git reset --hard HEAD~1',
+        hyp: '<strong>Hipótesis 3 (Mala idea):</strong> El agente intenta "acelerar" convirtiendo las agregaciones pequeñas a <code>.toPandas()</code> y haciendo merge en el Driver.',
+        diff: `+ pdf_con = df_contratos.toPandas().groupby(["id_cliente", "mes_cierre"]).sum()`,
+        log: `AST_VIOLATION: L31: llamada prohibida .toPandas() (riesgo OOM Driver)
+[exit code 4] -> git reset --hard HEAD~1`,
+        why: 'Aquí brilla la Capa 2 de eval.py: en local habría pasado rápido, pero en Databricks con 80M de contratos habría tumbado el Driver. El trinquete lo rechaza en 0,2 segundos.',
+        tsv: [
+          ['a1b2c3d', '77.8500', 'shuf=4.00 udf=1.00 loc=57', 'keep', 'baseline con UDF y repartition redundante'],
+          ['b4e9012', '52.4500', 'shuf=4.00 udf=0.00 loc=49', 'keep', 'sustituir Python UDF por F.when nativo'],
+          ['c8f1120', '32.3000', 'shuf=2.00 udf=0.00 loc=46', 'keep', 'eliminar repartition redundante antes de groupBy'],
+          ['d09aa11', '0.0000', 'AST_VIOLATION .toPandas()', 'discard', 'veto AST: intento de merge en Driver con toPandas']
+        ]
+      },
+      {
+        label: 'Run 4 · Empate sin ganancia',
+        commit: 'e31bc04',
+        metric: '33.3000',
+        shuffles: '2.00',
+        udfs: '0.00',
+        loc: '66',
+        status: 'discard',
+        statusTone: 'bad',
+        action: 'REVERTIDO · Navaja de Ockham',
+        hyp: '<strong>Hipótesis 4:</strong> Añadir una clase auxiliar wrapper de 20 líneas para "cachear" DataFrames intermedios antes del join.',
+        diff: `+ class _PipelineStageCache:
++     # 20 líneas de abstracción innecesaria sin mejorar Catalyst...`,
+        log: `SUITE: fixtures (5 casos, 100% paridad OK)
+metric: 33.3000
+secondary: shuffles=2.00 udfs=0.00 cartesian=0.00 extra_scans=2.00 loc=66 rows=175`,
+        why: 'Los shuffles siguen en 2.00 y el código creció +20 líneas (+1.00 en métrica). Se aplica la regla de simplicidad: discard + git reset --hard HEAD~1.',
+        tsv: [
+          ['a1b2c3d', '77.8500', 'shuf=4.00 udf=1.00 loc=57', 'keep', 'baseline con UDF y repartition redundante'],
+          ['b4e9012', '52.4500', 'shuf=4.00 udf=0.00 loc=49', 'keep', 'sustituir Python UDF por F.when nativo'],
+          ['c8f1120', '32.3000', 'shuf=2.00 udf=0.00 loc=46', 'keep', 'eliminar repartition redundante antes de groupBy'],
+          ['d09aa11', '0.0000', 'AST_VIOLATION .toPandas()', 'discard', 'veto AST: intento de merge en Driver con toPandas'],
+          ['e31bc04', '33.3000', 'shuf=2.00 udf=0.00 loc=66', 'discard', 'abstracción innecesaria (+20 LOC sin ganancia)']
+        ]
+      },
+      {
+        label: 'Run 5 · Podado + Cleanup',
+        commit: 'f72aa88',
+        metric: '29.8500',
+        shuffles: '2.00',
+        udfs: '0.00',
+        loc: '37',
+        status: 'keep',
+        statusTone: 'good',
+        action: 'KEEP (-2.45 pts · cleanup win)',
+        hyp: '<strong>Hipótesis 5:</strong> Proyectar solo las columnas necesarias antes de cada <code>groupBy</code> y encadenar <code>ratio_margen_pct</code> + <code>severidad_alerta</code> en una única proyección limpia.',
+        diff: `- df_base = ... .withColumn(...) # 3 transformaciones intermedias
++ df_con_agg = df_contratos.select("id_cliente", "mes_cierre", "saldo_dispuesto").groupBy(...)
++ df_ren_agg = df_rentabilidad.select("id_cliente", "mes_cierre", "margen_ordinario").groupBy(...)`,
+        log: `SUITE: fixtures (5 casos, 100% paridad OK)
+metric: 29.8500
+secondary: shuffles=2.00 udfs=0.00 cartesian=0.00 extra_scans=1.50 loc=37 rows=175`,
+        why: 'Menor ancho de fila en Shuffle (solo 3 columnas en vez de toda la tabla) y código mucho más conciso (37 LOC vs 57 iniciales).',
+        tsv: [
+          ['a1b2c3d', '77.8500', 'shuf=4.00 udf=1.00 loc=57', 'keep', 'baseline con UDF y repartition redundante'],
+          ['b4e9012', '52.4500', 'shuf=4.00 udf=0.00 loc=49', 'keep', 'sustituir Python UDF por F.when nativo'],
+          ['c8f1120', '32.3000', 'shuf=2.00 udf=0.00 loc=46', 'keep', 'eliminar repartition redundante antes de groupBy'],
+          ['d09aa11', '0.0000', 'AST_VIOLATION .toPandas()', 'discard', 'veto AST: intento de merge en Driver con toPandas'],
+          ['e31bc04', '33.3000', 'shuf=2.00 udf=0.00 loc=66', 'discard', 'abstracción innecesaria (+20 LOC sin ganancia)'],
+          ['f72aa88', '29.8500', 'shuf=2.00 udf=0.00 loc=37', 'keep', 'projection pruning + encadenamiento limpio']
+        ]
+      },
+      {
+        label: 'Run 6 · Cierre Held-Out',
+        commit: 'f72aa88',
+        metric: '29.8500',
+        shuffles: '2.00',
+        udfs: '0.00',
+        loc: '37',
+        status: 'PASS',
+        statusTone: 'good',
+        action: 'LISTO PARA DATABRICKS (-61.7% coste)',
+        hyp: '<strong>Validación final (/ratchet.deliver):</strong> Se ejecuta <code>python autoresearch/eval.py --heldout</code> sobre los 6 casos límite externos (clientes sin contratos, fan-out extremo 8:1, nulos y skew).',
+        diff: `# Databricks notebook source
+# Archivo f72aa88 listo para Workspace -> Import -> File (src/target_pipeline.py)`,
+        log: `SUITE: heldout (6 casos, 100% paridad OK)
+metric: 29.8500
+secondary: shuffles=2.00 udfs=0.00 cartesian=0.00 extra_scans=1.50 loc=37 rows=111`,
+        why: 'Reducción total del 61.7% en coste Catalyst (77.85 -> 29.85), 0 UDFs Python, -35% líneas de código y 100% de casos held-out superados sin sobreajuste.',
+        tsv: [
+          ['a1b2c3d', '77.8500', 'shuf=4.00 udf=1.00 loc=57', 'keep', 'baseline con UDF y repartition redundante'],
+          ['b4e9012', '52.4500', 'shuf=4.00 udf=0.00 loc=49', 'keep', 'sustituir Python UDF por F.when nativo'],
+          ['c8f1120', '32.3000', 'shuf=2.00 udf=0.00 loc=46', 'keep', 'eliminar repartition redundante antes de groupBy'],
+          ['d09aa11', '0.0000', 'AST_VIOLATION .toPandas()', 'discard', 'veto AST: intento de merge en Driver con toPandas'],
+          ['e31bc04', '33.3000', 'shuf=2.00 udf=0.00 loc=66', 'discard', 'abstracción innecesaria (+20 LOC sin ganancia)'],
+          ['f72aa88', '29.8500', 'shuf=2.00 udf=0.00 loc=37', 'keep', 'projection pruning + encadenamiento limpio']
+        ]
+      }
+    ];
+
+    let simIdx = 0;
+    function renderSim() {
+      const r = SIM_ROUNDS[simIdx];
+      const stepsEl = $('#ar-sim-steps');
+      if (stepsEl) {
+        stepsEl.innerHTML = SIM_ROUNDS.map((item, i) => `
+          <button type="button" class="ar-step ${i === simIdx ? 'active' : ''}" data-sim-i="${i}">
+            <span class="num">${i}</span>
+            <span>${item.label}</span>
+          </button>
+        `).join('');
+        $$('[data-sim-i]', stepsEl).forEach(b => {
+          b.addEventListener('click', () => {
+            simIdx = Number(b.getAttribute('data-sim-i'));
+            renderSim();
+          });
+        });
+      }
+
+      $('#ar-k-metric strong').textContent = r.metric;
+      $('#ar-k-shuf strong').textContent = r.shuffles;
+      $('#ar-k-udf strong').textContent = r.udfs;
+      $('#ar-k-loc strong').textContent = r.loc;
+      const stBox = $('#ar-k-status');
+      stBox.className = 'ar-kpi ' + r.statusTone;
+      stBox.querySelector('strong').textContent = r.status.toUpperCase();
+
+      $('#ar-s-commit').textContent = 'HEAD: ' + r.commit;
+      $('#ar-s-hyp').innerHTML = r.hyp;
+      $('#ar-s-diff').textContent = r.diff;
+      $('#ar-s-why').textContent = r.why;
+      $('#ar-s-action').textContent = r.action;
+      $('#ar-s-log').textContent = r.log;
+
+      const tbody = $('#ar-tsv-table tbody');
+      if (tbody) {
+        tbody.innerHTML = r.tsv.map((row, idx) => `
+          <tr class="${idx === r.tsv.length - 1 ? 'cur' : ''}">
+            <td>${row[0]}</td>
+            <td>${row[1]}</td>
+            <td>${row[2]}</td>
+            <td><strong>${row[3]}</strong></td>
+            <td>${row[4]}</td>
+          </tr>
+        `).join('');
+      }
+      $('#ar-sim-prev').disabled = simIdx === 0;
+      $('#ar-sim-next').disabled = simIdx === SIM_ROUNDS.length - 1;
+    }
+
+    if ($('#ar-sim')) {
+      $('#ar-sim-prev').addEventListener('click', () => { if (simIdx > 0) { simIdx--; renderSim(); } });
+      $('#ar-sim-next').addEventListener('click', () => { if (simIdx < SIM_ROUNDS.length - 1) { simIdx++; renderSim(); } });
+      renderSim();
+    }
+
+    // 7. Bóveda de los 12 ficheros + Instalador PowerShell 1-clic
+    let activeVaultIdx = 0;
+    function renderVaultList() {
+      const list = $('#ar-vault-list');
+      if (!list || !KIT_FILES.length) return;
+      const groups = {};
+      KIT_FILES.forEach((f, idx) => {
+        if (!groups[f.group]) groups[f.group] = [];
+        groups[f.group].push({ f, idx });
+      });
+      list.innerHTML = Object.entries(groups).map(([gName, items]) => `
+        <div class="ar-vault-group">${gName}</div>
+        ${items.map(({ f, idx }) => `
+          <button type="button" class="ar-vault-item ${idx === activeVaultIdx ? 'active' : ''}" data-v-idx="${idx}">${f.path}</button>
+        `).join('')}
+      `).join('');
+      $$('[data-v-idx]', list).forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeVaultIdx = Number(btn.getAttribute('data-v-idx'));
+          renderVaultList();
+          renderVaultView();
+        });
+      });
+    }
+
+    function renderVaultView() {
+      const f = KIT_FILES[activeVaultIdx];
+      if (!f) return;
+      $('#ar-vault-path').textContent = f.path;
+      $('#ar-vault-desc').textContent = f.desc;
+      $('#ar-vault-code').textContent = f.content;
+    }
+
+    function buildPsInstaller() {
+      const lines = [
+        '# =============================================================================',
+        '# Instalador Autoresearch PySpark -> Databricks (VS Code + GitHub Copilot)',
+        '# Uso: powershell -ExecutionPolicy Bypass -File .\\instalar-autoresearch-pyspark.ps1',
+        '# Parametro opcional: -Force (sobrescribe ficheros existentes)',
+        '# =============================================================================',
+        'param([switch]$Force)',
+        '$ErrorActionPreference = "Stop"',
+        'function Write-KitFile($RelPath, $B64) {',
+        '  $Full = Join-Path (Get-Location) $RelPath',
+        '  $Dir = Split-Path $Full -Parent',
+        '  if (!(Test-Path $Dir)) { New-Item -ItemType Directory -Force -Path $Dir | Out-Null }',
+        '  if ((Test-Path $Full) -and (-not $Force)) {',
+        '    Write-Host "  [OMITIDO - ya existe] $RelPath (usa -Force para sobrescribir)" -ForegroundColor Yellow',
+        '    return',
+        '  }',
+        '  $Bytes = [System.Convert]::FromBase64String($B64)',
+        '  [System.IO.File]::WriteAllBytes($Full, $Bytes)',
+        '  Write-Host "  [OK] $RelPath" -ForegroundColor Green',
+        '}',
+        'Write-Host "Instalando kit Autoresearch PySpark..." -ForegroundColor Cyan'
+      ];
+      KIT_FILES.forEach(f => {
+        const utf8 = new TextEncoder().encode(f.content);
+        let bin = '';
+        utf8.forEach(b => { bin += String.fromCharCode(b); });
+        lines.push(`Write-KitFile "${f.path}" "${btoa(bin)}"`);
+      });
+      lines.push('Write-Host "`nKit instalado. Ejecuta git init/commit, recarga VS Code (Reload Window) y escribe /ratchet.bootstrap en Copilot Agent Mode." -ForegroundColor Cyan');
+      return lines.join('\r\n') + '\r\n';
+    }
+
+    if ($('#ar-vault-list')) {
+      renderVaultList();
+      renderVaultView();
+      $('#ar-vault-copy')?.addEventListener('click', (e) => {
+        const f = KIT_FILES[activeVaultIdx];
+        if (f) copyText(f.content, e.currentTarget, 'Copiado: ' + f.path);
+      });
+      $('#ar-vault-dl')?.addEventListener('click', () => {
+        const f = KIT_FILES[activeVaultIdx];
+        if (f) downloadText(f.downloadName, f.content);
+      });
+      $('#ar-dl-ps1')?.addEventListener('click', () => {
+        downloadText('instalar-autoresearch-pyspark.ps1', buildPsInstaller());
+      });
+    }
+  })();
+  </script>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/search-data.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/highlighter.js"></script>
+
+  <!-- Custom Scripts -->
+  <script src="../js/diagrams.js"></script>
+  <script src="../js/edit-mode.js"></script>
+  <script src="../js/playground.js"></script>
+  <script src="../js/glossary.js"></script>
+  <script src="../js/ai-tutor.js"></script>
+  <script src="../js/text-zoom.js"></script>
+  <script src="../js/simulations.js"></script>
+  <script src="../js/quiz.js"></script>
+  <script src="../js/annotations.js"></script>
+  <script src="../js/achievements.js"></script>
+</body>
+</html>

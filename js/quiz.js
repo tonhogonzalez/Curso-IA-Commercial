@@ -571,6 +571,49 @@
         correct: 0,
         explanation: "Un shader procedural calcula las ondas en tiempo real en cada fotograma, logrando un archivo HTML ultraligero, interactivo al ratón y libre de dependencias externas."
       }
+    ],
+
+    "15-autoresearch-ratchet-pyspark-databricks": [
+      {
+        question: "¿Por qué usar el tiempo de ejecución local (wall_time_ms) como métrica principal de un bucle Autoresearch en PySpark es una trampa peligrosa antes de subir a Databricks?",
+        options: [
+          "Porque en local[*] no hay red ni shuffle distribuido ni Photon, y el agente puede 'acelerar' metiendo .toPandas() o .collect() que luego provocan OutOfMemoryError en el Driver de Databricks.",
+          "Porque PySpark no soporta funciones de tiempo en Python 3.10.",
+          "Porque Databricks solo ejecuta código escrito en lenguaje R."
+        ],
+        correct: 0,
+        explanation: "En local con muestras pequeñas, .toPandas() o .collect() parecen rápidos, pero en producción destruyen el Driver. La solución es inspeccionar el plan físico Catalyst (Exchange, PythonUDF, Cartesian) y vetar llamadas peligrosas mediante AST."
+      },
+      {
+        question: "¿Cuál es la función del archivo .eval.sha256 y la carpeta externa ../heldout/ en el patrón Ratchet?",
+        options: [
+          ".eval.sha256 impide que el agente modifique el evaluador eval.py durante las rondas, y ../heldout/ queda fuera del repositorio para validar al cierre que no hubo sobreajuste a los fixtures.",
+          "Sirven para encriptar las contraseñas de Unity Catalog dentro del código del notebook.",
+          "Permiten que GitHub Copilot borre automáticamente la rama main tras cada experimento."
+        ],
+        correct: 0,
+        explanation: "Separar el juez inmutable (verificado por SHA-256) y mantener casos límite ciegos fuera del repo en ../heldout/ evita que el agente haga trampas o memorice los casos de prueba."
+      },
+      {
+        question: "¿Por qué el kit optimiza un archivo src/target_pipeline.py en formato Databricks Source (# Databricks notebook source) en lugar de un archivo .ipynb?",
+        options: [
+          "Porque un .ipynb es un JSON con outputs y execution_count que ensucia los git diff y rompe git reset --hard, mientras que un .py con # COMMAND ---------- tiene diffs limpios y se importa directamente en Databricks.",
+          "Porque Databricks no permite importar archivos con extensión .py.",
+          "Porque los archivos .ipynb no pueden ejecutar código PySpark."
+        ],
+        correct: 0,
+        explanation: "El formato Databricks Source (.py) combina git diffs limpios en VS Code con importación nativa en Databricks Workspace o Git Folders sin necesidad de conversión."
+      },
+      {
+        question: "¿Cómo se complementan el Cuaderno 10 (Spec-Driven Analytics) y el Cuaderno 15 (Autoresearch Ratchet)?",
+        options: [
+          "El Cuaderno 10 define la especificación, el perfil de tablas y produce el Baseline Run 0 funcionalmente correcto; el Cuaderno 15 lo optimiza iterativamente en Catalyst, AST y simplicidad antes de subir a Databricks.",
+          "El Cuaderno 15 sustituye y elimina la necesidad de especificar reglas de negocio o perfilar tablas.",
+          "Son incompatibles porque usan lenguajes de programación distintos."
+        ],
+        correct: 0,
+        explanation: "Optimizar sin especificación previa solo automatiza errores de negocio. Primero Spec-Kit fija la verdad funcional (Run 0) y después el bucle Ratchet optimiza el plan físico y la limpieza del código."
+      }
     ]
   };
 

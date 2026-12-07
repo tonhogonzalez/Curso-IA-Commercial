@@ -31,7 +31,7 @@
     <!-- Hero Section -->
     <div class="index-hero">
       <div class="page-meta" style="justify-content: center; margin-bottom: 1.5rem;">
-        <span class="meta-badge">11 CUADERNOS MAESTROS · CONTENIDO ÍNTEGRO</span>
+        <span class="meta-badge">15 CUADERNOS MAESTROS · CONTENIDO ÍNTEGRO</span>
         <span class="meta-badge blue">EDICIÓN EJECUTIVA 2026</span>
       </div>
       <h1 class="page-title" style="background: linear-gradient(135deg, #e8e6f0 0%, #c4b5fd 50%, #3b82f6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
@@ -79,10 +79,10 @@
       <!-- Interactive Learning Track Filter Bar -->
       <div style="max-width: 980px; margin: 1.75rem auto 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 0.75rem 1rem;">
         <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;" id="index-track-filters">
-          <button type="button" class="cmap-filter-btn active" data-track-filter="all">Todos los Cuadernos (13)</button>
+          <button type="button" class="cmap-filter-btn active" data-track-filter="all">Todos los Cuadernos (15)</button>
           <button type="button" class="cmap-filter-btn" data-track-filter="fundamentos">🧠 Fundamentos & Arquitecturas LLM (C1–C5)</button>
-          <button type="button" class="cmap-filter-btn" data-track-filter="copilot_banca">🏦 M365 Copilot & Banca Comercial (C6–C7, C13)</button>
-          <button type="button" class="cmap-filter-btn" data-track-filter="visual_databricks">📊 Ingeniería Visual, Databricks, 3D & Canales PO (C8–C12)</button>
+          <button type="button" class="cmap-filter-btn" data-track-filter="copilot_banca">🏦 M365 Copilot & Banca Comercial (C6–C7, C13–C14)</button>
+          <button type="button" class="cmap-filter-btn" data-track-filter="visual_databricks">📊 Ingeniería Visual, Databricks, 3D & Autoresearch (C8–C12, C15)</button>
         </div>
         <div style="position: relative; flex: 1; min-width: 210px; max-width: 280px;">
           <input type="search" id="index-card-filter" placeholder="Filtrar cuadernos (ej. RORWA, RAG, Excel)..." style="width: 100%; background: var(--bg-secondary); border: 1px solid var(--border-medium); color: var(--text-primary); border-radius: var(--radius-md); padding: 0.42rem 0.75rem; font-size: 0.78rem; outline: none;">
@@ -352,62 +352,100 @@
         </div>
       </a>
 
-      <!-- Cuaderno 12: Arquitectura Chatbot Commercial (RAG + Protocolo A2A + Agentes Python) -->
-      <a href="cuadernos/12-arquitectura-chatbot-agentes-a2a-commercial.html" class="episode-card">
+      <!-- Episode 12-arquitectura-chatbot-agentes-a2a-commercial -->
+      <a href="cuadernos/12-arquitectura-chatbot-agentes-a2a-commercial.html" class="episode-card" data-notebook-id="12-arquitectura-chatbot-agentes-a2a-commercial" data-track="visual_databricks">
         <div class="ep-number">CUADERNO 12</div>
-        <h3>Arquitectura del Chatbot IA de Commercial (Web &amp; App): Base de Conocimiento (RAG Híbrido), Protocolo A2A y Flota de Agentes Operativos en Python</h3>
-        <div class="ep-guest">Chatbot Web/App · Protocolo A2A · Python Agents (FastAPI, LangChain, LangGraph)</div>
-        <p class="ep-desc">Centro de Mando Interactivo de la Arquitectura del Chatbot de Commercial en Web y App: Simulador en Tiempo Real con 6 Escenarios Ejecutivos, Stress Test y Resiliencia Chaos, Doble Vía RAG Híbrido vs. Protocolo A2A (JSON-RPC 2.0 + SSE), Flota de 5 Agentes Python conectados a APIs Core (OAuth2 OBO) y Kit de Presentación + Prompts en 2 Turnos para M365 Copilot.</p>
+        <h3>Arquitectura del Chatbot de Commercial en Canales Web y App: Base de Conocimiento (RAG), Protocolo A2A y Agentes Operativos en Python</h3>
+        <div class="ep-guest">RAG · Protocolo A2A · Agentes Python · Canales Web &amp; App</div>
+        <p class="ep-desc">Cuaderno 12 — Arquitectura del Chatbot de Commercial en Canales Web y App: Base de Conocimiento Híbrida (RAG), Protocolo A2A (Agent-to-Agent), Flota de Agentes Operativos en Python (FastAPI, LangChain, LangGraph, httpx, Pydantic), Conexión a APIs Core con OAuth2 OBO, Simulador en Tiempo Real y Prompts Maestros para M365 Copilot y ChatGPT.</p>
         <div class="ep-tags">
-          <span class="ep-tag">Chatbot Commercial</span>
+          <span class="ep-tag">Chatbot Banca Comercial</span>
           <span class="ep-tag">Protocolo A2A</span>
           <span class="ep-tag">Agent-to-Agent</span>
+          <span class="ep-tag">Agent Card</span>
+          <span class="ep-tag">JSON-RPC</span>
+          <span class="ep-tag">SSE</span>
           <span class="ep-tag">RAG Híbrido</span>
-          <span class="ep-tag">Python 3.12</span>
+          <span class="ep-tag">Base de Conocimiento</span>
+          <span class="ep-tag">Python</span>
           <span class="ep-tag">FastAPI</span>
-          <span class="ep-tag">LangGraph</span>
           <span class="ep-tag">LangChain</span>
+          <span class="ep-tag">LangGraph</span>
+          <span class="ep-tag">httpx</span>
+          <span class="ep-tag">Pydantic</span>
           <span class="ep-tag">OAuth2 OBO</span>
-          <span class="ep-tag">APIs Core Bancario</span>
-          <span class="ep-tag">M365 Copilot</span>
-          <span class="ep-tag">Banca de Empresas</span>
+          <span class="ep-tag">Canales Web y App</span>
+          <span class="ep-tag">Guardrails</span>
+          <span class="ep-tag">OpenTelemetry</span>
         </div>
       </a>
 
       <!-- Episode 13-agente-copilot-confluence-po-tier1 -->
       <a href="cuadernos/13-agente-copilot-confluence-po-tier1.html" class="episode-card" data-notebook-id="13-agente-copilot-confluence-po-tier1" data-track="copilot_banca">
         <div class="ep-number">CUADERNO 13</div>
-        <h3>Agente Especialista de Confluence en M365 Copilot: Microsoft Graph, <code>SKILL.md</code> (&lt; 8.000 caracteres) y Prompts Universales Banca Tier 1</h3>
-        <div class="ep-guest">M365 Copilot Agent · Microsoft Graph · SKILL.md · Product Owner Tier 1</div>
-        <p class="ep-desc">Paquete completo para crear un Agente Especialista en Confluence conectado a tu Microsoft Graph (reuniones Teams, chats, correos y SharePoint): Instrucciones del Sistema (&lt; 8.000 caracteres) con contador en vivo, Bóveda de archivos SKILL.md y conocimiento interno (00 a 04), Simulador del Enrutador Modular (A–E), los 8 Prompts Genéricos para el Grafo y guía de despliegue en 5 minutos.</p>
+        <h3>13-agente-copilot-confluence-po-tier1</h3>
+        <div class="ep-guest">M365 Copilot Agent · Microsoft Graph · SKILL.md · 8 Mega-Prompts Tier 1</div>
+        <p class="ep-desc">Cuaderno 13 — Agente Especialista Confluence en M365 Copilot (Estándar Banca Tier 1): SKILL.md completo, Instrucciones del Sistema (< 8.000 caracteres), Conexión al Microsoft Graph, Ensamblador Dinámico y Suite de 8 Mega-Prompts Extensos listos para inyectar contexto.</p>
         <div class="ep-tags">
-          <span class="ep-tag">M365 Copilot Agent</span>
+          <span class="ep-tag">M365 Copilot</span>
+          <span class="ep-tag">Copilot Studio</span>
+          <span class="ep-tag">Agente Declarativo</span>
           <span class="ep-tag">Microsoft Graph</span>
           <span class="ep-tag">SKILL.md</span>
-          <span class="ep-tag">Confluence PO</span>
+          <span class="ep-tag">Confluence</span>
+          <span class="ep-tag">Product Owner</span>
           <span class="ep-tag">Banca Tier 1</span>
-          <span class="ep-tag">Figma States</span>
-          <span class="ep-tag">Shell Bridge</span>
+          <span class="ep-tag">Mega-Prompts</span>
+          <span class="ep-tag">Figma</span>
+          <span class="ep-tag">Shell</span>
           <span class="ep-tag">SCA PSD2</span>
+          <span class="ep-tag">Chatbot EU AI Act</span>
           <span class="ep-tag">Red Team</span>
         </div>
       </a>
 
-
       <!-- Episode 14-agentes-m365-copilot-ui-pptx-xlsx -->
       <a href="cuadernos/14-agentes-m365-copilot-ui-pptx-xlsx.html" class="episode-card" data-notebook-id="14-agentes-m365-copilot-ui-pptx-xlsx" data-track="copilot_banca">
         <div class="ep-number">CUADERNO 14</div>
-        <h3>Suite Tri-Agente M365 Copilot: UI, PPTX &amp; XLSX</h3>
-        <div class="ep-guest">Declarative Agents · Code Interpreter · OOXML &amp; openpyxl QA</div>
-        <p class="ep-desc">3 paquetes ZIP listos para importar (Frontend Design, PPTX Executive y XLSX Architect), editor &lt; 8.000 chars, scripts Python y 12 Mega-Prompts con inyector de contexto.</p>
+        <h3>Suite Tri-Agente M365 Copilot: Arquitecto Excel, Arquitecto PPTX y Frontend UI</h3>
+        <div class="ep-guest">M365 Copilot · Teams App Package</div>
+        <p class="ep-desc">Suite completa de 3 Agentes Declarativos para M365 Copilot (Frontend Design UI, Arquitecto PPTX Executive y Arquitecto Excel XLSX): paquetes ZIP descargables, editor de instrucciones menor a 8.000 caracteres, bóveda de archivos OOXML/SKILL.md y 12 Mega-Prompts con inyector de contexto.</p>
         <div class="ep-tags">
           <span class="ep-tag">M365 Copilot</span>
-          <span class="ep-tag">3 ZIPs</span>
-          <span class="ep-tag">12 Mega-Prompts</span>
-          <span class="ep-tag">OOXML / XLSX</span>
+          <span class="ep-tag">Declarative Agents</span>
+          <span class="ep-tag">Copilot Studio</span>
+          <span class="ep-tag">Frontend UI Design</span>
+          <span class="ep-tag">python-pptx</span>
+          <span class="ep-tag">pptxgenjs</span>
+          <span class="ep-tag">openpyxl</span>
+          <span class="ep-tag">OOXML</span>
+          <span class="ep-tag">SKILL.md</span>
+          <span class="ep-tag">Mega-Prompts</span>
         </div>
       </a>
 
+      <!-- Episode 15-autoresearch-ratchet-pyspark-databricks -->
+      <a href="cuadernos/15-autoresearch-ratchet-pyspark-databricks.html" class="episode-card" data-notebook-id="15-autoresearch-ratchet-pyspark-databricks" data-track="visual_databricks">
+        <div class="ep-number">CUADERNO 15</div>
+        <h3>Autoresearch &amp; Ratchet Engineering en PySpark: optimización autónoma de pipelines locales con evaluador Catalyst inmutable antes de importar a Databricks</h3>
+        <div class="ep-guest">Autoresearch · PySpark Local · VS Code Copilot · Databricks</div>
+        <p class="ep-desc">Autoresearch y Ratchet Engineering para PySpark en VS Code Copilot con destino Databricks: análisis crítico del patrón karpathy/autoresearch, 4 trampas en local vs clúster, evaluador Catalyst + AST inmutable en 4 capas, 5 prompts corporativos, simulador de 7 rondas y kit descargable (ZIP + PowerShell).</p>
+        <div class="ep-tags">
+          <span class="ep-tag">Autoresearch</span>
+          <span class="ep-tag">Karpathy</span>
+          <span class="ep-tag">Ratchet Loop</span>
+          <span class="ep-tag">PySpark</span>
+          <span class="ep-tag">Databricks</span>
+          <span class="ep-tag">VS Code</span>
+          <span class="ep-tag">GitHub Copilot</span>
+          <span class="ep-tag">Prompt Files</span>
+          <span class="ep-tag">Catalyst Plan</span>
+          <span class="ep-tag">AST Guardrail</span>
+          <span class="ep-tag">assertDataFrameEqual</span>
+          <span class="ep-tag">Held-out</span>
+          <span class="ep-tag">Banca Comercial</span>
+        </div>
+      </a>
 
       <!-- Placeholder for future episodes -->
       <div class="episode-card" style="opacity: 0.4; cursor: default; border-style: dashed;">

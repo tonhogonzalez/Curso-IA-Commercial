@@ -118,7 +118,7 @@ let cardsHtml = '\n';
 for (const nb of notebooks) {
   const numPrefix = parseInt(nb.id.split('-')[0], 10) || 0;
   let track = 'fundamentos';
-  if (numPrefix === 6 || numPrefix === 7) track = 'copilot_banca';
+  if (numPrefix === 6 || numPrefix === 7 || numPrefix === 13 || numPrefix === 14) track = 'copilot_banca';
   else if (numPrefix >= 8) track = 'visual_databricks';
 
   cardsHtml += `      <!-- Episode ${nb.id} -->\n`;
