@@ -454,7 +454,106 @@
       }
     ],
 
-    "09-ingenieria-visual-databricks-m365-vscode": [
+    "08-agente-copilot-confluence-po-tier1": [
+      {
+        question: "¿Por qué la arquitectura de un Agente Especialista Confluence en Copilot Studio limita las Instrucciones del Sistema a < 8.000 caracteres y delega el detalle en SKILL.md?",
+        options: [
+          "Porque Copilot Studio impone un tope estricto de 8.000 caracteres en Instructions; mantener un enrutador modular (A–E) en las instrucciones y el conocimiento profundo en ficheros adjuntos maximiza precisión sin truncar reglas.",
+          "Porque los modelos de Microsoft Graph no pueden leer archivos de más de 8 KB.",
+          "Para impedir que el agente cite páginas de SharePoint o Teams."
+        ],
+        correct: 0,
+        explanation: "El límite de 8.000 caracteres en Copilot Studio obliga a reservar Instructions para el rol, guardrails y enrutador, moviendo plantillas y catálogos UX (01 a 04) a ficheros de conocimiento."
+      },
+      {
+        question: "¿Qué aporta conectar el Agente Confluence PO al Microsoft Graph en un entorno de Banca Tier 1?",
+        options: [
+          "Permite cruzar automáticamente acuerdos de reuniones de Teams, hilos de correo, chats y documentos de SharePoint para generar historias de usuario y criterios Gherkin con trazabilidad real.",
+          "Permite ejecutar transacciones bancarias directas en el Core sin aprobación.",
+          "Sustituye por completo la necesidad de validar requisitos funcionales con el Product Owner."
+        ],
+        correct: 0,
+        explanation: "El acceso acotado a Microsoft Graph unifica decisiones dispersas en Teams/Outlook/SharePoint en una especificación estructurada lista para Confluence y Jira."
+      },
+      {
+        question: "¿Cuál es la finalidad de incluir un módulo de Red Team y validación regulatoria (SCA PSD2 / EU AI Act) en los Mega-Prompts del Cuaderno 08?",
+        options: [
+          "Detectar desde la fase de diseño funcional huecos de autenticación reforzada, riesgos de fraude y obligaciones de transparencia antes de pasar a desarrollo.",
+          "Aumentar artificialmente el tamaño del documento Confluence con texto legal genérico.",
+          "Evitar que el equipo de QA ejecute pruebas funcionales."
+        ],
+        correct: 0,
+        explanation: "En Banca Tier 1 los requisitos de SCA PSD2, GDPR y EU AI Act deben quedar bloqueados en la definición del PO para evitar retrabajo tardío en homologación."
+      }
+    ],
+
+    "09-agentes-m365-copilot-ui-pptx-xlsx": [
+      {
+        question: "¿Qué ocurre si en openpyxl abres un libro .xlsx con load_workbook(path, data_only=True) y luego llamas a .save()?",
+        options: [
+          "Destruyes permanentemente todas las fórmulas del libro sustituyéndolas por sus valores cacheados (o None si no estaban calculados); debes usar lectura dual (data_only=False para editar y True solo para leer caché).",
+          "Excel recalcula automáticamente todas las macros VBA del libro.",
+          "Acelera la apertura del archivo sin ningún efecto secundario."
+        ],
+        correct: 0,
+        explanation: "La trampa de data_only=True es uno de los errores más graves con openpyxl: al guardar un workbook abierto así se pierden todas las fórmulas dinámicas."
+      },
+      {
+        question: "¿Por qué la Suite Tri-Agente M365 Copilot exige activar Code Interpreter y usar sintaxis canónica en inglés con comas en fórmulas Excel?",
+        options: [
+          "Porque el estándar OOXML interno de .xlsx exige nombres de función en inglés (SUM, IFERROR, INDEX/MATCH) y comas (,) como separador aunque Excel Desktop esté en español; usar ';' corrompe las fórmulas.",
+          "Porque Code Interpreter solo funciona si el idioma del sistema operativo es inglés.",
+          "Para desactivar los gráficos nativos de openpyxl."
+        ],
+        correct: 0,
+        explanation: "El XML subyacente de Excel almacena fórmulas en inglés con separador coma; Excel las traduce visualmente al idioma del usuario al abrir el archivo."
+      },
+      {
+        question: "¿Qué papel cumple el script recalc.py dentro del agente XLSX Architect antes de entregar un libro Excel?",
+        options: [
+          "Audita todas las pestañas buscando errores (#REF!, #DIV/0!, #VALUE!, #NAME?), paréntesis desbalanceados o puntos y coma ilegales, reportando un JSON de verificación cero-errores.",
+          "Convierte las hojas Excel en diapositivas PowerPoint.",
+          "Elimina las pestañas de hipótesis (Assumptions) del modelo financiero."
+        ],
+        correct: 0,
+        explanation: "recalc.py actúa como control de calidad programático pre-entrega para garantizar libros financieros auditables sin errores de fórmula."
+      }
+    ],
+
+    "10-agentes-vscode-ux-dashboards": [
+      {
+        question: "¿Cuál es el principio fundamental de diseño visual del estándar PaceUI ('Alive UI') frente a plantillas genéricas con sombras difusas?",
+        options: [
+          "Sustituir sombras pesadas por profundidad por luminancia en capas, bordes hairline de 1px semitransparentes, tipografía tabular (tabular-nums) y micro-interacciones fluidas a 60fps.",
+          "Usar colores neón saturados en toda la pantalla y fuentes decorativas variables.",
+          "Eliminar cualquier transición o estado de foco para ahorrar CSS."
+        ],
+        correct: 0,
+        explanation: "PaceUI logra legibilidad financiera de alta densidad combinando jerarquía de superficies, bordes de 1px y cifras tabulares que no vibran al actualizarse."
+      },
+      {
+        question: "¿Cómo se estructuran los conocimientos y flujos reutilizables de un agente de diseño en VS Code Copilot?",
+        options: [
+          "Mediante instrucciones globales (.github/copilot-instructions.md), habilidades modulares (SKILL.md) y Prompt Files invocables (.github/prompts/*.prompt.md).",
+          "Pegando manualmente 500 líneas de CSS en cada conversación nueva.",
+          "Guardando las instrucciones únicamente en comentarios de HTML."
+        ],
+        correct: 0,
+        explanation: "Versionar instrucciones, skills y Prompt Files en el repositorio convierte las reglas UX/UI en infraestructura repetible para todo el equipo."
+      },
+      {
+        question: "¿Por qué es obligatorio aplicar font-variant-numeric: tabular-nums en KPIs y tablas financieras?",
+        options: [
+          "Porque asigna el mismo ancho horizontal a todos los dígitos (0-9), manteniendo alineadas las columnas monetarias y evitando temblores visuales en contadores animados.",
+          "Porque convierte automáticamente euros a dólares en el navegador.",
+          "Porque oculta los decimales en pantalla."
+        ],
+        correct: 0,
+        explanation: "Sin tabular-nums, dígitos como '1' y '8' tienen distinto ancho, desalineando importes y provocando vibración lateral cuando cambian los valores."
+      }
+    ],
+
+    "11-ingenieria-visual-databricks-m365-vscode": [
       {
         question: "¿Por qué es crítico desacoplar el HTML en 3 bloques (Design Tokens CSS, Payload JSON window.REPORT_DATA y Motor de Renderizado JS) cuando un agente genera un dashboard en Databricks?",
         options: [
@@ -497,7 +596,7 @@
       }
     ],
 
-    "10-spec-driven-analytics-databricks": [
+    "12-spec-driven-analytics-databricks": [
       {
         question: "¿Qué problema fundamental del método «explorar en chat y pedir un mega-prompt final» resuelve Spec-Driven Analytics en VS Code con GitHub Copilot?",
         options: [
@@ -540,7 +639,50 @@
       }
     ],
 
-    "11-presentaciones-cinematograficas-scrolltide": [
+    "13-autoresearch-ratchet-pyspark-databricks": [
+      {
+        question: "¿Por qué usar el tiempo de ejecución local (wall_time_ms) como métrica principal de un bucle Autoresearch en PySpark es una trampa peligrosa antes de subir a Databricks?",
+        options: [
+          "Porque en local[*] no hay red ni shuffle distribuido ni Photon, y el agente puede 'acelerar' metiendo .toPandas() o .collect() que luego provocan OutOfMemoryError en el Driver de Databricks.",
+          "Porque PySpark no soporta funciones de tiempo en Python 3.10.",
+          "Porque Databricks solo ejecuta código escrito en lenguaje R."
+        ],
+        correct: 0,
+        explanation: "En local con muestras pequeñas, .toPandas() o .collect() parecen rápidos, pero en producción destruyen el Driver. La solución es inspeccionar el plan físico Catalyst (Exchange, PythonUDF, Cartesian) y vetar llamadas peligrosas mediante AST."
+      },
+      {
+        question: "¿Cuál es la función del archivo .eval.sha256 y la carpeta externa ../heldout/ en el patrón Ratchet?",
+        options: [
+          ".eval.sha256 impide que el agente modifique el evaluador eval.py durante las rondas, y ../heldout/ queda fuera del repositorio para validar al cierre que no hubo sobreajuste a los fixtures.",
+          "Sirven para encriptar las contraseñas de Unity Catalog dentro del código del notebook.",
+          "Permiten que GitHub Copilot borre automáticamente la rama main tras cada experimento."
+        ],
+        correct: 0,
+        explanation: "Separar el juez inmutable (verificado por SHA-256) y mantener casos límite ciegos fuera del repo en ../heldout/ evita que el agente haga trampas o memorice los casos de prueba."
+      },
+      {
+        question: "¿Por qué el kit optimiza un archivo src/target_pipeline.py en formato Databricks Source (# Databricks notebook source) en lugar de un archivo .ipynb?",
+        options: [
+          "Porque un .ipynb es un JSON con outputs y execution_count que ensucia los git diff y rompe git reset --hard, mientras que un .py con # COMMAND ---------- tiene diffs limpios y se importa directamente en Databricks.",
+          "Porque Databricks no permite importar archivos con extensión .py.",
+          "Porque los archivos .ipynb no pueden ejecutar código PySpark."
+        ],
+        correct: 0,
+        explanation: "El formato Databricks Source (.py) combina git diffs limpios en VS Code con importación nativa en Databricks Workspace o Git Folders sin necesidad de conversión."
+      },
+      {
+        question: "¿Cómo se complementan el Cuaderno 12 (Spec-Driven Analytics) y el Cuaderno 13 (Autoresearch Ratchet)?",
+        options: [
+          "El Cuaderno 12 define la especificación, el perfil de tablas y produce el Baseline Run 0 funcionalmente correcto; el Cuaderno 13 lo optimiza iterativamente en Catalyst, AST y simplicidad antes de subir a Databricks.",
+          "El Cuaderno 13 sustituye y elimina la necesidad de especificar reglas de negocio o perfilar tablas.",
+          "Son incompatibles porque usan lenguajes de programación distintos."
+        ],
+        correct: 0,
+        explanation: "Optimizar sin especificación previa solo automatiza errores de negocio. Primero Spec-Kit fija la verdad funcional (Run 0) y después el bucle Ratchet optimiza el plan físico y la limpieza del código."
+      }
+    ],
+
+    "14-presentaciones-cinematograficas-scrolltide": [
       {
         question: "¿Cuál es la mecánica fundamental del patrón «Single Sticky Stage + Cámara Lerp» que hace que una presentación estilo Scrolltide se sienta como una película fluida?",
         options: [
@@ -573,46 +715,36 @@
       }
     ],
 
-    "15-autoresearch-ratchet-pyspark-databricks": [
+    "15-arquitectura-chatbot-agentes-a2a-commercial": [
       {
-        question: "¿Por qué usar el tiempo de ejecución local (wall_time_ms) como métrica principal de un bucle Autoresearch en PySpark es una trampa peligrosa antes de subir a Databricks?",
+        question: "En la arquitectura del Chatbot Commercial (Web & App), ¿cuándo se utiliza RAG Híbrido frente al Protocolo A2A (Agent-to-Agent)?",
         options: [
-          "Porque en local[*] no hay red ni shuffle distribuido ni Photon, y el agente puede 'acelerar' metiendo .toPandas() o .collect() que luego provocan OutOfMemoryError en el Driver de Databricks.",
-          "Porque PySpark no soporta funciones de tiempo en Python 3.10.",
-          "Porque Databricks solo ejecuta código escrito en lenguaje R."
+          "RAG Híbrido responde preguntas informativas sobre normativa, productos o guías recuperando chunks verificados; el Protocolo A2A delega tareas operativas transaccionales entre agentes especializados (JSON-RPC 2.0 + SSE) conectados a APIs Core.",
+          "RAG Híbrido ejecuta transferencias bancarias y A2A sirve únicamente para traducir PDFs.",
+          "Ambos son idénticos y nunca pueden coexistir en un mismo orquestador."
         ],
         correct: 0,
-        explanation: "En local con muestras pequeñas, .toPandas() o .collect() parecen rápidos, pero en producción destruyen el Driver. La solución es inspeccionar el plan físico Catalyst (Exchange, PythonUDF, Cartesian) y vetar llamadas peligrosas mediante AST."
+        explanation: "La doble vía separa el conocimiento documental estático/semi-estático (RAG Híbrido) de la orquestación agencial sobre datos vivos y acciones Core (A2A)."
       },
       {
-        question: "¿Cuál es la función del archivo .eval.sha256 y la carpeta externa ../heldout/ en el patrón Ratchet?",
+        question: "¿Qué función cumple el flujo OAuth2 OBO (On-Behalf-Of) en la flota de agentes Python (FastAPI + LangGraph)?",
         options: [
-          ".eval.sha256 impide que el agente modifique el evaluador eval.py durante las rondas, y ../heldout/ queda fuera del repositorio para validar al cierre que no hubo sobreajuste a los fixtures.",
-          "Sirven para encriptar las contraseñas de Unity Catalog dentro del código del notebook.",
-          "Permiten que GitHub Copilot borre automáticamente la rama main tras cada experimento."
+          "Propaga la identidad y permisos reales del usuario autenticado en Web/App hasta las APIs Core bancarias, evitando que un agente escale privilegios o consulte datos de otros clientes.",
+          "Almacena contraseñas en texto plano dentro de las Agent Cards.",
+          "Desactiva la auditoría OpenTelemetry en producción."
         ],
         correct: 0,
-        explanation: "Separar el juez inmutable (verificado por SHA-256) y mantener casos límite ciegos fuera del repo en ../heldout/ evita que el agente haga trampas o memorice los casos de prueba."
+        explanation: "OAuth2 OBO garantiza el principio de mínimo privilegio: cada agente actúa estrictamente con los permisos del usuario que inició la sesión."
       },
       {
-        question: "¿Por qué el kit optimiza un archivo src/target_pipeline.py en formato Databricks Source (# Databricks notebook source) en lugar de un archivo .ipynb?",
+        question: "¿Para qué sirve el archivo /.well-known/agent.json (Agent Card) dentro del estándar A2A?",
         options: [
-          "Porque un .ipynb es un JSON con outputs y execution_count que ensucia los git diff y rompe git reset --hard, mientras que un .py con # COMMAND ---------- tiene diffs limpios y se importa directamente en Databricks.",
-          "Porque Databricks no permite importar archivos con extensión .py.",
-          "Porque los archivos .ipynb no pueden ejecutar código PySpark."
+          "Publica las capacidades, habilidades, esquemas de entrada/salida y requisitos de autenticación de cada agente operativo para que el orquestador pueda descubrirlo e invocarlo dinámicamente.",
+          "Sustituye al motor FastAPI por una hoja de estilos CSS.",
+          "Guarda el historial completo de chats de todos los clientes."
         ],
         correct: 0,
-        explanation: "El formato Databricks Source (.py) combina git diffs limpios en VS Code con importación nativa en Databricks Workspace o Git Folders sin necesidad de conversión."
-      },
-      {
-        question: "¿Cómo se complementan el Cuaderno 10 (Spec-Driven Analytics) y el Cuaderno 15 (Autoresearch Ratchet)?",
-        options: [
-          "El Cuaderno 10 define la especificación, el perfil de tablas y produce el Baseline Run 0 funcionalmente correcto; el Cuaderno 15 lo optimiza iterativamente en Catalyst, AST y simplicidad antes de subir a Databricks.",
-          "El Cuaderno 15 sustituye y elimina la necesidad de especificar reglas de negocio o perfilar tablas.",
-          "Son incompatibles porque usan lenguajes de programación distintos."
-        ],
-        correct: 0,
-        explanation: "Optimizar sin especificación previa solo automatiza errores de negocio. Primero Spec-Kit fija la verdad funcional (Run 0) y después el bucle Ratchet optimiza el plan físico y la limpieza del código."
+        explanation: "La Agent Card actúa como contrato público de descubrimiento e interoperabilidad entre el agente cliente y los agentes especialistas remotos."
       }
     ]
   };

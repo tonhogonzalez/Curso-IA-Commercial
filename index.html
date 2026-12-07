@@ -62,16 +62,16 @@
         <div style="background: linear-gradient(135deg, rgba(139, 92, 246, 0.14) 0%, rgba(6, 182, 212, 0.16) 100%); border: 1.5px solid rgba(139, 92, 246, 0.48); border-radius: var(--radius-lg); padding: 1.2rem 1.4rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
           <div>
             <div style="display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.25rem; flex-wrap: wrap;">
-              <span style="font-size: 1.15rem;">🎬</span>
-              <strong style="color: var(--text-primary); font-size: 0.95rem;">Presentaciones 2.5D/3D C11 (Scrolltide) &amp; Spec-Kit C10</strong>
-              <span style="background: #10b981; color: #04110b; font-size: 0.65rem; font-weight: 800; padding: 0.12rem 0.45rem; border-radius: 4px;">NUEVOS</span>
+              <span style="font-size: 1.15rem;">⚡</span>
+              <strong style="color: var(--text-primary); font-size: 0.95rem;">Databricks PySpark: Spec-Kit C12 &amp; Autoresearch C13</strong>
+              <span style="background: #10b981; color: #04110b; font-size: 0.65rem; font-weight: 800; padding: 0.12rem 0.45rem; border-radius: 4px;">NUEVO</span>
             </div>
             <p style="margin: 0; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.45;">
-              Teatro 3D + Shaders en vivo (<code>/scrolltide.deck</code>) y Spec-Driven Analytics en Databricks (<code>/speckit.*</code>).
+              De la especificación <code>/speckit.*</code> (C12) a la optimización Catalyst en VS Code con <code>/ratchet.*</code> y kit ZIP descargable (C13).
             </p>
           </div>
-          <a href="cuadernos/11-presentaciones-cinematograficas-scrolltide.html" style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: #fff; font-weight: 800; font-size: 0.82rem; padding: 0.6rem 1rem; border-radius: var(--radius-md); text-decoration: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(139, 92, 246, 0.35);">
-            Abrir C11 →
+          <a href="cuadernos/13-autoresearch-ratchet-pyspark-databricks.html" style="background: linear-gradient(135deg, #8b5cf6 0%, #06b6d4 100%); color: #fff; font-weight: 800; font-size: 0.82rem; padding: 0.6rem 1rem; border-radius: var(--radius-md); text-decoration: none; white-space: nowrap; box-shadow: 0 4px 12px rgba(139, 92, 246, 0.35);">
+            Abrir C13 →
           </a>
         </div>
       </div>
@@ -80,9 +80,9 @@
       <div style="max-width: 980px; margin: 1.75rem auto 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 0.75rem 1rem;">
         <div style="display: flex; flex-wrap: wrap; gap: 0.45rem;" id="index-track-filters">
           <button type="button" class="cmap-filter-btn active" data-track-filter="all">Todos los Cuadernos (15)</button>
-          <button type="button" class="cmap-filter-btn" data-track-filter="fundamentos">🧠 Fundamentos & Arquitecturas LLM (C1–C5)</button>
-          <button type="button" class="cmap-filter-btn" data-track-filter="copilot_banca">🏦 M365 Copilot & Banca Comercial (C6–C7, C13–C14)</button>
-          <button type="button" class="cmap-filter-btn" data-track-filter="visual_databricks">📊 Ingeniería Visual, Databricks, 3D & Autoresearch (C8–C12, C15)</button>
+          <button type="button" class="cmap-filter-btn" data-track-filter="fundamentos">🧠 Fundamentos & Arquitecturas LLM (C01–C05)</button>
+          <button type="button" class="cmap-filter-btn" data-track-filter="copilot_banca">🏦 M365 Copilot & Banca Comercial (C06–C09)</button>
+          <button type="button" class="cmap-filter-btn" data-track-filter="visual_databricks">📊 VS Code, Databricks, Visual & Agentes (C10–C15)</button>
         </div>
         <div style="position: relative; flex: 1; min-width: 210px; max-width: 280px;">
           <input type="search" id="index-card-filter" placeholder="Filtrar cuadernos (ej. RORWA, RAG, Excel)..." style="width: 100%; background: var(--bg-secondary); border: 1px solid var(--border-medium); color: var(--text-primary); border-radius: var(--radius-md); padding: 0.42rem 0.75rem; font-size: 0.78rem; outline: none;">
@@ -249,9 +249,53 @@
         </div>
       </a>
 
-      <!-- Episode 08-agentes-vscode-ux-dashboards -->
-      <a href="cuadernos/08-agentes-vscode-ux-dashboards.html" class="episode-card" data-notebook-id="08-agentes-vscode-ux-dashboards" data-track="visual_databricks">
+      <!-- Episode 08-agente-copilot-confluence-po-tier1 -->
+      <a href="cuadernos/08-agente-copilot-confluence-po-tier1.html" class="episode-card" data-notebook-id="08-agente-copilot-confluence-po-tier1" data-track="copilot_banca">
         <div class="ep-number">CUADERNO 08</div>
+        <h3>Agente Especialista de Confluence en M365 Copilot: Arquitectura Graph, SKILL.md (&lt; 8.000 caracteres) y Suite de Mega-Prompts Nivel Banca Tier 1</h3>
+        <div class="ep-guest">M365 Copilot Agent · Microsoft Graph · SKILL.md · 8 Mega-Prompts Tier 1</div>
+        <p class="ep-desc">Cuaderno 08 — Agente Especialista Confluence en M365 Copilot (Estándar Banca Tier 1): SKILL.md completo, Instrucciones del Sistema (< 8.000 caracteres), Conexión al Microsoft Graph, Ensamblador Dinámico y Suite de 8 Mega-Prompts Extensos listos para inyectar contexto.</p>
+        <div class="ep-tags">
+          <span class="ep-tag">M365 Copilot</span>
+          <span class="ep-tag">Copilot Studio</span>
+          <span class="ep-tag">Agente Declarativo</span>
+          <span class="ep-tag">Microsoft Graph</span>
+          <span class="ep-tag">SKILL.md</span>
+          <span class="ep-tag">Confluence</span>
+          <span class="ep-tag">Product Owner</span>
+          <span class="ep-tag">Banca Tier 1</span>
+          <span class="ep-tag">Mega-Prompts</span>
+          <span class="ep-tag">Figma</span>
+          <span class="ep-tag">Shell</span>
+          <span class="ep-tag">SCA PSD2</span>
+          <span class="ep-tag">Chatbot EU AI Act</span>
+          <span class="ep-tag">Red Team</span>
+        </div>
+      </a>
+
+      <!-- Episode 09-agentes-m365-copilot-ui-pptx-xlsx -->
+      <a href="cuadernos/09-agentes-m365-copilot-ui-pptx-xlsx.html" class="episode-card" data-notebook-id="09-agentes-m365-copilot-ui-pptx-xlsx" data-track="copilot_banca">
+        <div class="ep-number">CUADERNO 09</div>
+        <h3>Suite Tri-Agente M365 Copilot: Arquitecto Excel, Arquitecto PPTX y Frontend UI</h3>
+        <div class="ep-guest">M365 Copilot · Teams App Package</div>
+        <p class="ep-desc">Suite completa de 3 Agentes Declarativos para M365 Copilot (Frontend Design UI, Arquitecto PPTX Executive y Arquitecto Excel XLSX): paquetes ZIP descargables, editor de instrucciones menor a 8.000 caracteres, bóveda de archivos OOXML/SKILL.md y 12 Mega-Prompts con inyector de contexto.</p>
+        <div class="ep-tags">
+          <span class="ep-tag">M365 Copilot</span>
+          <span class="ep-tag">Declarative Agents</span>
+          <span class="ep-tag">Copilot Studio</span>
+          <span class="ep-tag">Frontend UI Design</span>
+          <span class="ep-tag">python-pptx</span>
+          <span class="ep-tag">pptxgenjs</span>
+          <span class="ep-tag">openpyxl</span>
+          <span class="ep-tag">OOXML</span>
+          <span class="ep-tag">SKILL.md</span>
+          <span class="ep-tag">Mega-Prompts</span>
+        </div>
+      </a>
+
+      <!-- Episode 10-agentes-vscode-ux-dashboards -->
+      <a href="cuadernos/10-agentes-vscode-ux-dashboards.html" class="episode-card" data-notebook-id="10-agentes-vscode-ux-dashboards" data-track="visual_databricks">
+        <div class="ep-number">CUADERNO 10</div>
         <h3>Agentes en VS Code para UX/UI: Transformando Dashboards HTML con Estándar PaceUI ("Alive UI")</h3>
         <div class="ep-guest">VS Code & UX Design</div>
         <p class="ep-desc">Guía Maestra: Agentes en VS Code para UX/UI en Dashboards HTML. Arquitectura de diseño 'Alive UI' inspirada en PaceUI, creación de agentes y skills locales, configuración de servidores MCP, diseño de tokens CSS y micro-animaciones fluidas (shimmer, border-travel, streaming cursors).</p>
@@ -271,9 +315,9 @@
         </div>
       </a>
 
-      <!-- Episode 09-ingenieria-visual-databricks-m365-vscode -->
-      <a href="cuadernos/09-ingenieria-visual-databricks-m365-vscode.html" class="episode-card" data-notebook-id="09-ingenieria-visual-databricks-m365-vscode" data-track="visual_databricks">
-        <div class="ep-number">CUADERNO 09</div>
+      <!-- Episode 11-ingenieria-visual-databricks-m365-vscode -->
+      <a href="cuadernos/11-ingenieria-visual-databricks-m365-vscode.html" class="episode-card" data-notebook-id="11-ingenieria-visual-databricks-m365-vscode" data-track="visual_databricks">
+        <div class="ep-number">CUADERNO 11</div>
         <h3>Playbook Maestro: Ingeniería Visual en Databricks (PySpark/HTML), Excel Institucional, Skills VS Code &amp; M365 Copilot y Glosario Commercial</h3>
         <div class="ep-guest">Databricks · VS Code · M365 Copilot</div>
         <p class="ep-desc">Playbook Maestro de Ingeniería Visual: 3 Consolas ECharts en Vivo (Atribución Markov/Sankey, Riesgo IFRS 9 y Deal Desk War Room), Empaquetador Databricks PySpark → Email .HTML Local, Excel Institucional (XlsxWriter + Fórmulas Dinámicas 365 sin VBA), Slides PowerPoint Interactivas, Estudio de Infografías SVG, Vídeo Explicativo con Voz y Diccionario Visual de 44 Métricas de Banca Comercial y Riesgos.</p>
@@ -306,9 +350,9 @@
         </div>
       </a>
 
-      <!-- Episode 10-spec-driven-analytics-databricks -->
-      <a href="cuadernos/10-spec-driven-analytics-databricks.html" class="episode-card" data-notebook-id="10-spec-driven-analytics-databricks" data-track="visual_databricks">
-        <div class="ep-number">CUADERNO 10</div>
+      <!-- Episode 12-spec-driven-analytics-databricks -->
+      <a href="cuadernos/12-spec-driven-analytics-databricks.html" class="episode-card" data-notebook-id="12-spec-driven-analytics-databricks" data-track="visual_databricks">
+        <div class="ep-number">CUADERNO 12</div>
         <h3>Spec-Driven Analytics: de la exploración de tablas al notebook de Databricks auditable con GitHub Spec-Kit y VS Code Copilot</h3>
         <div class="ep-guest">Spec-Kit · VS Code Copilot · Databricks</div>
         <p class="ep-desc">Spec-Driven Analytics: adaptación de GitHub Spec-Kit a VS Code + GitHub Copilot + Databricks. Kit completo de comandos /speckit, perfilador automático de tablas, librería de controles de calidad, catálogo de conocimiento persistente, simulador paso a paso y preparación para MCP de Databricks.</p>
@@ -329,9 +373,32 @@
         </div>
       </a>
 
-      <!-- Episode 11-presentaciones-cinematograficas-scrolltide -->
-      <a href="cuadernos/11-presentaciones-cinematograficas-scrolltide.html" class="episode-card" data-notebook-id="11-presentaciones-cinematograficas-scrolltide" data-track="visual_databricks">
-        <div class="ep-number">CUADERNO 11</div>
+      <!-- Episode 13-autoresearch-ratchet-pyspark-databricks -->
+      <a href="cuadernos/13-autoresearch-ratchet-pyspark-databricks.html" class="episode-card" data-notebook-id="13-autoresearch-ratchet-pyspark-databricks" data-track="visual_databricks">
+        <div class="ep-number">CUADERNO 13</div>
+        <h3>Autoresearch &amp; Ratchet Engineering en PySpark: optimización autónoma de pipelines locales con evaluador Catalyst inmutable antes de importar a Databricks</h3>
+        <div class="ep-guest">Autoresearch · PySpark Local · VS Code Copilot · Databricks</div>
+        <p class="ep-desc">Autoresearch y Ratchet Engineering para PySpark en VS Code Copilot con destino Databricks: análisis crítico del patrón karpathy/autoresearch, 4 trampas en local vs clúster, evaluador Catalyst + AST inmutable en 4 capas, 5 prompts corporativos, simulador de 7 rondas y kit descargable (ZIP + PowerShell).</p>
+        <div class="ep-tags">
+          <span class="ep-tag">Autoresearch</span>
+          <span class="ep-tag">Karpathy</span>
+          <span class="ep-tag">Ratchet Loop</span>
+          <span class="ep-tag">PySpark</span>
+          <span class="ep-tag">Databricks</span>
+          <span class="ep-tag">VS Code</span>
+          <span class="ep-tag">GitHub Copilot</span>
+          <span class="ep-tag">Prompt Files</span>
+          <span class="ep-tag">Catalyst Plan</span>
+          <span class="ep-tag">AST Guardrail</span>
+          <span class="ep-tag">assertDataFrameEqual</span>
+          <span class="ep-tag">Held-out</span>
+          <span class="ep-tag">Banca Comercial</span>
+        </div>
+      </a>
+
+      <!-- Episode 14-presentaciones-cinematograficas-scrolltide -->
+      <a href="cuadernos/14-presentaciones-cinematograficas-scrolltide.html" class="episode-card" data-notebook-id="14-presentaciones-cinematograficas-scrolltide" data-track="visual_databricks">
+        <div class="ep-number">CUADERNO 14</div>
         <h3>Presentaciones Cinematográficas 2.5D y 3D (Estilo Scrolltide): Shaders en Vivo, Escenarios Interactivos y Prompts Maestros para VS Code Copilot</h3>
         <div class="ep-guest">Scrolltide · Shaders · 3D Scrollytelling</div>
         <p class="ep-desc">Estudio Maestro de Presentaciones Cinematográficas 2.5D/3D estilo Scrolltide: Shaders en Tiempo Real (Liquid Metal, Aurora, Halftone), Escenario Sticky 3D con Anillo Orbital, Globo de Red, Arquitectura en Explosión Isométrica, Túnel Z-Axis, Catálogo de Componentes Interactivos y Prompts Blindados para VS Code Copilot.</p>
@@ -352,12 +419,12 @@
         </div>
       </a>
 
-      <!-- Episode 12-arquitectura-chatbot-agentes-a2a-commercial -->
-      <a href="cuadernos/12-arquitectura-chatbot-agentes-a2a-commercial.html" class="episode-card" data-notebook-id="12-arquitectura-chatbot-agentes-a2a-commercial" data-track="visual_databricks">
-        <div class="ep-number">CUADERNO 12</div>
+      <!-- Episode 15-arquitectura-chatbot-agentes-a2a-commercial -->
+      <a href="cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html" class="episode-card" data-notebook-id="15-arquitectura-chatbot-agentes-a2a-commercial" data-track="visual_databricks">
+        <div class="ep-number">CUADERNO 15</div>
         <h3>Arquitectura del Chatbot de Commercial en Canales Web y App: Base de Conocimiento (RAG), Protocolo A2A y Agentes Operativos en Python</h3>
         <div class="ep-guest">RAG · Protocolo A2A · Agentes Python · Canales Web &amp; App</div>
-        <p class="ep-desc">Cuaderno 12 — Arquitectura del Chatbot de Commercial en Canales Web y App: Base de Conocimiento Híbrida (RAG), Protocolo A2A (Agent-to-Agent), Flota de Agentes Operativos en Python (FastAPI, LangChain, LangGraph, httpx, Pydantic), Conexión a APIs Core con OAuth2 OBO, Simulador en Tiempo Real y Prompts Maestros para M365 Copilot y ChatGPT.</p>
+        <p class="ep-desc">Cuaderno 15 — Arquitectura del Chatbot de Commercial en Canales Web y App: Base de Conocimiento Híbrida (RAG), Protocolo A2A (Agent-to-Agent), Flota de Agentes Operativos en Python (FastAPI, LangChain, LangGraph, httpx, Pydantic), Conexión a APIs Core con OAuth2 OBO, Simulador en Tiempo Real y Prompts Maestros para M365 Copilot y ChatGPT.</p>
         <div class="ep-tags">
           <span class="ep-tag">Chatbot Banca Comercial</span>
           <span class="ep-tag">Protocolo A2A</span>
@@ -380,73 +447,6 @@
         </div>
       </a>
 
-      <!-- Episode 13-agente-copilot-confluence-po-tier1 -->
-      <a href="cuadernos/13-agente-copilot-confluence-po-tier1.html" class="episode-card" data-notebook-id="13-agente-copilot-confluence-po-tier1" data-track="copilot_banca">
-        <div class="ep-number">CUADERNO 13</div>
-        <h3>13-agente-copilot-confluence-po-tier1</h3>
-        <div class="ep-guest">M365 Copilot Agent · Microsoft Graph · SKILL.md · 8 Mega-Prompts Tier 1</div>
-        <p class="ep-desc">Cuaderno 13 — Agente Especialista Confluence en M365 Copilot (Estándar Banca Tier 1): SKILL.md completo, Instrucciones del Sistema (< 8.000 caracteres), Conexión al Microsoft Graph, Ensamblador Dinámico y Suite de 8 Mega-Prompts Extensos listos para inyectar contexto.</p>
-        <div class="ep-tags">
-          <span class="ep-tag">M365 Copilot</span>
-          <span class="ep-tag">Copilot Studio</span>
-          <span class="ep-tag">Agente Declarativo</span>
-          <span class="ep-tag">Microsoft Graph</span>
-          <span class="ep-tag">SKILL.md</span>
-          <span class="ep-tag">Confluence</span>
-          <span class="ep-tag">Product Owner</span>
-          <span class="ep-tag">Banca Tier 1</span>
-          <span class="ep-tag">Mega-Prompts</span>
-          <span class="ep-tag">Figma</span>
-          <span class="ep-tag">Shell</span>
-          <span class="ep-tag">SCA PSD2</span>
-          <span class="ep-tag">Chatbot EU AI Act</span>
-          <span class="ep-tag">Red Team</span>
-        </div>
-      </a>
-
-      <!-- Episode 14-agentes-m365-copilot-ui-pptx-xlsx -->
-      <a href="cuadernos/14-agentes-m365-copilot-ui-pptx-xlsx.html" class="episode-card" data-notebook-id="14-agentes-m365-copilot-ui-pptx-xlsx" data-track="copilot_banca">
-        <div class="ep-number">CUADERNO 14</div>
-        <h3>Suite Tri-Agente M365 Copilot: Arquitecto Excel, Arquitecto PPTX y Frontend UI</h3>
-        <div class="ep-guest">M365 Copilot · Teams App Package</div>
-        <p class="ep-desc">Suite completa de 3 Agentes Declarativos para M365 Copilot (Frontend Design UI, Arquitecto PPTX Executive y Arquitecto Excel XLSX): paquetes ZIP descargables, editor de instrucciones menor a 8.000 caracteres, bóveda de archivos OOXML/SKILL.md y 12 Mega-Prompts con inyector de contexto.</p>
-        <div class="ep-tags">
-          <span class="ep-tag">M365 Copilot</span>
-          <span class="ep-tag">Declarative Agents</span>
-          <span class="ep-tag">Copilot Studio</span>
-          <span class="ep-tag">Frontend UI Design</span>
-          <span class="ep-tag">python-pptx</span>
-          <span class="ep-tag">pptxgenjs</span>
-          <span class="ep-tag">openpyxl</span>
-          <span class="ep-tag">OOXML</span>
-          <span class="ep-tag">SKILL.md</span>
-          <span class="ep-tag">Mega-Prompts</span>
-        </div>
-      </a>
-
-      <!-- Episode 15-autoresearch-ratchet-pyspark-databricks -->
-      <a href="cuadernos/15-autoresearch-ratchet-pyspark-databricks.html" class="episode-card" data-notebook-id="15-autoresearch-ratchet-pyspark-databricks" data-track="visual_databricks">
-        <div class="ep-number">CUADERNO 15</div>
-        <h3>Autoresearch &amp; Ratchet Engineering en PySpark: optimización autónoma de pipelines locales con evaluador Catalyst inmutable antes de importar a Databricks</h3>
-        <div class="ep-guest">Autoresearch · PySpark Local · VS Code Copilot · Databricks</div>
-        <p class="ep-desc">Autoresearch y Ratchet Engineering para PySpark en VS Code Copilot con destino Databricks: análisis crítico del patrón karpathy/autoresearch, 4 trampas en local vs clúster, evaluador Catalyst + AST inmutable en 4 capas, 5 prompts corporativos, simulador de 7 rondas y kit descargable (ZIP + PowerShell).</p>
-        <div class="ep-tags">
-          <span class="ep-tag">Autoresearch</span>
-          <span class="ep-tag">Karpathy</span>
-          <span class="ep-tag">Ratchet Loop</span>
-          <span class="ep-tag">PySpark</span>
-          <span class="ep-tag">Databricks</span>
-          <span class="ep-tag">VS Code</span>
-          <span class="ep-tag">GitHub Copilot</span>
-          <span class="ep-tag">Prompt Files</span>
-          <span class="ep-tag">Catalyst Plan</span>
-          <span class="ep-tag">AST Guardrail</span>
-          <span class="ep-tag">assertDataFrameEqual</span>
-          <span class="ep-tag">Held-out</span>
-          <span class="ep-tag">Banca Comercial</span>
-        </div>
-      </a>
-
       <!-- Placeholder for future episodes -->
       <div class="episode-card" style="opacity: 0.4; cursor: default; border-style: dashed;">
         <div class="ep-number">CUADERNO PRÓXIMO</div>
@@ -464,12 +464,12 @@
       <div style="background: var(--bg-card); border: 1px solid var(--border-medium); border-radius: var(--radius-xl); padding: 2.25rem; box-shadow: var(--shadow-md);">
         <div style="border-bottom: 2px solid var(--border-subtle); padding-bottom: 1.25rem; margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
           <h2 style="margin: 0; color: var(--text-primary); font-family: var(--font-display); font-size: 1.5rem; display: flex; align-items: center; gap: 10px;">
-            <span>🗺️</span> Mapa Conceptual Interactivo (C1 – C11)
+            <span>🗺️</span> Mapa Conceptual Interactivo (C01 – C15)
           </h2>
-          <span style="background: var(--accent-violet-dim); color: var(--accent-violet); padding: 0.3rem 0.8rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em;">11 CUADERNOS · 56 CONCEPTOS CONECTADOS</span>
+          <span style="background: var(--accent-violet-dim); color: var(--accent-violet); padding: 0.3rem 0.8rem; border-radius: var(--radius-full); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.05em;">15 CUADERNOS · 68 CONCEPTOS CONECTADOS</span>
         </div>
         <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem; line-height: 1.6;">
-          Explora las conexiones entre los fundamentos de IA, arquitecturas LLM, M365 Copilot, ingeniería visual en Databricks/VS Code, Spec-Driven Analytics, Presentaciones Cinematográficas 3D (Scrolltide) y KPIs de Banca Comercial y Riesgos. <strong>Haz clic en un nodo para fijar el foco</strong> y saltar a su sección exacta, o <strong>haz doble clic</strong> para abrir directamente el cuaderno.
+          Explora las conexiones entre los fundamentos de IA, arquitecturas LLM (C01–C05), M365 Copilot en Banca Comercial y agentes declarativos (C06–C09), y VS Code, Databricks, Autoresearch PySpark, Scrolltide 3D y Chatbot A2A (C10–C15). <strong>Haz clic en un nodo para fijar el foco</strong> y saltar a su sección exacta, o <strong>haz doble clic</strong> para abrir directamente el cuaderno.
         </p>
         <div class="concept-map-target"></div>
       </div>

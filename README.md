@@ -48,9 +48,17 @@
 | **02** | **Pensamiento Crítico, Prompting y el Horizonte 2030** | Javier Ideami (*Tengo un Plan*) | *Correlación vs Causalidad, 7 Mandamientos de Dartmouth, Metaprompting, AGI.* |
 | **03** | **Compendio Técnico de IA Generativa** | Compendio Especializado | *Matemáticas, Backprop, Optimización AdamW, KV Cache, RAG, Agentes Autónomos.* |
 | **04** | **El Universo del Transformer y Operatividad de LLMs** | Compendio Docente Avanzado | *Attention Is All You Need, Softmax Saturation, MHA, RoPE/ALiBi, GPT Lifecycle, Grounding, PyTorch.* |
-| **05** | **Compendio Integral: De los Paradigmas al Grounding y Harness** | Módulos 1 a 7: Fundamentos, Optimización, Gradientes, Transformers, GPT & Producción | *Turing vs Conexionismo, Apriori/DIC, Backprop DAG, Autodiff (JVP/VJP, BPTT/RTRL), Órdenes 0/1/2 (SPSA, SGD, Newton), Dinámica SGD/Flat Minima, Momentum, AdaGrad/RMSProp, Sesgo Adam, AdamW, Embeddings, Deducción Varianza 1/√d_k, MHA Complejidad, Número de Condición κ, q-SA, Match2 vs Match3, Attention Is All You Need, Positional Encoding Rotacional, Máscara Causal, Pre-LN vs Post-LN, Inferencia LLM, Unembedding, Muestreo (Temperatura, Top-K, Top-P), Preentrenamiento Causal, Label Smoothing, SFT (LIMA), RLHF (Reward Model + PPO), Grounding (RAG vs GraphRAG/Leiden), Evaluation Harness (MMLU, GSM8K, HellaSwag, ARC), PyTorch/Python.* |
-| **06** | **Guía Práctica de Ingeniería de Prompts Avanzada para Banca Comercial (Tier 1)** | Microsoft 365 Copilot | *Framework OCFE, 150 Prompts (Outlook, Teams, SharePoint, Word, Excel con Python, PowerPoint), Copilot Studio (5 System Prompts) y Copilot Notebooks.* |
-| **07** | **Guía Operativa de Prompts: Migración de ChatGPT Projects a Microsoft Copilot M365** | Guía Operativa & Shadow Testing | *Ingeniería inversa de hilos en ChatGPT (Python/Code Interpreter y Especificación Técnica), System Prompt determinista para Copilot Agents y auditoría A/B en paralelo.* |
+| **05** | **Compendio Integral: De los Paradigmas al Grounding y Harness** | Módulos 1 a 7 | *Turing vs Conexionismo, Autodiff DAG, AdamW, Pre-LN, SFT, RLHF, GraphRAG, Evaluation Harness.* |
+| **06** | **Guía Práctica de Ingeniería de Prompts Avanzada para Banca Comercial (Tier 1)** | Microsoft 365 Copilot | *Framework OCFE, 150 Prompts (Outlook, Teams, SharePoint, Word, Excel, PowerPoint) y Copilot Studio.* |
+| **07** | **Guía Operativa de Prompts: Migración de ChatGPT Projects a Microsoft Copilot M365** | Guía Operativa & Shadow Testing | *Ingeniería inversa de hilos en ChatGPT, System Prompt determinista y auditoría A/B en paralelo.* |
+| **08** | **Agente Especialista de Confluence en M365 Copilot** | Microsoft Graph & SKILL.md | *Instrucciones (< 8.000 chars), enrutador A–E, 8 Mega-Prompts PO Tier 1 y validación SCA PSD2 / EU AI Act.* |
+| **09** | **Suite Tri-Agente M365 Copilot: Arquitecto Excel, PPTX y Frontend UI** | Declarative Agents & Code Interpreter | *3 paquetes ZIP listos para Teams/M365, auditoría OOXML (recalc.py), python-pptx y 12 Mega-Prompts.* |
+| **10** | **Agentes en VS Code para UX/UI: Estándar PaceUI ("Alive UI")** | VS Code & UX Design | *Tokens de luminancia, bordes 1px, tabular-nums, Prompt Files, Skills locales y micro-animaciones CSS.* |
+| **11** | **Playbook Maestro: Ingeniería Visual en Databricks (PySpark/HTML), Excel y PPT** | Databricks · VS Code · M365 Copilot | *Consolas ECharts (Markov/Sankey/IFRS 9/War Room), XlsxWriter, Excel 365, Slides, SVG y Diccionario 44 KPIs.* |
+| **12** | **Spec-Driven Analytics: de la exploración de tablas al notebook de Databricks auditable** | GitHub Spec-Kit · VS Code · Databricks | *Comandos /speckit.*, perfilador 1-shot, librería safe_join(), catálogo persistente y preparación MCP.* |
+| **13** | **Autoresearch & Ratchet Engineering en PySpark (VS Code Copilot → Databricks)** | Autoresearch · PySpark · Databricks | *Evaluador Catalyst inmutable en 4 capas (SHA-256 + AST + Paridad + Shuffles), 5 prompts /ratchet.* y kit ZIP/PS1.* |
+| **14** | **Presentaciones Cinematográficas 2.5D y 3D (Estilo Scrolltide)** | Scrolltide · WebGL · 3D Scrollytelling | *Single Sticky Stage, cámara Lerp, shaders procedurales, objetos 3D mutantes y comando /scrolltide.deck.* |
+| **15** | **Arquitectura del Chatbot Commercial (Web & App): RAG Híbrido y Protocolo A2A** | RAG · Protocolo A2A · Python Agents | *JSON-RPC 2.0 + SSE, Agent Cards, FastAPI, LangGraph, OAuth2 OBO y simulador en tiempo real.* |
 
 ---
 
@@ -82,6 +90,14 @@ Curso_IA_Commercial/
 │   ├── 05-paradigmas-y-computacion.html # Cuaderno 05: Compendio 7 Módulos
 │   ├── 06-m365-copilot-banca-comercial.html # Cuaderno 06: M365 Copilot en Banca Comercial Tier 1
 │   ├── 07-migracion-chatgpt-copilot-m365.html # Cuaderno 07: Migración de ChatGPT Projects a Copilot M365
+│   ├── 08-agente-copilot-confluence-po-tier1.html # Cuaderno 08: Agente Confluence PO Tier 1
+│   ├── 09-agentes-m365-copilot-ui-pptx-xlsx.html # Cuaderno 09: Suite Tri-Agente M365 (UI, PPTX, XLSX)
+│   ├── 10-agentes-vscode-ux-dashboards.html # Cuaderno 10: Agentes VS Code & PaceUI
+│   ├── 11-ingenieria-visual-databricks-m365-vscode.html # Cuaderno 11: Ingeniería Visual, Databricks & Diccionario
+│   ├── 12-spec-driven-analytics-databricks.html # Cuaderno 12: Spec-Driven Analytics (Spec-Kit)
+│   ├── 13-autoresearch-ratchet-pyspark-databricks.html # Cuaderno 13: Autoresearch & Ratchet PySpark
+│   ├── 14-presentaciones-cinematograficas-scrolltide.html # Cuaderno 14: Presentaciones 2.5D/3D Scrolltide
+│   ├── 15-arquitectura-chatbot-agentes-a2a-commercial.html # Cuaderno 15: Chatbot Commercial RAG + A2A
 │   └── _template.html          # Plantilla para nuevos cuadernos
 ├── js/
 │   ├── main.js                 # Control de tema, modo Zen, progreso de lectura

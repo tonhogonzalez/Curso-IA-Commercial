@@ -1,6 +1,6 @@
 # Autoresearch & Ratchet Engineering para PySpark -> Databricks
 
-Kit operativo de **Cuaderno 15** (complementario al Cuaderno 10 *Spec-Driven Analytics*).
+Kit operativo de **Cuaderno 13** (complementario al Cuaderno 12 *Spec-Driven Analytics*).
 Adapta el patrón `karpathy/autoresearch` (MIT) a **Windows + VS Code + GitHub Copilot Agent Mode + PySpark local -> Databricks**.
 
 ## Requisitos previos

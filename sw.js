@@ -1,4 +1,4 @@
-const CACHE_NAME = 'curso-ia-v19';
+const CACHE_NAME = 'curso-ia-v20';
 const ASSETS = [
   './',
   './index.html',
@@ -33,14 +33,14 @@ const ASSETS = [
   './cuadernos/05-paradigmas-y-computacion.html',
   './cuadernos/06-m365-copilot-banca-comercial.html',
   './cuadernos/07-migracion-chatgpt-copilot-m365.html',
-  './cuadernos/08-agentes-vscode-ux-dashboards.html',
-  './cuadernos/09-ingenieria-visual-databricks-m365-vscode.html',
-  './cuadernos/10-spec-driven-analytics-databricks.html',
-  './cuadernos/11-presentaciones-cinematograficas-scrolltide.html',
-  './cuadernos/12-arquitectura-chatbot-agentes-a2a-commercial.html',
-  './cuadernos/13-agente-copilot-confluence-po-tier1.html',
-  './cuadernos/14-agentes-m365-copilot-ui-pptx-xlsx.html',
-  './cuadernos/15-autoresearch-ratchet-pyspark-databricks.html',
+  './cuadernos/08-agente-copilot-confluence-po-tier1.html',
+  './cuadernos/09-agentes-m365-copilot-ui-pptx-xlsx.html',
+  './cuadernos/10-agentes-vscode-ux-dashboards.html',
+  './cuadernos/11-ingenieria-visual-databricks-m365-vscode.html',
+  './cuadernos/12-spec-driven-analytics-databricks.html',
+  './cuadernos/13-autoresearch-ratchet-pyspark-databricks.html',
+  './cuadernos/14-presentaciones-cinematograficas-scrolltide.html',
+  './cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html',
   './css/styles.css',
   './js/main.js',
   './js/exam-data.js',

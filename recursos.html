@@ -394,21 +394,21 @@ No incluyas markdown, saludos ni explicaciones fuera del bloque JSON.</div>
           <h2>
             <span>📖</span> 6. Glosario Integral: IA, M365 Copilot, Ingeniería Visual & Banca Comercial
           </h2>
-          <span class="sim-badge" id="glossary-counter">42 Términos</span>
+          <span class="sim-badge" id="glossary-counter">50 Términos</span>
         </div>
 
         <div class="glossary-controls">
-          <input type="search" id="glossary-search-input" class="glossary-search-input" placeholder="Buscar término o KPI (ej. RORWA, RAROC, IFRS 9, Confirming, OCFE, Databricks, ECharts, KV Cache, RAG)...">
+          <input type="search" id="glossary-search-input" class="glossary-search-input" placeholder="Buscar término o KPI (ej. RORWA, Spec-Kit, Ratchet, A2A, OOXML, OCFE, Databricks, ECharts, KV Cache)...">
           
           <div class="glossary-filter-chips">
-            <button class="glossary-chip active" data-cat="all">Todos (42)</button>
-            <button class="glossary-chip" data-cat="fundamentos">Fundamentos & Matemáticas</button>
-            <button class="glossary-chip" data-cat="arquitectura">Arquitectura & Transformers</button>
-            <button class="glossary-chip" data-cat="hardware">Inferencia & Hardware</button>
-            <button class="glossary-chip" data-cat="rag_agentes">RAG, Agentes & M365 Copilot</button>
-            <button class="glossary-chip" data-cat="alineamiento">Alineamiento & Cognición</button>
-            <button class="glossary-chip" data-cat="banca_riesgos">Banca Comercial & Riesgos (C6/C9)</button>
-            <button class="glossary-chip" data-cat="visual_databricks">Ingeniería Visual & Databricks (C8/C9)</button>
+            <button class="glossary-chip active" data-cat="all">Todos (50)</button>
+            <button class="glossary-chip" data-cat="fundamentos">Fundamentos & Matemáticas (C01–C05)</button>
+            <button class="glossary-chip" data-cat="arquitectura">Arquitectura & Transformers (C01–C05)</button>
+            <button class="glossary-chip" data-cat="hardware">Inferencia & Hardware (C01–C05)</button>
+            <button class="glossary-chip" data-cat="rag_agentes">RAG, M365 Copilot & A2A (C06–C09, C15)</button>
+            <button class="glossary-chip" data-cat="alineamiento">Alineamiento & Cognición (C02–C05)</button>
+            <button class="glossary-chip" data-cat="banca_riesgos">Banca Comercial & Riesgos (C06, C11)</button>
+            <button class="glossary-chip" data-cat="visual_databricks">VS Code, Databricks & Visual (C10–C14)</button>
           </div>
         </div>
 
@@ -822,134 +822,176 @@ No incluyas markdown, saludos ni explicaciones fuera del bloque JSON.</div>
         nbLabel: "Cuaderno 05: Paradigmas & Computación"
       },
 
-      // Banca Comercial, Riesgo de Crédito & Rentabilidad (C6, C9)
+      // Banca Comercial, Riesgo de Crédito & Rentabilidad (C06, C11)
       {
         term: "RORWA (Return on Risk-Weighted Assets)",
         cat: "banca_riesgos",
         desc: "Beneficio Neto Atribuido dividido entre los Activos Ponderados por Riesgo (RWA). Es el KPI maestro en Banca de Empresas para medir la eficiencia en el uso del capital regulatorio.",
-        notebook: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial",
-        nbLabel: "Cuaderno 09: Diccionario Commercial"
+        notebook: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial",
+        nbLabel: "Cuaderno 11: Diccionario Commercial"
       },
       {
         term: "RAROC & Hurdle Rate",
         cat: "banca_riesgos",
         desc: "Rentabilidad ajustada al riesgo ((Ingresos − Costes − Pérdida Esperada) / Capital Económico). Toda operación con RAROC superior al Hurdle Rate (11%–13%) crea valor (EVA > 0).",
-        notebook: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial",
-        nbLabel: "Cuaderno 09: Diccionario Commercial"
+        notebook: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial",
+        nbLabel: "Cuaderno 11: Diccionario Commercial"
       },
       {
         term: "EVA (Economic Value Added)",
         cat: "banca_riesgos",
         desc: "Creación neta de riqueza económica de un cliente o cartera tras descontar el coste del capital absorbido: EVA = Beneficio Neto − (Capital Económico × Cost of Equity).",
-        notebook: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial",
-        nbLabel: "Cuaderno 09: Diccionario Commercial"
+        notebook: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial",
+        nbLabel: "Cuaderno 11: Diccionario Commercial"
       },
       {
         term: "NIM & FTP (Funds Transfer Pricing)",
         cat: "banca_riesgos",
         desc: "El FTP es la tasa interna de tesorería que separa el margen comercial de activo (crédito) y pasivo (depósitos) para calcular el Margen de Intereses Neto (NIM) puro de cada gestor.",
-        notebook: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial",
-        nbLabel: "Cuaderno 09: Diccionario Commercial"
+        notebook: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial",
+        nbLabel: "Cuaderno 11: Diccionario Commercial"
       },
       {
         term: "Confirming & Factoring (Working Capital)",
         cat: "banca_riesgos",
         desc: "Soluciones de financiación de circulante y cadena de suministro (anticipo de facturas a proveedores en Confirming y cesión de cuentas por cobrar con o sin recurso en Factoring).",
-        notebook: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial",
-        nbLabel: "Cuaderno 09: Diccionario Commercial"
+        notebook: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial",
+        nbLabel: "Cuaderno 11: Diccionario Commercial"
       },
       {
         term: "EAD, PD & LGD (Pérdida Esperada)",
         cat: "banca_riesgos",
         desc: "Tríada fundamental del riesgo de crédito: Expected Loss (EL) = EAD (Exposición en Impago) × PD (Probabilidad de Impago) × LGD (Severidad tras garantías).",
-        notebook: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial",
-        nbLabel: "Cuaderno 09: Diccionario Commercial"
+        notebook: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial",
+        nbLabel: "Cuaderno 11: Diccionario Commercial"
       },
       {
         term: "IFRS 9 (Stages 1, 2 y 3) & Cost of Risk (CoR)",
         cat: "banca_riesgos",
         desc: "Clasificación contable de la cartera crediticia en Stage 1 (normal), Stage 2 (vigilancia especial / SICR con provisión Lifetime) y Stage 3 (dudoso / NPL), junto al Coste del Riesgo en bps.",
-        notebook: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial",
-        nbLabel: "Cuaderno 09: Diccionario Commercial"
+        notebook: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial",
+        nbLabel: "Cuaderno 11: Diccionario Commercial"
       },
       {
         term: "Time-to-Yes, Time-to-Cash & Tasa STP",
         cat: "banca_riesgos",
         desc: "KPIs operativos de originación comercial: tiempo desde solicitud hasta aprobación en comité (Time-to-Yes), hasta desembolso (Time-to-Cash) y % de admisión automática sin toque manual (STP).",
-        notebook: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial",
-        nbLabel: "Cuaderno 09: Diccionario Commercial"
+        notebook: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial",
+        nbLabel: "Cuaderno 11: Diccionario Commercial"
       },
       {
         term: "Share of Wallet (SoW) & Cross-Sell Index",
         cat: "banca_riesgos",
         desc: "Cuota de negocio financiero que la empresa mantiene con nuestro banco frente al conjunto del sistema (CIRBE) y número medio de familias de producto contratadas por cliente.",
-        notebook: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial",
-        nbLabel: "Cuaderno 09: Diccionario Commercial"
+        notebook: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial",
+        nbLabel: "Cuaderno 11: Diccionario Commercial"
       },
 
-      // Ingeniería Visual, Databricks & VS Code (C8, C9)
+      // VS Code, Ingeniería Visual, Databricks & Agentes (C08 - C15)
+      {
+        term: "Agente Confluence PO & Microsoft Graph",
+        cat: "rag_agentes",
+        desc: "Agente Copilot Studio (<8.000 chars) con enrutador A–E y ficheros SKILL.md conectado a Teams, Mail y SharePoint para generar historias de usuario y auditoría SCA PSD2.",
+        notebook: "cuadernos/08-agente-copilot-confluence-po-tier1.html#intro",
+        nbLabel: "Cuaderno 08: Agente Confluence PO"
+      },
+      {
+        term: "Suite Tri-Agente M365 & OOXML QA",
+        cat: "rag_agentes",
+        desc: "Tres agentes declarativos ZIP (UI, PPTX y XLSX) con Code Interpreter y recalc.py para generar libros financieros sin errores ni trampa data_only=True.",
+        notebook: "cuadernos/09-agentes-m365-copilot-ui-pptx-xlsx.html#intro",
+        nbLabel: "Cuaderno 09: Suite Tri-Agente M365"
+      },
       {
         term: "Arquitectura de 3 Bloques Desacoplados",
         cat: "visual_databricks",
         desc: "Patrón que separa (1) Motor de Estilos y Design Tokens, (2) Payload JSON precalculado (window.REPORT_DATA) y (3) Motor Reactivo JS, evitando el truncamiento de tokens del LLM.",
-        notebook: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#intro-arquitectura",
-        nbLabel: "Cuaderno 09: Ingeniería Visual"
+        notebook: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#intro-arquitectura",
+        nbLabel: "Cuaderno 11: Ingeniería Visual"
       },
       {
         term: "Design Tokens PaceUI & Hairline Borders",
         cat: "visual_databricks",
         desc: "Sustitución de sombras difusas (shadow-lg) por jerarquía de luminancia en 3 niveles de superficie y bordes de precisión de 1px semitransparentes.",
-        notebook: "cuadernos/08-agentes-vscode-ux-dashboards.html#tokens-diseno",
-        nbLabel: "Cuaderno 08: Agentes VS Code & PaceUI"
+        notebook: "cuadernos/10-agentes-vscode-ux-dashboards.html#tokens-diseno",
+        nbLabel: "Cuaderno 10: Agentes VS Code & PaceUI"
       },
       {
         term: "Tipografía Tabular (tabular-nums)",
         cat: "visual_databricks",
         desc: "Regla CSS obligatoria en dashboards financieros para que todos los dígitos tengan idéntico ancho horizontal, evitando que las tablas y KPIs tiemblen al animar o filtrar.",
-        notebook: "cuadernos/08-agentes-vscode-ux-dashboards.html#tokens-diseno",
-        nbLabel: "Cuaderno 08: Agentes VS Code & PaceUI"
+        notebook: "cuadernos/10-agentes-vscode-ux-dashboards.html#tokens-diseno",
+        nbLabel: "Cuaderno 10: Agentes VS Code & PaceUI"
       },
       {
         term: "Apache ECharts & echarts.connect()",
         cat: "visual_databricks",
         desc: "Motor declarativo de visualización que permite sincronizar cursores entre múltiples gráficos, aplicar universalTransition, dataZoom, Sankey y Parallel Coordinates.",
-        notebook: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#laboratorio-digital-vivo",
-        nbLabel: "Cuaderno 09: Ingeniería Visual"
+        notebook: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#laboratorio-digital-vivo",
+        nbLabel: "Cuaderno 11: Ingeniería Visual"
       },
       {
         term: "Puente Databricks PySpark → Email HTML",
         cat: "visual_databricks",
         desc: "Patrón de ingeniería donde PySpark agrega millones de filas en el clúster y empaqueta un único fichero .HTML autocontenido (Base64 URI) listo para enviarse por correo y abrirse sin servidor.",
-        notebook: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#puente-databricks-pyspark",
-        nbLabel: "Cuaderno 09: Ingeniería Visual"
+        notebook: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#puente-databricks-pyspark",
+        nbLabel: "Cuaderno 11: Ingeniería Visual"
       },
       {
         term: "Atribución Multicanal por Cadenas de Markov",
         cat: "visual_databricks",
         desc: "Modelo probabilístico de atribución digital que mide el Removal Effect de cada punto de contacto (App, Web, Gestor, Simulador) frente al sesgo del modelo Last-Click.",
-        notebook: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#laboratorio-digital-vivo",
-        nbLabel: "Cuaderno 09: Ingeniería Visual"
+        notebook: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#laboratorio-digital-vivo",
+        nbLabel: "Cuaderno 11: Ingeniería Visual"
       },
       {
         term: "Fórmulas Matriciales Excel 365 (LET / PIVOTBY)",
         cat: "visual_databricks",
         desc: "Construcción de cuadros de mando en Excel sin macros VBA (.xlsm bloqueados por seguridad) utilizando matrices dinámicas LET, LAMBDA, AGRUPARPOR, PIVOTBY y barras REPT in-cell.",
-        notebook: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#boveda-prompts-skills",
-        nbLabel: "Cuaderno 09: Ingeniería Visual"
+        notebook: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#boveda-prompts-skills",
+        nbLabel: "Cuaderno 11: Ingeniería Visual"
       },
       {
         term: "Slides PowerPoint Interactivas (Intra-Slide UX)",
         cat: "visual_databricks",
         desc: "Diapositivas ejecutivas 16:9 con pestañas conmutables dentro de la misma lámina, simulador de sensibilidad en vivo para comités y generación mediante Morph + desencadenadores o Web Add-in.",
-        notebook: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#boveda-prompts-skills",
-        nbLabel: "Cuaderno 09: Ingeniería Visual"
+        notebook: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#boveda-prompts-skills",
+        nbLabel: "Cuaderno 11: Ingeniería Visual"
       },
       {
         term: "Estudio de Infografías SVG & Vídeo Explicativo",
         cat: "visual_databricks",
         desc: "Generación mediante agentes de pósters vectoriales SVG de alta densidad y píldoras de vídeo explicativo a 60fps con locución neuronal sincronizada y grabación .webm.",
-        notebook: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#boveda-prompts-skills",
-        nbLabel: "Cuaderno 09: Ingeniería Visual"
+        notebook: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#boveda-prompts-skills",
+        nbLabel: "Cuaderno 11: Ingeniería Visual"
+      },
+      {
+        term: "Spec-Driven Analytics & safe_join()",
+        cat: "visual_databricks",
+        desc: "Adaptación de GitHub Spec-Kit a Databricks (comandos /speckit.*, profile_tables() y safe_join()) para evitar fan-out en JOINs y preservar catálogo de conocimiento.",
+        notebook: "cuadernos/12-spec-driven-analytics-databricks.html#intro",
+        nbLabel: "Cuaderno 12: Spec-Driven Analytics"
+      },
+      {
+        term: "Autoresearch & Ratchet Loop Catalyst",
+        cat: "visual_databricks",
+        desc: "Bucle de optimización autónoma PySpark sobre src/target_pipeline.py contra eval.py bloqueado por SHA-256, guardrail AST anti-OOM y validación externa en ../heldout/.",
+        notebook: "cuadernos/13-autoresearch-ratchet-pyspark-databricks.html#origen-critica",
+        nbLabel: "Cuaderno 13: Autoresearch PySpark"
+      },
+      {
+        term: "Presentaciones 2.5D/3D (Scrolltide)",
+        cat: "visual_databricks",
+        desc: "Scrollytelling cinematográfico con Single Sticky Stage, cámara Lerp, objetos 3D mutantes y shaders WebGL procedurales en archivos HTML autónomos (<65 KB).",
+        notebook: "cuadernos/14-presentaciones-cinematograficas-scrolltide.html#teatro-vivo",
+        nbLabel: "Cuaderno 14: Scrolltide 3D"
+      },
+      {
+        term: "Protocolo A2A, RAG Híbrido & OAuth2 OBO",
+        cat: "rag_agentes",
+        desc: "Arquitectura del Chatbot Commercial Web & App: doble vía documental (RAG Híbrido) y operativa entre agentes Python (FastAPI + LangGraph + JSON-RPC/SSE + OAuth2 OBO).",
+        notebook: "cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html#intro",
+        nbLabel: "Cuaderno 15: Chatbot Commercial A2A"
       }
     ];
 

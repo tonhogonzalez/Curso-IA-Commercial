@@ -166,6 +166,86 @@
       cuaderno: 'Cuaderno 04',
       question: '¿Qué diferencia existe entre el preentrenamiento causal (CLM) y la alineación (RLHF / DPO)?',
       answer: 'El preentrenamiento enseña al modelo el lenguaje y patrones del mundo prediciendo el siguiente token. La alineación ajusta las respuestas para que sean seguras, útiles, veraces y cumplan con las preferencias y directrices éticas humanas.'
+    },
+    {
+      id: 21,
+      category: 'prompting',
+      categoryLabel: 'M365 Copilot & Prompting',
+      cuaderno: 'Cuaderno 06',
+      question: '¿Qué significan las siglas del Framework OCFE para prompts en M365 Copilot en Banca Comercial?',
+      answer: 'Objetivo (qué decisión o documento necesitas), Contexto (audiencia, perímetro y restricciones), Fuente de Datos (archivos SharePoint, correos o tablas exactas) y Expectativa (formato, estructura y controles de salida).'
+    },
+    {
+      id: 22,
+      category: 'rag',
+      categoryLabel: 'M365 Copilot & Agentes',
+      cuaderno: 'Cuaderno 07',
+      question: '¿Qué es el Shadow Testing A/B al migrar un flujo desde ChatGPT Projects a M365 Copilot?',
+      answer: 'Ejecutar en paralelo ambos sistemas sobre los mismos expedientes de prueba y auditar desviaciones numéricas y de formato antes de retirar el flujo previo.'
+    },
+    {
+      id: 23,
+      category: 'rag',
+      categoryLabel: 'M365 Copilot & Agentes',
+      cuaderno: 'Cuaderno 08',
+      question: '¿Cómo supera un agente de Copilot Studio el límite de 8.000 caracteres en Instructions?',
+      answer: 'Mantiene en Instructions un enrutador modular compacto (A–E) y guardrails, delegando plantillas, catálogos UX y prompts largos en ficheros de conocimiento adjuntos (SKILL.md).'
+    },
+    {
+      id: 24,
+      category: 'inferencia',
+      categoryLabel: 'Ingeniería & OOXML',
+      cuaderno: 'Cuaderno 09',
+      question: '¿Por qué abrir un Excel con openpyxl(data_only=True) y llamar a .save() destruye el modelo?',
+      answer: 'Porque openpyxl no evalúa fórmulas y al guardar desde data_only=True sobrescribe cada fórmula dinámica con su valor cacheado estático. Se requiere lectura dual: data_only=False para editar y True solo para leer caché.'
+    },
+    {
+      id: 25,
+      category: 'prompting',
+      categoryLabel: 'VS Code & UX Engineering',
+      cuaderno: 'Cuaderno 10',
+      question: '¿Qué aporta la regla CSS font-variant-numeric: tabular-nums en dashboards ejecutivos PaceUI?',
+      answer: 'Iguala el ancho horizontal de todos los dígitos (0–9) para evitar temblores visuales en contadores animados y mantener alineadas las columnas de importes financieros.'
+    },
+    {
+      id: 26,
+      category: 'optimizacion',
+      categoryLabel: 'Banca Comercial & Databricks',
+      cuaderno: 'Cuaderno 11',
+      question: '¿Cuándo genera valor económico real (EVA > 0) una cartera crediticia según el RORWA?',
+      answer: 'Únicamente cuando el retorno sobre Activos Ponderados por Riesgo (RORWA) supera el Coste de Capital (Ke / Hurdle Rate) exigido por la entidad.'
+    },
+    {
+      id: 27,
+      category: 'optimizacion',
+      categoryLabel: 'Databricks & Spec-Kit',
+      cuaderno: 'Cuaderno 12',
+      question: '¿Qué garantiza la función safe_join() de dq_utils.py en un pipeline PySpark?',
+      answer: 'Comprueba el conteo de filas y la suma exacta de las columnas monetarias críticas antes y después de un LEFT JOIN, lanzando un DQError si detecta multiplicación (fan-out).'
+    },
+    {
+      id: 28,
+      category: 'optimizacion',
+      categoryLabel: 'Databricks & Autoresearch',
+      cuaderno: 'Cuaderno 13',
+      question: '¿Por qué un bucle Ratchet en PySpark local optimiza nodos Catalyst + AST y NO wall_time_ms?',
+      answer: 'Porque en local[*] el agente podría meter .toPandas() o .collect() para ganar segundos en muestras pequeñas y tumbar el Driver de Databricks con OutOfMemoryError. La métrica Catalyst (Exchange, PythonUDF, LOC) y el veto AST evitan esa trampa.'
+    },
+    {
+      id: 29,
+      category: 'transformers',
+      categoryLabel: 'Visualización 2.5D/3D',
+      cuaderno: 'Cuaderno 14',
+      question: '¿Cómo logra Scrolltide 60 FPS continuos en una presentación HTML offline?',
+      answer: 'Mediante un único escenario fijo (Single Sticky Stage) con interpolación amortiguada (currentP += (targetP - currentP) * 0.08) que sincroniza shaders WebGL, objeto 3D y tarjetas narrativas.'
+    },
+    {
+      id: 30,
+      category: 'rag',
+      categoryLabel: 'RAG & Protocolo A2A',
+      cuaderno: 'Cuaderno 15',
+      question: '¿Cómo colaboran RAG Híbrido y el Protocolo A2A + OAuth2 OBO en el Chatbot Commercial?',
+      answer: 'RAG Híbrido resuelve consultas documentales/normativas; el Protocolo A2A (Agent Cards + JSON-RPC/SSE) delega acciones operativas a agentes Python propagando la identidad real del cliente con OAuth2 OBO.'
     }
   ];
 
@@ -255,7 +335,7 @@
           <div class="fc-header">
             <div>
               <h3 class="fc-title">Tarjetas de Repaso Espaciado</h3>
-              <p class="fc-subtitle">Domina los 20 conceptos técnicos y matemáticos fundamentales de los 4 cuadernos formativos.</p>
+              <p class="fc-subtitle">Domina los ${totalCards} conceptos técnicos clave distribuidos en los 15 cuadernos del curso (Fundamentos, M365 Copilot y Databricks/VS Code).</p>
             </div>
             <div class="fc-stats-badge">
               <div class="fc-stats-label">Nivel de Dominio</div>

@@ -1,7 +1,7 @@
 # Contrato del Experimento — Autoresearch PySpark -> Databricks
 
 ## Identificación
-- **Objetivo (`GOAL`)**: Optimizar el pipeline PySpark `transform_cartera` (caso Circulante × Rentabilidad del Cuaderno 10) minimizando el coste estructural del plan físico Catalyst (`Exchange` / shuffles, `PythonUDF` / `BatchEvalPython`, joins cartesianos y scans redundantes) manteniendo **100% de paridad exacta** de esquema e importes y **0 antipatrones Databricks**.
+- **Objetivo (`GOAL`)**: Optimizar el pipeline PySpark `transform_cartera` (caso Circulante × Rentabilidad del Cuaderno 12) minimizando el coste estructural del plan físico Catalyst (`Exchange` / shuffles, `PythonUDF` / `BatchEvalPython`, joins cartesianos y scans redundantes) manteniendo **100% de paridad exacta** de esquema e importes y **0 antipatrones Databricks**.
 - **Archivo mutable único (`TARGET`)**: `src/target_pipeline.py`
 - **Evaluador inmutable (`EVAL_CMD`)**: `python autoresearch/eval.py`
 - **Dirección (`DIRECTION`)**: `LOWER` (menor `metric` es mejor)

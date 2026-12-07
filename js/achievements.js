@@ -338,7 +338,7 @@
     const DEFINITIONS = [
         // Bronce (Fáciles)
         { id: 'first_step', title: 'Primer Paso', description: 'Abre cualquier cuaderno por primera vez.', icon: '🔰', tier: 'bronce' },
-        { id: 'explorer', title: 'Explorador', description: 'Visita los 5 cuadernos de la plataforma.', icon: '🗺️', tier: 'bronce' },
+        { id: 'explorer', title: 'Explorador', description: 'Visita al menos 5 cuadernos distintos de la plataforma.', icon: '🗺️', tier: 'bronce' },
         { id: 'curious', title: 'Curioso', description: 'Utiliza la función de búsqueda por primera vez.', icon: '🔍', tier: 'bronce' },
         { id: 'open_lab', title: 'Laboratorio Abierto', description: 'Visita la página de Recursos.', icon: '🧪', tier: 'bronce' },
         { id: 'canvas_artist', title: 'Artista del Lienzo', description: 'Crea una nota en el Lienzo (muro).', icon: '🎨', tier: 'bronce' },
@@ -348,14 +348,14 @@
         { id: 'quiz_sage', title: 'Sabio del Quiz', description: 'Obtén 100% en el quiz de cualquier cuaderno.', icon: '🧠', tier: 'plata' },
         { id: 'compulsive_highlighter', title: 'Subrayador Compulsivo', description: 'Crea 10 subrayados en total.', icon: '🖍️', tier: 'plata' },
         { id: 'early_night_owl', title: 'Madrugador / Noctámbulo', description: 'Estudia antes de las 7am o después de medianoche.', icon: '🦉', tier: 'plata' },
-        { id: 'five_of_five', title: 'Cinco de Cinco', description: 'Completa al 100% el progreso de los 5 cuadernos.', icon: '🖐️', tier: 'plata' },
+        { id: 'five_of_five', title: 'Coleccionista (5 Cuadernos)', description: 'Completa al 100% el progreso de 5 cuadernos.', icon: '🖐️', tier: 'plata' },
         
         // Oro (Difíciles)
         { id: 'brilliant_mind', title: 'Mente Brillante', description: 'Acierta 10 flashcards de forma consecutiva.', icon: '💡', tier: 'oro' },
         { id: 'speedster', title: 'Velocista', description: 'Aprueba el examen de certificación en menos de 45 minutos.', icon: '⚡', tier: 'oro' },
         { id: 'certified_master', title: 'Maestro Certificado', description: 'Obtén más del 90% de puntuación en el examen.', icon: '🎓', tier: 'oro' },
         { id: 'polymath', title: 'Polímata', description: 'Utiliza al menos 5 simuladores interactivos diferentes.', icon: '🧩', tier: 'oro' },
-        { id: 'ai_architect', title: 'Arquitecto IA', description: 'Completa todos los cuadernos, el examen y usa todos los simuladores.', icon: '🏛️', tier: 'oro' }
+        { id: 'ai_architect', title: 'Arquitecto IA', description: 'Completa 5+ cuadernos, aprueba el examen maestro y domina al menos 5 simuladores.', icon: '🏛️', tier: 'oro' }
     ];
 
     const STORAGE_KEY = 'curso_ia_achievements';
@@ -690,8 +690,8 @@
 
         trackNotebookVisit(path) {
             let visits = JSON.parse(localStorage.getItem('ach_notebook_visits') || '[]');
-            const match = path.match(/(cuaderno|modulo)[-_]?(\d+|[a-z]+)/i);
-            const nbId = match ? match[0] : path;
+            const slugMatch = path.match(/\/(\d{2}-[^/?#]+\.html)/i) || path.match(/(cuaderno|modulo)[-_]?(\d+|[a-z]+)/i);
+            const nbId = slugMatch ? slugMatch[1] || slugMatch[0] : path;
             
             if (!visits.includes(nbId)) {
                 visits.push(nbId);

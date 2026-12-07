@@ -78,12 +78,14 @@ const requiredFiles = [
   'cuadernos/05-paradigmas-y-computacion.html',
   'cuadernos/06-m365-copilot-banca-comercial.html',
   'cuadernos/07-migracion-chatgpt-copilot-m365.html',
-  'cuadernos/08-agentes-vscode-ux-dashboards.html',
-  'cuadernos/09-ingenieria-visual-databricks-m365-vscode.html',
-  'cuadernos/10-spec-driven-analytics-databricks.html',
-  'cuadernos/11-presentaciones-cinematograficas-scrolltide.html',
-  'cuadernos/14-agentes-m365-copilot-ui-pptx-xlsx.html',
-  'cuadernos/15-autoresearch-ratchet-pyspark-databricks.html',
+  'cuadernos/08-agente-copilot-confluence-po-tier1.html',
+  'cuadernos/09-agentes-m365-copilot-ui-pptx-xlsx.html',
+  'cuadernos/10-agentes-vscode-ux-dashboards.html',
+  'cuadernos/11-ingenieria-visual-databricks-m365-vscode.html',
+  'cuadernos/12-spec-driven-analytics-databricks.html',
+  'cuadernos/13-autoresearch-ratchet-pyspark-databricks.html',
+  'cuadernos/14-presentaciones-cinematograficas-scrolltide.html',
+  'cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html',
   'assets/m365-agents/M365_Agent_Frontend_Design_UI.zip',
   'assets/m365-agents/M365_Agent_PPTX_Executive.zip',
   'assets/m365-agents/M365_Agent_XLSX_Architect.zip',
@@ -107,12 +109,14 @@ const htmlFiles = [
   'cuadernos/01-pep-martorell.html', 'cuadernos/02-javier-ideami.html',
   'cuadernos/03-compendio-tecnico.html', 'cuadernos/04-el-universo-del-transformer.html',
   'cuadernos/05-paradigmas-y-computacion.html', 'cuadernos/06-m365-copilot-banca-comercial.html',
-  'cuadernos/07-migracion-chatgpt-copilot-m365.html', 'cuadernos/08-agentes-vscode-ux-dashboards.html',
-  'cuadernos/09-ingenieria-visual-databricks-m365-vscode.html',
-  'cuadernos/10-spec-driven-analytics-databricks.html',
-  'cuadernos/11-presentaciones-cinematograficas-scrolltide.html',
-  'cuadernos/14-agentes-m365-copilot-ui-pptx-xlsx.html',
-  'cuadernos/15-autoresearch-ratchet-pyspark-databricks.html'
+  'cuadernos/07-migracion-chatgpt-copilot-m365.html', 'cuadernos/08-agente-copilot-confluence-po-tier1.html',
+  'cuadernos/09-agentes-m365-copilot-ui-pptx-xlsx.html',
+  'cuadernos/10-agentes-vscode-ux-dashboards.html',
+  'cuadernos/11-ingenieria-visual-databricks-m365-vscode.html',
+  'cuadernos/12-spec-driven-analytics-databricks.html',
+  'cuadernos/13-autoresearch-ratchet-pyspark-databricks.html',
+  'cuadernos/14-presentaciones-cinematograficas-scrolltide.html',
+  'cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html'
 ];
 
 htmlFiles.forEach(file => {
@@ -125,8 +129,9 @@ htmlFiles.forEach(file => {
   assert(content.includes('viewport'), `${file}: tiene meta viewport`);
   assert(content.includes('</html>'), `${file}: cierra tag html`);
   assert(content.includes('manifest.json'), `${file}: enlaza manifest.json`);
-  const openIframes = (content.match(/<iframe\b/gi) || []).length;
-  const closeIframes = (content.match(/<\/iframe>/gi) || []).length;
+  const htmlNoScripts = content.replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi, '');
+  const openIframes = (htmlNoScripts.match(/<iframe\b/gi) || []).length;
+  const closeIframes = (htmlNoScripts.match(/<\/iframe>/gi) || []).length;
   assert(openIframes === closeIframes, `${file}: tags <iframe> balanceados (${openIframes}/${closeIframes})`);
 });
 
@@ -140,12 +145,14 @@ const cuadernoFiles = [
   'cuadernos/01-pep-martorell.html', 'cuadernos/02-javier-ideami.html',
   'cuadernos/03-compendio-tecnico.html', 'cuadernos/04-el-universo-del-transformer.html',
   'cuadernos/05-paradigmas-y-computacion.html', 'cuadernos/06-m365-copilot-banca-comercial.html',
-  'cuadernos/07-migracion-chatgpt-copilot-m365.html', 'cuadernos/08-agentes-vscode-ux-dashboards.html',
-  'cuadernos/09-ingenieria-visual-databricks-m365-vscode.html',
-  'cuadernos/10-spec-driven-analytics-databricks.html',
-  'cuadernos/11-presentaciones-cinematograficas-scrolltide.html',
-  'cuadernos/14-agentes-m365-copilot-ui-pptx-xlsx.html',
-  'cuadernos/15-autoresearch-ratchet-pyspark-databricks.html'
+  'cuadernos/07-migracion-chatgpt-copilot-m365.html', 'cuadernos/08-agente-copilot-confluence-po-tier1.html',
+  'cuadernos/09-agentes-m365-copilot-ui-pptx-xlsx.html',
+  'cuadernos/10-agentes-vscode-ux-dashboards.html',
+  'cuadernos/11-ingenieria-visual-databricks-m365-vscode.html',
+  'cuadernos/12-spec-driven-analytics-databricks.html',
+  'cuadernos/13-autoresearch-ratchet-pyspark-databricks.html',
+  'cuadernos/14-presentaciones-cinematograficas-scrolltide.html',
+  'cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html'
 ];
 
 cuadernoFiles.forEach(file => {
@@ -301,7 +308,7 @@ scrolltideSlugs.forEach(slug => {
   assert(fileExists(`assets/scrolltide/${slug}-poster.jpg`), `Poster limpio existe: assets/scrolltide/${slug}-poster.jpg`);
 });
 
-['presentacion-ridge-ia-digital-commercial.html', 'cuadernos/11-presentaciones-cinematograficas-scrolltide.html'].forEach(file => {
+['presentacion-ridge-ia-digital-commercial.html', 'cuadernos/14-presentaciones-cinematograficas-scrolltide.html'].forEach(file => {
   const html = readFile(file);
   assert(!html.includes('r2.dev/previews/'), `${file}: no utiliza vídeos con texto quemado (r2.dev/previews/)`);
   const vm = require('vm');
@@ -314,65 +321,95 @@ scrolltideSlugs.forEach(slug => {
   });
 });
 
-// Verificación específica Cuaderno 14 (Suite 3 Agentes M365 Copilot: JSON + JS AST + Prompts)
-(function checkCuaderno14() {
-  const c14Path = 'cuadernos/14-agentes-m365-copilot-ui-pptx-xlsx.html';
-  if (!fileExists(c14Path)) return;
-  const html = readFile(c14Path);
+// Verificación específica Cuaderno 09 (Suite 3 Agentes M365 Copilot: JSON + JS AST + Prompts)
+(function checkCuaderno09() {
+  const c09Path = 'cuadernos/09-agentes-m365-copilot-ui-pptx-xlsx.html';
+  if (!fileExists(c09Path)) return;
+  const html = readFile(c09Path);
   const vm = require('vm');
   const jsonMatch = html.match(/<script type="application\/json" id="c14-agents-data">([\s\S]*?)<\/script>/);
-  assert(!!jsonMatch, `${c14Path}: contiene bloque JSON #c14-agents-data`);
+  assert(!!jsonMatch, `${c09Path}: contiene bloque JSON #c14-agents-data`);
   if (jsonMatch) {
     let parsed = null;
     try { parsed = JSON.parse(jsonMatch[1]); } catch (e) {}
-    assert(!!parsed && Array.isArray(parsed.agents) && parsed.agents.length === 3, `${c14Path}: JSON válido con exactamente 3 agentes declarativos`);
+    assert(!!parsed && Array.isArray(parsed.agents) && parsed.agents.length === 3, `${c09Path}: JSON válido con exactamente 3 agentes declarativos`);
     if (parsed && Array.isArray(parsed.agents)) {
       parsed.agents.forEach(a => {
-        assert(a.instructionsOriginal.length > 0 && a.instructionsOriginal.length < 8000, `${c14Path}: ${a.key} instrucciones originales < 8.000 chars (${a.instructionsOriginal.length})`);
-        assert(a.instructionsExtended.length > 0 && a.instructionsExtended.length < 8000, `${c14Path}: ${a.key} instrucciones extendidas < 8.000 chars (${a.instructionsExtended.length})`);
+        assert(a.instructionsOriginal.length > 0 && a.instructionsOriginal.length < 8000, `${c09Path}: ${a.key} instrucciones originales < 8.000 chars (${a.instructionsOriginal.length})`);
+        assert(a.instructionsExtended.length > 0 && a.instructionsExtended.length < 8000, `${c09Path}: ${a.key} instrucciones extendidas < 8.000 chars (${a.instructionsExtended.length})`);
       });
     }
-    assert(!!parsed && Array.isArray(parsed.prompts) && parsed.prompts.length === 12, `${c14Path}: contiene exactamente 12 Mega-Prompts`);
+    assert(!!parsed && Array.isArray(parsed.prompts) && parsed.prompts.length === 12, `${c09Path}: contiene exactamente 12 Mega-Prompts`);
     if (parsed && Array.isArray(parsed.prompts)) {
       parsed.prompts.forEach(p => {
-        assert(p.lines >= 75 && p.chars >= 5500 && p.prompt.includes('=== CONTEXTO DEL PROYECTO'), `${c14Path}: Mega-Prompt ${p.code} cumple >=75 líneas (${p.lines}), >=5500 chars (${p.chars}) y bloque contexto`);
+        assert(p.lines >= 75 && p.chars >= 5500 && p.prompt.includes('=== CONTEXTO DEL PROYECTO'), `${c09Path}: Mega-Prompt ${p.code} cumple >=75 líneas (${p.lines}), >=5500 chars (${p.chars}) y bloque contexto`);
       });
     }
   }
   const inlineJsScripts = [...html.matchAll(/<script(?![^>]*src=)(?![^>]*type="application\/json")[^>]*>([\s\S]*?)<\/script>/gi)];
-  assert(inlineJsScripts.length > 0, `${c14Path}: contiene bloque <script> JS inline`);
+  assert(inlineJsScripts.length > 0, `${c09Path}: contiene bloque <script> JS inline`);
   inlineJsScripts.forEach((m, idx) => {
     let ok = true, err = '';
-    try { new vm.Script(m[1], { filename: `${c14Path}#inline-${idx}` }); } catch (e) { ok = false; err = e.message; }
-    assert(ok, `${c14Path}: sintaxis JS inline #${idx + 1} válida (AST parse)${err ? ' - ' + err : ''}`);
+    try { new vm.Script(m[1], { filename: `${c09Path}#inline-${idx}` }); } catch (e) { ok = false; err = e.message; }
+    assert(ok, `${c09Path}: sintaxis JS inline #${idx + 1} válida (AST parse)${err ? ' - ' + err : ''}`);
   });
 })();
 
-// Verificación específica Cuaderno 15 (Autoresearch PySpark -> Databricks)
-(function checkCuaderno15() {
-  const c15Path = 'cuadernos/15-autoresearch-ratchet-pyspark-databricks.html';
-  if (!fileExists(c15Path)) return;
-  const html = readFile(c15Path);
+// Verificación específica Cuaderno 13 (Autoresearch PySpark -> Databricks)
+(function checkCuaderno13() {
+  const c13Path = 'cuadernos/13-autoresearch-ratchet-pyspark-databricks.html';
+  if (!fileExists(c13Path)) return;
+  const html = readFile(c13Path);
   const vm = require('vm');
   const jsonMatch = html.match(/<script type="application\/json" id="ar-kit-data">([\s\S]*?)<\/script>/);
-  assert(!!jsonMatch, `${c15Path}: contiene bloque JSON #ar-kit-data`);
+  assert(!!jsonMatch, `${c13Path}: contiene bloque JSON #ar-kit-data`);
   if (jsonMatch) {
     let parsed = null;
     try { parsed = JSON.parse(jsonMatch[1]); } catch (e) {}
-    assert(!!parsed && Array.isArray(parsed) && parsed.length === 12, `${c15Path}: JSON válido con exactamente 12 ficheros del kit`);
+    assert(!!parsed && Array.isArray(parsed) && parsed.length === 12, `${c13Path}: JSON válido con exactamente 12 ficheros del kit`);
     if (Array.isArray(parsed)) {
       parsed.forEach(item => {
         const diskPath = `skills/autoresearch-pyspark-databricks/${item.path}`;
-        assert(fileExists(diskPath), `${c15Path}: existe fichero espejo en disco ${diskPath}`);
+        assert(fileExists(diskPath), `${c13Path}: existe fichero espejo en disco ${diskPath}`);
       });
     }
   }
   const inlineJsScripts = [...html.matchAll(/<script(?![^>]*src=)(?![^>]*type="application\/json")[^>]*>([\s\S]*?)<\/script>/gi)];
-  assert(inlineJsScripts.length > 0, `${c15Path}: contiene bloque <script> JS inline`);
+  assert(inlineJsScripts.length > 0, `${c13Path}: contiene bloque <script> JS inline`);
   inlineJsScripts.forEach((m, idx) => {
     let ok = true, err = '';
-    try { new vm.Script(m[1], { filename: `${c15Path}#inline-${idx}` }); } catch (e) { ok = false; err = e.message; }
-    assert(ok, `${c15Path}: sintaxis JS inline #${idx + 1} válida (AST parse)${err ? ' - ' + err : ''}`);
+    try { new vm.Script(m[1], { filename: `${c13Path}#inline-${idx}` }); } catch (e) { ok = false; err = e.message; }
+    assert(ok, `${c13Path}: sintaxis JS inline #${idx + 1} válida (AST parse)${err ? ' - ' + err : ''}`);
+  });
+})();
+
+// Integridad global de enlaces y cobertura 01-15
+(function checkOrderAndLinks() {
+  const legacySlugs = [
+    'cuadernos/08-agentes-',
+    'cuadernos/09-ingenieria-',
+    'cuadernos/10-spec-',
+    'cuadernos/11-presentaciones-',
+    'cuadernos/12-arquitectura-',
+    'cuadernos/13-agente-',
+    'cuadernos/14-agentes-',
+    'cuadernos/15-autoresearch-'
+  ];
+  const filesToScan = ['index.html', 'recursos.html', 'sw.js', 'js/main.js', 'js/concept-map.js', 'js/quiz.js', ...cuadernoFiles];
+  filesToScan.forEach(f => {
+    if (!fileExists(f)) return;
+    const txt = readFile(f);
+    legacySlugs.forEach(slug => {
+      assert(!txt.includes(slug), `${f}: sin enlaces rotos al slug antiguo (${slug})`);
+    });
+  });
+
+  const quizTxt = readFile('js/quiz.js');
+  const mainTxt = readFile('js/main.js');
+  cuadernoFiles.forEach(f => {
+    const id = f.replace('cuadernos/', '').replace('.html', '');
+    assert(quizTxt.includes(`"${id}"`), `js/quiz.js contiene cuestionario para ${id}`);
+    assert(mainTxt.includes(`${id}.html`), `js/main.js incluye paginación para ${id}.html`);
   });
 })();
 

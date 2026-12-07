@@ -30,9 +30,9 @@ for (const file of files) {
   const metaBadgeMatch = html.match(/<span class="meta-badge">([^<]+)<\/span>/);
   const number = metaBadgeMatch ? metaBadgeMatch[1].toUpperCase() : `CUADERNO ${id.split('-')[0]}`;
 
-  // Title
-  const titleMatch = html.match(/<h1 class="page-title">([^<]+)<\/h1>/);
-  const title = titleMatch ? titleMatch[1].trim() : id;
+  // Title (permite tags internos como <code> y los limpia)
+  const titleMatch = html.match(/<h1 class="page-title">([\s\S]*?)<\/h1>/);
+  const title = titleMatch ? titleMatch[1].replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim() : id;
 
   // Guest
   const guestMatch = html.match(/<div class="guest-info">\s*<h3>([^<]+)<\/h3>/);
@@ -118,8 +118,8 @@ let cardsHtml = '\n';
 for (const nb of notebooks) {
   const numPrefix = parseInt(nb.id.split('-')[0], 10) || 0;
   let track = 'fundamentos';
-  if (numPrefix === 6 || numPrefix === 7 || numPrefix === 13 || numPrefix === 14) track = 'copilot_banca';
-  else if (numPrefix >= 8) track = 'visual_databricks';
+  if (numPrefix >= 6 && numPrefix <= 9) track = 'copilot_banca';
+  else if (numPrefix >= 10) track = 'visual_databricks';
 
   cardsHtml += `      <!-- Episode ${nb.id} -->\n`;
   cardsHtml += `      <a href="${nb.file}" class="episode-card" data-notebook-id="${nb.id}" data-track="${track}">\n`;

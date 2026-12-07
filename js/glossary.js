@@ -42,16 +42,27 @@
     "ventana de contexto": "Capacidad máxima de tokens (p. ej. 128k o 1M de tokens) que el modelo puede atender simultáneamente en una sola llamada de inferencia.",
     "alineamiento": "Conjunto de técnicas (SFT, RLHF, DPO, Constitutional AI) para garantizar que el modelo sea veraz, seguro y fiel a la intención del usuario.",
 
-    // 2. M365 Copilot, Agentes & Productividad Bancaria (C6 - C7)
+    // 2. M365 Copilot, Agentes & Productividad Bancaria (C06 - C09)
     "framework ocfe": "Estándar de prompting corporativo para M365 Copilot: Objetivo + Contexto (archivos/datos) + Fuente + Expectativa de formato de salida.",
     "ocfe": "Fórmula de prompting empresarial en M365 Copilot: Objetivo, Contexto, Fuente documental y Expectativa de salida.",
     "copilot studio": "Plataforma de Microsoft 365 para diseñar agentes declarativos y flujos autónomos conectados a SharePoint, Dataverse y APIs corporativas.",
     "shadow testing": "Despliegue en sombra: validación de un agente IA en paralelo al proceso humano real sin impacto en cliente hasta certificar su precisión.",
     "work iq": "Capa de inteligencia organizacional sobre Microsoft Graph que conecta correos, reuniones, documentos y flujos de trabajo del empleado.",
+    "microsoft graph": "API unificada de Microsoft 365 que expone reuniones Teams, correos, chats y SharePoint con permisos delegados para agentes Copilot.",
+    "ooxml": "Open Packaging Conventions XML: formato interno estándar de archivos .xlsx y .pptx cuyas fórmulas en Excel deben escribirse en inglés canónico con comas.",
 
-    // 3. Ingeniería Visual, Databricks, Python & VS Code (C8 - C9)
+    // 3. VS Code, Ingeniería Visual, Databricks & Agentes (C10 - C15)
     "databricks": "Plataforma unificada de analítica y Lakehouse basada en Apache Spark donde se procesan grandes volúmenes de datos bancarios y digitales con PySpark.",
     "pyspark": "Interfaz de Python para Apache Spark que permite agregar millones de registros distribuidos y empaquetar payloads JSON ligeros para dashboards HTML.",
+    "unity catalog": "Capa unificada de gobernanza de datos e IA en Databricks (catálogo.esquema.tabla) con linaje, permisos y control de acceso fino.",
+    "photon": "Motor de ejecución vectorizado nativo en C++ de Databricks que acelera consultas Spark SQL siempre que no existan Python UDFs fila a fila.",
+    "spec-kit": "Metodología Spec-Driven Analytics (C12): sustituye hilos efímeros de chat por ficheros vivos (constitution.md, spec.md, data-model.md, plan.md).",
+    "safe_join": "Función de control de calidad (dq_utils.py) que valida filas e importes monetarios antes y después de un JOIN PySpark para impedir fan-out.",
+    "ratchet loop": "Bucle de optimización autónoma en Git (C13): mantiene cada cambio que mejora una métrica inmutable y revierte cualquier fallo con git reset --hard.",
+    "catalyst": "Optimizador de consultas de Apache Spark cuyo plan físico (Exchange, BatchEvalPython, BroadcastNestedLoopJoin) permite evaluar pipelines sin ruido local.",
+    "protocolo a2a": "Estándar abierto Agent-to-Agent (JSON-RPC 2.0 + SSE + Agent Cards) para que un orquestador delegue tareas operativas entre agentes especialistas.",
+    "oauth2 obo": "On-Behalf-Of: flujo de seguridad que propaga la identidad y permisos reales del usuario autenticado hasta las APIs Core bancarias.",
+    "scrolltide": "Patrón de presentaciones 2.5D/3D (C14) con Single Sticky Stage, cámara Lerp y shaders WebGL procedurales en archivos HTML autónomos.",
     "apache echarts": "Motor de visualización declarativa en JavaScript con soporte de WebGL/Canvas, gráficos conectados (echarts.connect), Sankey, Parallel Coordinates y universalTransition.",
     "echarts": "Motor gráfico declarativo de alto rendimiento ideal para dashboards HTML ejecutivos con cross-filtering, dataZoom y transiciones morfodinámicas.",
     "paceui": "Estética de ingeniería visual de precisión: fondos multicapa por luminancia, bordes hairline de 1px semitransparentes y tipografía tabular sin sombras difusas.",
@@ -60,7 +71,7 @@
     "cadenas de markov": "Modelo probabilístico estocástico que calcula el efecto de remoción de cada canal o estado para atribución multicanal y matrices de transición de riesgo.",
     "xlsxwriter": "Motor Python para generar libros Excel (.xlsx) institucionales con formato matricial corporativo, fórmulas dinámicas y gráficos nativos desde Databricks.",
 
-    // 4. Banca Comercial, Riesgo de Crédito & Rentabilidad (C6 / C9)
+    // 4. Banca Comercial, Riesgo de Crédito & Rentabilidad (C06 / C11)
     "rorwa": "Return on Risk-Weighted Assets (Beneficio Neto / RWA). Métrica reina en Banca de Empresas que mide el retorno generado por cada unidad de capital regulatorio consumido.",
     "raroc": "Risk-Adjusted Return on Capital ((Ingresos − Costes − Pérdida Esperada) / Capital Económico). Rentabilidad ajustada al riesgo frente al Hurdle Rate del banco.",
     "eva": "Economic Value Added. Valor económico neto creado por un cliente o cartera una vez deducido el coste del capital regulatorio (Beneficio Neto − Capital × CoE).",

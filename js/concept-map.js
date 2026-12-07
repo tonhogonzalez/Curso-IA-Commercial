@@ -314,6 +314,12 @@
             --cmap-c7: #ec4899;
             --cmap-c8: #a855f7;
             --cmap-c9: #14b8a6;
+            --cmap-c10: #6366f1;
+            --cmap-c11: #0ea5e9;
+            --cmap-c12: #10b981;
+            --cmap-c13: #06b6d4;
+            --cmap-c14: #ec4899;
+            --cmap-c15: #f97316;
             --cmap-text: var(--text-primary, #f8fafc);
             --cmap-bg: var(--bg-surface, #111827);
             --cmap-edge: var(--border-medium, #334155);
@@ -328,19 +334,23 @@
         }
     `;
 
-    // Los 9 Cuadernos del Curso con sus rutas y anclas
+    // Los 15 Cuadernos del Curso ordenados por bloques temáticos (C01-C15)
     const CUADERNOS = [
-        { id: 1, short: "C1", name: "Cuaderno 01 · Pep Martorell", colorVar: "--cmap-c1", colorHex: "#8b5cf6", cx: -320, cy: -180 },
-        { id: 2, short: "C2", name: "Cuaderno 02 · Javier Ideami", colorVar: "--cmap-c2", colorHex: "#3b82f6", cx: 0, cy: -220 },
-        { id: 3, short: "C3", name: "Cuaderno 03 · Compendio Técnico", colorVar: "--cmap-c3", colorHex: "#06b6d4", cx: 320, cy: -180 },
-        { id: 4, short: "C4", name: "Cuaderno 04 · Universo Transformer", colorVar: "--cmap-c4", colorHex: "#10b981", cx: -340, cy: 10 },
-        { id: 5, short: "C5", name: "Cuaderno 05 · Paradigmas & Harness", colorVar: "--cmap-c5", colorHex: "#f59e0b", cx: 0, cy: 0 },
-        { id: 6, short: "C6", name: "Cuaderno 06 · M365 Banca Comercial", colorVar: "--cmap-c6", colorHex: "#0ea5e9", cx: 340, cy: 10 },
-        { id: 7, short: "C7", name: "Cuaderno 07 · Migración ChatGPT→M365", colorVar: "--cmap-c7", colorHex: "#ec4899", cx: -300, cy: 190 },
-        { id: 8, short: "C8", name: "Cuaderno 08 · Agentes VS Code & PaceUI", colorVar: "--cmap-c8", colorHex: "#a855f7", cx: 0, cy: 210 },
-        { id: 9, short: "C9", name: "Cuaderno 09 · Databricks, Excel & Diccionario", colorVar: "--cmap-c9", colorHex: "#14b8a6", cx: 320, cy: 190 },
-        { id: 10, short: "C10", name: "Cuaderno 10 · Spec-Driven Analytics & Spec-Kit", colorVar: "--cmap-c10", colorHex: "#10b981", cx: 180, cy: 280 },
-        { id: 11, short: "C11", name: "Cuaderno 11 · Presentaciones 2.5D/3D Scrolltide", colorVar: "--cmap-c11", colorHex: "#ec4899", cx: 360, cy: 270 }
+        { id: 1, short: "C1", name: "Cuaderno 01 · Pep Martorell", colorVar: "--cmap-c1", colorHex: "#8b5cf6", cx: -360, cy: -220 },
+        { id: 2, short: "C2", name: "Cuaderno 02 · Javier Ideami", colorVar: "--cmap-c2", colorHex: "#3b82f6", cx: -120, cy: -240 },
+        { id: 3, short: "C3", name: "Cuaderno 03 · Compendio Técnico", colorVar: "--cmap-c3", colorHex: "#06b6d4", cx: 140, cy: -220 },
+        { id: 4, short: "C4", name: "Cuaderno 04 · Universo Transformer", colorVar: "--cmap-c4", colorHex: "#10b981", cx: 360, cy: -180 },
+        { id: 5, short: "C5", name: "Cuaderno 05 · Paradigmas & Harness", colorVar: "--cmap-c5", colorHex: "#f59e0b", cx: -340, cy: -40 },
+        { id: 6, short: "C6", name: "Cuaderno 06 · M365 Banca Comercial", colorVar: "--cmap-c6", colorHex: "#0ea5e9", cx: -100, cy: -40 },
+        { id: 7, short: "C7", name: "Cuaderno 07 · Migración ChatGPT→M365", colorVar: "--cmap-c7", colorHex: "#ec4899", cx: 140, cy: -40 },
+        { id: 8, short: "C8", name: "Cuaderno 08 · Agente Confluence PO", colorVar: "--cmap-c8", colorHex: "#a855f7", cx: 350, cy: 10 },
+        { id: 9, short: "C9", name: "Cuaderno 09 · Suite Tri-Agente M365", colorVar: "--cmap-c9", colorHex: "#14b8a6", cx: -350, cy: 140 },
+        { id: 10, short: "C10", name: "Cuaderno 10 · Agentes VS Code & PaceUI", colorVar: "--cmap-c10", colorHex: "#6366f1", cx: -140, cy: 140 },
+        { id: 11, short: "C11", name: "Cuaderno 11 · Databricks, Excel & Diccionario", colorVar: "--cmap-c11", colorHex: "#0ea5e9", cx: 90, cy: 140 },
+        { id: 12, short: "C12", name: "Cuaderno 12 · Spec-Driven Analytics", colorVar: "--cmap-c12", colorHex: "#10b981", cx: 320, cy: 160 },
+        { id: 13, short: "C13", name: "Cuaderno 13 · Autoresearch PySpark", colorVar: "--cmap-c13", colorHex: "#06b6d4", cx: -220, cy: 270 },
+        { id: 14, short: "C14", name: "Cuaderno 14 · Scrolltide 2.5D/3D", colorVar: "--cmap-c14", colorHex: "#ec4899", cx: 40, cy: 280 },
+        { id: 15, short: "C15", name: "Cuaderno 15 · Chatbot RAG + A2A", colorVar: "--cmap-c15", colorHex: "#f97316", cx: 290, cy: 280 }
     ];
 
     const CUADERNO_LINKS = {
@@ -351,13 +361,17 @@
         5: 'cuadernos/05-paradigmas-y-computacion.html',
         6: 'cuadernos/06-m365-copilot-banca-comercial.html',
         7: 'cuadernos/07-migracion-chatgpt-copilot-m365.html',
-        8: 'cuadernos/08-agentes-vscode-ux-dashboards.html',
-        9: 'cuadernos/09-ingenieria-visual-databricks-m365-vscode.html',
-        10: 'cuadernos/10-spec-driven-analytics-databricks.html',
-        11: 'cuadernos/11-presentaciones-cinematograficas-scrolltide.html'
+        8: 'cuadernos/08-agente-copilot-confluence-po-tier1.html',
+        9: 'cuadernos/09-agentes-m365-copilot-ui-pptx-xlsx.html',
+        10: 'cuadernos/10-agentes-vscode-ux-dashboards.html',
+        11: 'cuadernos/11-ingenieria-visual-databricks-m365-vscode.html',
+        12: 'cuadernos/12-spec-driven-analytics-databricks.html',
+        13: 'cuadernos/13-autoresearch-ratchet-pyspark-databricks.html',
+        14: 'cuadernos/14-presentaciones-cinematograficas-scrolltide.html',
+        15: 'cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html'
     };
 
-    // 48 Conceptos Clave distribuidos en los 9 Cuadernos con enlace directo a la sección exacta
+    // 68 Conceptos Clave distribuidos en los 15 Cuadernos con enlace directo a la sección exacta
     const NODES = [
         // Cuaderno 01
         { id: "superinterpolador", label: "Superinterpolador Estadístico", c: 1, url: "cuadernos/01-pep-martorell.html#interpolador", desc: "Los LLMs como interpoladores de alta dimensión que navegan el espacio latente sin deducir leyes físicas fuera de su distribución." },
@@ -407,31 +421,55 @@
         { id: "ingenieria_inversa", label: "Consolidación de Contexto", c: 7, url: "cuadernos/07-migracion-chatgpt-copilot-m365.html#fase-1", desc: "Prompts de auditoría para extraer reglas implícitas, diccionarios de datos y scripts desde hilos largos." },
         { id: "shadow_testing", label: "Shadow Testing A/B", c: 7, url: "cuadernos/07-migracion-chatgpt-copilot-m365.html#fase-3", desc: "Validación cruzada en paralelo entre agentes para certificar precisión numérica y ausencia de regresiones." },
 
-        // Cuaderno 08
-        { id: "alive_ui", label: "Estándar PaceUI / Alive UI", c: 8, url: "cuadernos/08-agentes-vscode-ux-dashboards.html#intro", desc: "Filosofía de interfaces financieras vivas con bordes de 1px, superficies Obsidian y tipografía tabular-nums." },
-        { id: "vscode_skills", label: "Skills & Prompts VS Code", c: 8, url: "cuadernos/08-agentes-vscode-ux-dashboards.html#creacion-ficheros", desc: "Arquitectura de ficheros SKILL.md y .prompt.md para automatizar agentes de diseño y código en VS Code." },
-        { id: "spotlight_css", label: "Spotlight & Micro-Crafts CSS", c: 8, url: "cuadernos/08-agentes-vscode-ux-dashboards.html#motor-animaciones", desc: "Iluminación radial reactiva al cursor (--mx, --my), curvas cubic-bezier y contadores interpolados a 60fps." },
+        // Cuaderno 08 (Agente Confluence PO Tier 1)
+        { id: "confluence_po_agent", label: "Agente Confluence PO (<8k)", c: 8, url: "cuadernos/08-agente-copilot-confluence-po-tier1.html#intro", desc: "Enrutador modular A-E en instrucciones <8.000 caracteres con documentación funcional delegada en ficheros SKILL.md." },
+        { id: "microsoft_graph_po", label: "Microsoft Graph & Teams/Mail", c: 8, url: "cuadernos/08-agente-copilot-confluence-po-tier1.html#prompts", desc: "Conexión del agente a reuniones, chats y SharePoint para redactar historias de usuario y criterios Gherkin trazables." },
+        { id: "sca_psd2_redteam", label: "SCA PSD2 & Red Team PO", c: 8, url: "cuadernos/08-agente-copilot-confluence-po-tier1.html#prompts", desc: "Controles regulatorios bancarios y análisis adversarial integrados desde la especificación funcional." },
+        { id: "skill_md_modular", label: "SKILL.md & Catálogo UX", c: 8, url: "cuadernos/08-agente-copilot-confluence-po-tier1.html#boveda", desc: "Ficheros de conocimiento reutilizables (00-04) con estados Figma, Shell Bridge y patrones de diseño." },
 
-        // Cuaderno 09
-        { id: "databricks_html", label: "Databricks PySpark → HTML", c: 9, url: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#puente-databricks-pyspark", desc: "Puente determinista que agrega en PySpark, inyecta window.REPORT_DATA y empaqueta el HTML para enviar por correo." },
-        { id: "echarts_morph", label: "ECharts Morphing & 3D", c: 9, url: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#laboratorio-digital-vivo", desc: "Transiciones geométricas universales (Scatter ↔ Treemap ↔ Barras), Sankey, Markov y Superficie Topográfica 3D." },
-        { id: "war_room_raroc", label: "War Room Pricing & Waterfall", c: 9, url: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#laboratorio-digital-vivo", desc: "Simulador Deal Desk con Puente P&L (Spread, FTP, Fees, CoR, EVA), Coordenadas Paralelas y Slide-Over Drawer." },
-        { id: "excel_institucional", label: "Excel Institucional & Prompts", c: 9, url: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#excel-institucional-python", desc: "Estándar sin cuadrícula, Matriz de Sensibilidad 2D, bloques =PY() y Prompts Directos para Copilot en Excel sin VBA." },
-        { id: "ppt_infog_video", label: "Slides Interactivas, Infografías & Vídeo", c: 9, url: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#boveda-prompts-skills", desc: "Diapositivas 16:9 interactivas por dentro, estudio de Infografías SVG exportables a PNG y Vídeos Explicativos (.webm)." },
-        { id: "diccionario_44", label: "Diccionario 44 KPIs Commercial", c: 9, url: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial", desc: "Enciclopedia visual con fórmulas y gráficos: RORWA, RAROC, Confirming, Factoring, TPV MDR, Cash Pooling, STP, IFRS 9 y CET1." },
-        { id: "workbench_c9", label: "Workbench: Prompts, Auto-Insights & CSV→HTML", c: 9, url: "cuadernos/09-ingenieria-visual-databricks-m365-vscode.html#workbench-operativo", desc: "Ensamblador de Prompts a medida, Motor de Narrativa Automática (Red Flags), Generador CSV→HTML para Correo y Pack Instalador." },
+        // Cuaderno 09 (Suite Tri-Agente M365 Copilot)
+        { id: "tri_agente_m365", label: "Suite Tri-Agente Declarativa", c: 9, url: "cuadernos/09-agentes-m365-copilot-ui-pptx-xlsx.html#intro", desc: "Tres paquetes ZIP listos para M365 Copilot / Teams App: Frontend Design UI, PPTX Executive y XLSX Architect." },
+        { id: "openpyxl_ooxml_qa", label: "Auditoría OOXML & recalc.py", c: 9, url: "cuadernos/09-agentes-m365-copilot-ui-pptx-xlsx.html#boveda", desc: "Prevención de corrupción en gráficos openpyxl, trampa data_only=True y verificación cero errores de fórmulas." },
+        { id: "pptx_executive_agent", label: "PPTX Executive (Code Interpreter)", c: 9, url: "cuadernos/09-agentes-m365-copilot-ui-pptx-xlsx.html#agentes", desc: "Generación programática de decks ejecutivos 16:9 con python-pptx y jerarquía visual bancaria." },
+        { id: "frontend_ui_agent", label: "Frontend Design UI Agent", c: 9, url: "cuadernos/09-agentes-m365-copilot-ui-pptx-xlsx.html#agentes", desc: "Agente declarativo especializado en prototipos HTML/CSS interactivos de alta precisión." },
 
-        // Cuaderno 10
-        { id: "spec_driven_analytics", label: "Spec-Driven Analytics (Spec-Kit)", c: 10, url: "cuadernos/10-spec-driven-analytics-databricks.html#intro", desc: "Adaptación de GitHub Spec-Kit a Databricks y VS Code Copilot: la especificación y el modelo de datos verificado como fuente de verdad." },
-        { id: "profile_tables_1shot", label: "Perfilador 1-Shot (profile_tables)", c: 10, url: "cuadernos/10-spec-driven-analytics-databricks.html#kit", desc: "Radiografía en una sola ejecución en Databricks: esquemas, dimensiones, unicidad de claves, ocultación PII y test de fan-out en JOINs." },
-        { id: "dq_utils_safe_join", label: "Controles DQ & safe_join()", c: 10, url: "cuadernos/10-spec-driven-analytics-databricks.html#kit", desc: "Librería de control de calidad en PySpark que detiene el notebook si un cruce multiplica filas o altera importes monetarios." },
-        { id: "knowledge_catalog", label: "Catálogo Persistente (.specify/knowledge)", c: 10, url: "cuadernos/10-spec-driven-analytics-databricks.html#arquitectura", desc: "Memoria acumulativa de fichas de tablas, cruces validados y métricas oficiales que acelera cada nuevo análisis." },
+        // Cuaderno 10 (Agentes VS Code & PaceUI)
+        { id: "alive_ui", label: "Estándar PaceUI / Alive UI", c: 10, url: "cuadernos/10-agentes-vscode-ux-dashboards.html#intro", desc: "Filosofía de interfaces financieras vivas con bordes de 1px, superficies Obsidian y tipografía tabular-nums." },
+        { id: "vscode_skills", label: "Skills & Prompts VS Code", c: 10, url: "cuadernos/10-agentes-vscode-ux-dashboards.html#creacion-ficheros", desc: "Arquitectura de ficheros SKILL.md y .prompt.md para automatizar agentes de diseño y código en VS Code." },
+        { id: "spotlight_css", label: "Spotlight & Micro-Crafts CSS", c: 10, url: "cuadernos/10-agentes-vscode-ux-dashboards.html#motor-animaciones", desc: "Iluminación radial reactiva al cursor (--mx, --my), curvas cubic-bezier y contadores interpolados a 60fps." },
 
-        // Cuaderno 11
-        { id: "scrolltide_stage", label: "Scrollytelling 2.5D/3D (Scrolltide)", c: 11, url: "cuadernos/11-presentaciones-cinematograficas-scrolltide.html#teatro-vivo", desc: "Escenario continuo Single Sticky Stage con interpolación amortiguada (Lerp Camera) para presentar proyectos, estrategia y arquitecturas." },
-        { id: "webgl_shaders_live", label: "Shaders Procedurales (Liquid / Aurora)", c: 11, url: "cuadernos/11-presentaciones-cinematograficas-scrolltide.html#teatro-vivo", desc: "Fondos dinámicos en tiempo real (Liquid Metal, Silk Aurora, Halftone Wave) sin archivos de vídeo pesados." },
-        { id: "hero_3d_morph", label: "Objeto Héroe 3D (Ring · Stack · Globe)", c: 11, url: "cuadernos/11-presentaciones-cinematograficas-scrolltide.html#catalogo-efectos", desc: "Modelo 3D interactivo que muta entre Anillo Orbital, Capas en Explosión Isométrica, Esfera de Nodos y Túnel Z-Axis." },
-        { id: "scrolltide_deck_skill", label: "Comando /scrolltide.deck (.HTML)", c: 11, url: "cuadernos/11-presentaciones-cinematograficas-scrolltide.html#prompts-maestros", desc: "Prompt File para VS Code Copilot y generador instantáneo de presentaciones .HTML autónomas." }
+        // Cuaderno 11 (Playbook Maestro Visual & Databricks)
+        { id: "databricks_html", label: "Databricks PySpark → HTML", c: 11, url: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#puente-databricks-pyspark", desc: "Puente determinista que agrega en PySpark, inyecta window.REPORT_DATA y empaqueta el HTML para enviar por correo." },
+        { id: "echarts_morph", label: "ECharts Morphing & 3D", c: 11, url: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#laboratorio-digital-vivo", desc: "Transiciones geométricas universales (Scatter ↔ Treemap ↔ Barras), Sankey, Markov y Superficie Topográfica 3D." },
+        { id: "war_room_raroc", label: "War Room Pricing & Waterfall", c: 11, url: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#laboratorio-digital-vivo", desc: "Simulador Deal Desk con Puente P&L (Spread, FTP, Fees, CoR, EVA), Coordenadas Paralelas y Slide-Over Drawer." },
+        { id: "excel_institucional", label: "Excel Institucional & Prompts", c: 11, url: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#excel-institucional-python", desc: "Estándar sin cuadrícula, Matriz de Sensibilidad 2D, bloques =PY() y Prompts Directos para Copilot en Excel sin VBA." },
+        { id: "ppt_infog_video", label: "Slides Interactivas, Infografías & Vídeo", c: 11, url: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#boveda-prompts-skills", desc: "Diapositivas 16:9 interactivas por dentro, estudio de Infografías SVG exportables a PNG y Vídeos Explicativos (.webm)." },
+        { id: "diccionario_44", label: "Diccionario 44 KPIs Commercial", c: 11, url: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#diccionario-visual-commercial", desc: "Enciclopedia visual con fórmulas y gráficos: RORWA, RAROC, Confirming, Factoring, TPV MDR, Cash Pooling, STP, IFRS 9 y CET1." },
+        { id: "workbench_c9", label: "Workbench: Prompts, Auto-Insights & CSV→HTML", c: 11, url: "cuadernos/11-ingenieria-visual-databricks-m365-vscode.html#workbench-operativo", desc: "Ensamblador de Prompts a medida, Motor de Narrativa Automática (Red Flags), Generador CSV→HTML para Correo y Pack Instalador." },
+
+        // Cuaderno 12 (Spec-Driven Analytics)
+        { id: "spec_driven_analytics", label: "Spec-Driven Analytics (Spec-Kit)", c: 12, url: "cuadernos/12-spec-driven-analytics-databricks.html#intro", desc: "Adaptación de GitHub Spec-Kit a Databricks y VS Code Copilot: la especificación y el modelo de datos verificado como fuente de verdad." },
+        { id: "profile_tables_1shot", label: "Perfilador 1-Shot (profile_tables)", c: 12, url: "cuadernos/12-spec-driven-analytics-databricks.html#kit", desc: "Radiografía en una sola ejecución en Databricks: esquemas, dimensiones, unicidad de claves, ocultación PII y test de fan-out en JOINs." },
+        { id: "dq_utils_safe_join", label: "Controles DQ & safe_join()", c: 12, url: "cuadernos/12-spec-driven-analytics-databricks.html#kit", desc: "Librería de control de calidad en PySpark que detiene el notebook si un cruce multiplica filas o altera importes monetarios." },
+        { id: "knowledge_catalog", label: "Catálogo Persistente (.specify/knowledge)", c: 12, url: "cuadernos/12-spec-driven-analytics-databricks.html#arquitectura", desc: "Memoria acumulativa de fichas de tablas, cruces validados y métricas oficiales que acelera cada nuevo análisis." },
+
+        // Cuaderno 13 (Autoresearch & Ratchet PySpark)
+        { id: "ratchet_loop", label: "Ratchet Loop (Autoresearch)", c: 13, url: "cuadernos/13-autoresearch-ratchet-pyspark-databricks.html#origen-critica", desc: "Bucle de experimentos en Git sobre un único archivo mutable (src/target_pipeline.py) con rollback automático." },
+        { id: "catalyst_eval_4capas", label: "Evaluador Catalyst 4 Capas", c: 13, url: "cuadernos/13-autoresearch-ratchet-pyspark-databricks.html#evaluador-catalyst", desc: "Verificación SHA-256 + git diff, guardrail AST anti-OOM, paridad exacta e inspección de Exchange/UDFs en Catalyst." },
+        { id: "ast_anti_oom", label: "Guardrail AST & Held-Out", c: 13, url: "cuadernos/13-autoresearch-ratchet-pyspark-databricks.html#evaluador-catalyst", desc: "Veto a .collect()/.toPandas() y validación ciega final en ../heldout/ antes de importar el .py a Databricks." },
+        { id: "databricks_source_py", label: "Databricks Source (.py)", c: 13, url: "cuadernos/13-autoresearch-ratchet-pyspark-databricks.html#instalacion-vscode", desc: "Formato nativo # Databricks notebook source compatible con diffs limpios en Git e importación directa sin .ipynb." },
+
+        // Cuaderno 14 (Scrolltide 2.5D/3D)
+        { id: "scrolltide_stage", label: "Scrollytelling 2.5D/3D (Scrolltide)", c: 14, url: "cuadernos/14-presentaciones-cinematograficas-scrolltide.html#teatro-vivo", desc: "Escenario continuo Single Sticky Stage con interpolación amortiguada (Lerp Camera) para presentar proyectos, estrategia y arquitecturas." },
+        { id: "webgl_shaders_live", label: "Shaders Procedurales (Liquid / Aurora)", c: 14, url: "cuadernos/14-presentaciones-cinematograficas-scrolltide.html#teatro-vivo", desc: "Fondos dinámicos en tiempo real (Liquid Metal, Silk Aurora, Halftone Wave) sin archivos de vídeo pesados." },
+        { id: "hero_3d_morph", label: "Objeto Héroe 3D (Ring · Stack · Globe)", c: 14, url: "cuadernos/14-presentaciones-cinematograficas-scrolltide.html#catalogo-efectos", desc: "Modelo 3D interactivo que muta entre Anillo Orbital, Capas en Explosión Isométrica, Esfera de Nodos y Túnel Z-Axis." },
+        { id: "scrolltide_deck_skill", label: "Comando /scrolltide.deck (.HTML)", c: 14, url: "cuadernos/14-presentaciones-cinematograficas-scrolltide.html#prompts-maestros", desc: "Prompt File para VS Code Copilot y generador instantáneo de presentaciones .HTML autónomas." },
+
+        // Cuaderno 15 (Chatbot Commercial RAG + A2A)
+        { id: "rag_hibrido_commercial", label: "RAG Híbrido (Web & App)", c: 15, url: "cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html#arquitectura", desc: "Búsqueda vectorial + BM25 con reranking para consultas documentales y normativas en canales digitales." },
+        { id: "protocolo_a2a", label: "Protocolo A2A (JSON-RPC + SSE)", c: 15, url: "cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html#a2a", desc: "Delegación estructurada Agent-to-Agent mediante Agent Cards (/.well-known/agent.json) y streaming de tareas." },
+        { id: "flota_agentes_python", label: "Flota Python (FastAPI + LangGraph)", c: 15, url: "cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html#flota", desc: "5 agentes especialistas operativos en Python con contratos Pydantic y trazabilidad OpenTelemetry." },
+        { id: "oauth2_obo_core", label: "OAuth2 OBO & APIs Core", c: 15, url: "cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html#seguridad", desc: "Propagación segura de identidad de usuario (On-Behalf-Of) hacia servicios transaccionales del banco." }
     ];
 
     const EDGES = [
@@ -480,12 +518,31 @@
         { source: "spec_driven_analytics", target: "profile_tables_1shot", label: "/speckit.discover" },
         { source: "profile_tables_1shot", target: "knowledge_catalog", label: "alimenta fichas" },
         { source: "spec_driven_analytics", target: "dq_utils_safe_join", label: "/speckit.implement" },
-        { source: "dq_utils_safe_join", target: "databricks_html", label: "/speckit.insights → C09" },
+        { source: "dq_utils_safe_join", target: "databricks_html", label: "/speckit.insights → C11" },
         { source: "alive_ui", target: "scrolltide_stage", label: "evolución 2.5D/3D" },
         { source: "ppt_infog_video", target: "scrolltide_stage", label: "presentación ejecutiva" },
         { source: "scrolltide_stage", target: "webgl_shaders_live", label: "fondo GPU" },
         { source: "scrolltide_stage", target: "hero_3d_morph", label: "morphing por escena" },
-        { source: "vscode_skills", target: "scrolltide_deck_skill", label: "/scrolltide.deck" }
+        { source: "vscode_skills", target: "scrolltide_deck_skill", label: "/scrolltide.deck" },
+        // Conexiones C08, C09, C13 y C15
+        { source: "copilot_studio", target: "confluence_po_agent", label: "agente PO Tier 1" },
+        { source: "confluence_po_agent", target: "microsoft_graph_po", label: "Teams & Mail" },
+        { source: "confluence_po_agent", target: "sca_psd2_redteam", label: "guardrails" },
+        { source: "confluence_po_agent", target: "skill_md_modular", label: "fichas 00-04" },
+        { source: "copilot_studio", target: "tri_agente_m365", label: "paquetes ZIP" },
+        { source: "tri_agente_m365", target: "openpyxl_ooxml_qa", label: "XLSX Architect" },
+        { source: "openpyxl_ooxml_qa", target: "excel_institucional", label: "calidad OOXML" },
+        { source: "tri_agente_m365", target: "pptx_executive_agent", label: "decks 16:9" },
+        { source: "tri_agente_m365", target: "frontend_ui_agent", label: "prototipos UI" },
+        { source: "spec_driven_analytics", target: "ratchet_loop", label: "Run 0 → Ratchet" },
+        { source: "ratchet_loop", target: "catalyst_eval_4capas", label: "eval.py SHA-256" },
+        { source: "catalyst_eval_4capas", target: "ast_anti_oom", label: "anti-OOM + heldout" },
+        { source: "ratchet_loop", target: "databricks_source_py", label: "import directo" },
+        { source: "dq_utils_safe_join", target: "catalyst_eval_4capas", label: "paridad exacta" },
+        { source: "rag", target: "rag_hibrido_commercial", label: "canal Web/App" },
+        { source: "agentes", target: "protocolo_a2a", label: "delegación A2A" },
+        { source: "protocolo_a2a", target: "flota_agentes_python", label: "JSON-RPC + SSE" },
+        { source: "flota_agentes_python", target: "oauth2_obo_core", label: "APIs Core" }
     ];
 
     class ConceptMap {
@@ -509,7 +566,7 @@
             this.selectedNode = null; // Foco bloqueado al hacer clic
             this.hoveredEdge = null;
             
-            this.activeFilters = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+            this.activeFilters = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
             this.searchQuery = "";
             this.isFullscreen = false;
 
