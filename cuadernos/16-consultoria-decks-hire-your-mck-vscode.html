@@ -342,6 +342,30 @@
             El kit descargable de la sección 06 replica la estructura nativa de VS Code para que <strong>GitHub Copilot Agent Mode</strong> descubra automáticamente la skill, cargue las referencias bajo demanda y ejecute <code>check.py</code> y <code>render.py</code> dentro de un entorno virtual aislado <code>.venv</code>.
           </p>
 
+          <div class="mck-callout emerald">
+            <h4>🤝 Modo Guiado (sin saber programar): deja que Copilot lo instale por ti</h4>
+            <p style="margin-bottom:.55rem;">
+              No necesitas entender ni editar ninguno de los 33 ficheros del ZIP: son el motor interno que usa Copilot bajo el capó. Si es tu primera vez en VS Code, haz solo estos <strong>3 pasos</strong>:
+            </p>
+            <ol style="margin:0 0 .55rem 1.25rem;font-size:.84rem;line-height:1.6;color:var(--text-secondary);">
+              <li>Descomprime <code>Hire_Your_McK_VSCode_ES_Kit.zip</code> en una carpeta nueva (por ejemplo <code>C:\Trabajo\Decks</code>).</li>
+              <li>Abre esa carpeta en VS Code (<code>Archivo → Abrir carpeta…</code>).</li>
+              <li>Abre <strong>GitHub Copilot Chat</strong> (<code>Ctrl+Alt+I</code>), selecciona modo <strong>Agent</strong> abajo a la izquierda y pega el siguiente prompt:</li>
+            </ol>
+            <p style="margin:0;font-size:.8rem;color:var(--text-secondary);">
+              <strong>Los únicos 2 bloqueos posibles en un PC corporativo</strong> no dependen de conocimientos técnicos, sino de IT: (1) tener Python instalado (<code>python --version</code> en <code>cmd</code>) y (2) que el firewall/proxy permita instalar las 4 librerías con <code>pip</code>. Si supera esos dos puntos, a partir de ahí solo tienes que hablarle en español con <code>/deck-ejecutivo</code>.
+            </p>
+          </div>
+
+          <div class="mck-codehead">
+            <span class="path">Prompt de autoinstalación · Pegar en GitHub Copilot Chat (modo Agent)</span>
+            <button type="button" class="mck-btn emerald" data-mck-copy-id="mck-prompt-auto-setup">📋 Copiar prompt</button>
+          </div>
+          <pre class="mck-pre" id="mck-prompt-auto-setup">Lee README_VSCODE.md y configura este proyecto en local sin usar PowerShell
+(ejecutando setup_kit.py o creando el .venv con .github\skills\hire-your-mck\scripts\requirements.txt).
+Verifica que genera el ejemplo de prueba en out-smoke-test\.
+Si hay algún bloqueo de proxy, ruta de Python o permisos, explícame en español sencillo qué ocurre y cómo resolverlo.</pre>
+
           <h3>1. Prerrequisitos y árbol del workspace</h3>
           <div class="mck-grid-2">
             <div class="mck-card info">
