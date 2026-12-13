@@ -6,7 +6,7 @@ description: Valida con check.py y compila a .pptx y -sources.xlsx un guion JSON
 Sigue las reglas de [SKILL.md](../skills/hire-your-mck/SKILL.md) y [compile.md](../skills/hire-your-mck/references/compile.md) para validar y compilar el archivo `.json` indicado por el usuario (o el archivo JSON de guion abierto actualmente en el editor).
 
 Pasos obligatorios:
-1. Verifica que exista `.venv\Scripts\python.exe`. Si no existe, indica al usuario ejecutar `.\setup-hire-your-mck.ps1`.
+1. Verifica que exista `.venv\Scripts\python.exe`. Si no existe, indica al usuario crear el entorno desde VS Code (`Ctrl+Shift+P` -> `Python: Create Environment...`) o ejecutar `python setup_kit.py` en `cmd.exe` (sin PowerShell).
 2. Ejecuta:
    `.venv\Scripts\python.exe .github\skills\hire-your-mck\scripts\check.py "<ruta.json>"`
 3. Si existen fuentes con `"kind": "web"` y hay acceso a Internet, ejecuta también:

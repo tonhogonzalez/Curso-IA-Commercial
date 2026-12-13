@@ -398,7 +398,7 @@ scrolltideSlugs.forEach(slug => {
   if (jsonMatch) {
     let parsed = null;
     try { parsed = JSON.parse(jsonMatch[1]); } catch (e) {}
-    assert(!!parsed && Array.isArray(parsed) && parsed.length === 11, `${c16Path}: JSON válido con exactamente 11 ficheros del kit`);
+    assert(!!parsed && Array.isArray(parsed) && parsed.length === 12, `${c16Path}: JSON válido con exactamente 12 ficheros del kit`);
     if (Array.isArray(parsed)) {
       parsed.forEach(item => {
         const diskPath = `skills/hire-your-mck-vscode/${item.path}`;

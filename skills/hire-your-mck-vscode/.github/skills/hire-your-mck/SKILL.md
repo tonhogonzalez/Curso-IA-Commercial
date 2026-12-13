@@ -61,6 +61,8 @@ dos entregables sincronizados a partir de un único archivo `<nombre>.json`:
 
 ## Flujo de trabajo en 3 puntos de control
 
+> **Nota de entorno sin PowerShell:** Invoca siempre `.venv\Scripts\python.exe` directamente desde Command Prompt (`cmd.exe`) o el terminal configurado por `.vscode/settings.json`; no hace falta activar el entorno con `Activate.ps1`. Si `.venv` aún no existe, el usuario puede crearlo desde VS Code (`Ctrl+Shift+P` -> `Python: Create Environment...`) o ejecutando `python setup_kit.py` en `cmd.exe`.
+
 ### Punto de control 1 — Briefing y recopilación de datos
 Antes de escribir el guion, verifica que dispones de:
 - **Audiencia y decisión concreta** (ej. Comité de Dirección, aprobar inversión).
@@ -86,16 +88,16 @@ acuerda qué se dejará como `placeholder` si aún no existe el dato.
    página con arquetipo y datos clave) para confirmar antes de compilar.
 
 ### Punto de control 3 — Validación, compilación y revisión visual
-Ejecuta siempre los scripts con el Python del entorno virtual del proyecto:
+Ejecuta siempre los scripts invocando directamente el Python del entorno virtual (compatible con `cmd.exe`, sin depender de `Activate.ps1` ni PowerShell):
 
-```powershell
-# 1. Validar esquema, matemáticas, citas y consistencia (objetivo: 0 fail · 0 warn)
+```bat
+:: 1. Validar esquema, matemáticas, citas y consistencia (objetivo: 0 fail · 0 warn)
 .venv\Scripts\python.exe .github\skills\hire-your-mck\scripts\check.py "<ruta\spec.json>"
 
-# 2. (Solo si hay fuentes kind: "web" con URL pública y acceso a red)
+:: 2. (Solo si hay fuentes kind: "web" con URL pública y acceso a red)
 .venv\Scripts\python.exe .github\skills\hire-your-mck\scripts\verify.py "<ruta\spec.json>"
 
-# 3. Compilar .pptx y -sources.xlsx (objetivo: 0 avisos de maquetación)
+:: 3. Compilar .pptx y -sources.xlsx (objetivo: 0 avisos de maquetación)
 .venv\Scripts\python.exe .github\skills\hire-your-mck\scripts\render.py "<ruta\spec.json>" --out "<carpeta_salida>"
 ```
 
