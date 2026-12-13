@@ -746,6 +746,49 @@
         correct: 0,
         explanation: "La Agent Card actúa como contrato público de descubrimiento e interoperabilidad entre el agente cliente y los agentes especialistas remotos."
       }
+    ],
+
+    "16-consultoria-decks-hire-your-mck-vscode": [
+      {
+        question: "¿Por qué la arquitectura de hire-your-mck separa la generación de contenido (spec.json redactado por el LLM) de la validación (check.py) y el renderizado (render.py)?",
+        options: [
+          "Para evitar que el modelo dibuje coordenadas a mano o invente cifras: el JSON Schema impide números sin data_ref/source_id, check.py audita reglas B>A>G y render.py mide fuentes reales con Pillow y genera gráficos OOXML editables y fórmulas Excel vivas.",
+          "Porque python-pptx solo funciona si se ejecuta desde un servidor externo en la nube.",
+          "Para convertir todas las diapositivas en imágenes PNG estáticas sin texto editable."
+        ],
+        correct: 0,
+        explanation: "El desacoplamiento LLM → spec.json → check.py → render.py garantiza que ninguna cifra aparezca sin trazabilidad, que los textos no desborden las cajas y que tanto los gráficos PowerPoint como las fórmulas de -sources.xlsx sean nativos y auditables."
+      },
+      {
+        question: "¿Cómo se distribuyen las capacidades y comandos de hire-your-mck dentro de un workspace local de VS Code + GitHub Copilot?",
+        options: [
+          "Combinando el estándar abierto Agent Skills (.github/skills/hire-your-mck/SKILL.md + references/ + scripts/) con Prompt Files invocables (.github/prompts/deck-*.prompt.md) activados mediante chat.useAgentSkills y chat.promptFiles en .vscode/settings.json.",
+          "Instalando una extensión binaria sin código fuente que oculta las reglas de diseño.",
+          "Pegando manualmente las 15.000 líneas de pptx_render.py en cada chat de Copilot."
+        ],
+        correct: 0,
+        explanation: "VS Code carga automáticamente la skill desde .github/skills/hire-your-mck/ y expone los flujos /deck-ejecutivo, /deck-compilar y /deck-auditar en Copilot Agent Mode usando el intérprete aislado .venv/Scripts/python.exe."
+      },
+      {
+        question: "¿Qué adaptaciones clave aporta la edición corporativa ES/€ respecto al repositorio original para entornos bancarios offline en Windows?",
+        options: [
+          "Soporte I18N para meta.language 'es-ES' en títulos/etiquetas del sistema, formateo nativo de euros (€M, €K, €) en pptx_render.py y check.py, tema 'corporate', corrección del alcance de tablas en check.py, instalador 1-clic con -Proxy/-Wheelhouse y flujo 100% offline con fuentes user_provided sin llamar a verify.py.",
+          "Obliga a subir todos los documentos confidenciales del banco a servidores públicos para validar URLs.",
+          "Elimina la hoja Calculations de -sources.xlsx para simplificar la entrega."
+        ],
+        correct: 0,
+        explanation: "La edición corporativa permite trabajar 100% dentro del perímetro local con fuentes user_provided (word/markdown/M365 Copilot), formatos en español y euros (€), y cero dependencias de acceso público a internet."
+      },
+      {
+        question: "¿Qué papel cumplen el Paso 2b (decision_audit) y la hoja Calculations de <spec>-sources.xlsx antes de entregar la presentación?",
+        options: [
+          "decision_audit obliga al agente a realizar un estrés adversarial (restricciones, alternativa más fuerte, umbral de fallo, caso base vs estrés y puertas de decisión), mientras Calculations convierte cada calc en una fórmula viva (=...) de Excel vinculada a sus celdas fuente y rangos de sensibilidad.",
+          "Ambos son comentarios decorativos que se borran antes de ejecutar render.py.",
+          "Sirven únicamente para generar portadas animadas en formato vídeo MP4."
+        ],
+        correct: 0,
+        explanation: "check.py falla un deck completo si falta decision_audit o si alguna fórmula calc no recomputa su valor; además, xlsx_render.py traduce cada calc a fórmulas Excel auditables con grados de confianza A/B/C/E."
+      }
     ]
   };
 

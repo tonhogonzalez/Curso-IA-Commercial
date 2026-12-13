@@ -320,6 +320,7 @@
             --cmap-c13: #06b6d4;
             --cmap-c14: #ec4899;
             --cmap-c15: #f97316;
+            --cmap-c16: #38bdf8;
             --cmap-text: var(--text-primary, #f8fafc);
             --cmap-bg: var(--bg-surface, #111827);
             --cmap-edge: var(--border-medium, #334155);
@@ -334,7 +335,7 @@
         }
     `;
 
-    // Los 15 Cuadernos del Curso ordenados por bloques temáticos (C01-C15)
+    // Los 16 Cuadernos del Curso ordenados por bloques temáticos (C01-C16)
     const CUADERNOS = [
         { id: 1, short: "C1", name: "Cuaderno 01 · Pep Martorell", colorVar: "--cmap-c1", colorHex: "#8b5cf6", cx: -360, cy: -220 },
         { id: 2, short: "C2", name: "Cuaderno 02 · Javier Ideami", colorVar: "--cmap-c2", colorHex: "#3b82f6", cx: -120, cy: -240 },
@@ -350,7 +351,8 @@
         { id: 12, short: "C12", name: "Cuaderno 12 · Spec-Driven Analytics", colorVar: "--cmap-c12", colorHex: "#10b981", cx: 320, cy: 160 },
         { id: 13, short: "C13", name: "Cuaderno 13 · Autoresearch PySpark", colorVar: "--cmap-c13", colorHex: "#06b6d4", cx: -220, cy: 270 },
         { id: 14, short: "C14", name: "Cuaderno 14 · Scrolltide 2.5D/3D", colorVar: "--cmap-c14", colorHex: "#ec4899", cx: 40, cy: 280 },
-        { id: 15, short: "C15", name: "Cuaderno 15 · Chatbot RAG + A2A", colorVar: "--cmap-c15", colorHex: "#f97316", cx: 290, cy: 280 }
+        { id: 15, short: "C15", name: "Cuaderno 15 · Chatbot RAG + A2A", colorVar: "--cmap-c15", colorHex: "#f97316", cx: 290, cy: 280 },
+        { id: 16, short: "C16", name: "Cuaderno 16 · Decks hire-your-mck (ES/€)", colorVar: "--cmap-c16", colorHex: "#38bdf8", cx: -80, cy: 380 }
     ];
 
     const CUADERNO_LINKS = {
@@ -368,10 +370,11 @@
         12: 'cuadernos/12-spec-driven-analytics-databricks.html',
         13: 'cuadernos/13-autoresearch-ratchet-pyspark-databricks.html',
         14: 'cuadernos/14-presentaciones-cinematograficas-scrolltide.html',
-        15: 'cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html'
+        15: 'cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html',
+        16: 'cuadernos/16-consultoria-decks-hire-your-mck-vscode.html'
     };
 
-    // 68 Conceptos Clave distribuidos en los 15 Cuadernos con enlace directo a la sección exacta
+    // 72 Conceptos Clave distribuidos en los 16 Cuadernos con enlace directo a la sección exacta
     const NODES = [
         // Cuaderno 01
         { id: "superinterpolador", label: "Superinterpolador Estadístico", c: 1, url: "cuadernos/01-pep-martorell.html#interpolador", desc: "Los LLMs como interpoladores de alta dimensión que navegan el espacio latente sin deducir leyes físicas fuera de su distribución." },
@@ -469,7 +472,13 @@
         { id: "rag_hibrido_commercial", label: "RAG Híbrido (Web & App)", c: 15, url: "cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html#arquitectura", desc: "Búsqueda vectorial + BM25 con reranking para consultas documentales y normativas en canales digitales." },
         { id: "protocolo_a2a", label: "Protocolo A2A (JSON-RPC + SSE)", c: 15, url: "cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html#a2a", desc: "Delegación estructurada Agent-to-Agent mediante Agent Cards (/.well-known/agent.json) y streaming de tareas." },
         { id: "flota_agentes_python", label: "Flota Python (FastAPI + LangGraph)", c: 15, url: "cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html#flota", desc: "5 agentes especialistas operativos en Python con contratos Pydantic y trazabilidad OpenTelemetry." },
-        { id: "oauth2_obo_core", label: "OAuth2 OBO & APIs Core", c: 15, url: "cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html#seguridad", desc: "Propagación segura de identidad de usuario (On-Behalf-Of) hacia servicios transaccionales del banco." }
+        { id: "oauth2_obo_core", label: "OAuth2 OBO & APIs Core", c: 15, url: "cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html#seguridad", desc: "Propagación segura de identidad de usuario (On-Behalf-Of) hacia servicios transaccionales del banco." },
+
+        // Cuaderno 16 (Decks Consultores hire-your-mck en VS Code)
+        { id: "hire_your_mck_skill", label: "Skill hire-your-mck (ES/€)", c: 16, url: "cuadernos/16-consultoria-decks-hire-your-mck-vscode.html#arquitectura", desc: "Agent Skill y Prompt Files (/deck-ejecutivo, /deck-compilar, /deck-auditar) en VS Code para generar decks consultivos en español y euros sin salir del entorno local." },
+        { id: "storyline_spec_json", label: "Storyline Spec JSON & B>A>G", c: 16, url: "cuadernos/16-consultoria-decks-hire-your-mck-vscode.html#flujo-consultor", desc: "Contrato JSON único validado por Schema 2020-12 donde toda cifra enlaza a un data_point con extracto literal y prioridad de principios B > A > G." },
+        { id: "qa_render_pptx_xlsx", label: "QA check.py & Render PPTX/XLSX", c: 16, url: "cuadernos/16-consultoria-decks-hire-your-mck-vscode.html#personalizacion-es", desc: "Pipeline determinista que verifica reglas con check.py, mide fuentes reales con Pillow y renderiza gráficos OOXML nativos + libro -sources.xlsx con fórmulas vivas." },
+        { id: "decision_audit_gates", label: "Decision Audit & Gates (2b)", c: 16, url: "cuadernos/16-consultoria-decks-hire-your-mck-vscode.html#simulador", desc: "Auditoría adversarial obligatoria antes de maquetar: restricciones, alternativa más fuerte, umbral de fallo, caso base vs estrés y puertas de decisión." }
     ];
 
     const EDGES = [
@@ -542,7 +551,16 @@
         { source: "rag", target: "rag_hibrido_commercial", label: "canal Web/App" },
         { source: "agentes", target: "protocolo_a2a", label: "delegación A2A" },
         { source: "protocolo_a2a", target: "flota_agentes_python", label: "JSON-RPC + SSE" },
-        { source: "flota_agentes_python", target: "oauth2_obo_core", label: "APIs Core" }
+        { source: "flota_agentes_python", target: "oauth2_obo_core", label: "APIs Core" },
+        // Conexiones C16 (hire-your-mck VS Code)
+        { source: "vscode_skills", target: "hire_your_mck_skill", label: "Agent Skills + Prompts" },
+        { source: "spec_driven_analytics", target: "storyline_spec_json", label: "especificación JSON" },
+        { source: "hire_your_mck_skill", target: "storyline_spec_json", label: "principios B>A>G" },
+        { source: "storyline_spec_json", target: "decision_audit_gates", label: "estrés adversarial 2b" },
+        { source: "storyline_spec_json", target: "qa_render_pptx_xlsx", label: "check.py → render.py" },
+        { source: "qa_render_pptx_xlsx", target: "pptx_executive_agent", label: "OOXML editable 16:9" },
+        { source: "qa_render_pptx_xlsx", target: "openpyxl_ooxml_qa", label: "-sources.xlsx fórmulas" },
+        { source: "copilot_studio", target: "hire_your_mck_skill", label: "flujo híbrido M365→VS Code" }
     ];
 
     class ConceptMap {
@@ -566,7 +584,7 @@
             this.selectedNode = null; // Foco bloqueado al hacer clic
             this.hoveredEdge = null;
             
-            this.activeFilters = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]);
+            this.activeFilters = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
             this.searchQuery = "";
             this.isFullscreen = false;
 
@@ -596,7 +614,7 @@
                 <div class="cmap-toolbar">
                     <div class="cmap-filters">
                         <button type="button" class="cmap-filter-btn active cmap-filter-all" style="color: var(--accent-cyan, #06b6d4)">
-                            Todos (9)
+                            Todos (16)
                         </button>
                         ${CUADERNOS.map(c => `
                             <button type="button" class="cmap-filter-btn active" data-c="${c.id}" title="${c.name}" style="color: var(${c.colorVar})">
@@ -1206,7 +1224,8 @@
             const a = this.tooltip.querySelector('a.cmap-goto-btn');
             
             const cObj = CUADERNOS.find(c => c.id === node.c);
-            badge.textContent = cObj ? cObj.name : `Cuaderno 0${node.c}`;
+            const paddedNum = String(node.c).padStart(2, '0');
+            badge.textContent = cObj ? cObj.name : `Cuaderno ${paddedNum}`;
             badge.style.color = cObj ? `var(${cObj.colorVar})` : '#38bdf8';
 
             h4.textContent = node.label;
@@ -1214,7 +1233,7 @@
             p.textContent = node.desc;
             
             a.href = node.url || CUADERNO_LINKS[node.c] || '#';
-            a.textContent = `Ir al Cuaderno 0${node.c} →`;
+            a.textContent = `Ir al Cuaderno ${paddedNum} →`;
             
             this.tooltip.classList.add('visible');
         }

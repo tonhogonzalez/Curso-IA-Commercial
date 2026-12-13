@@ -86,10 +86,12 @@ const requiredFiles = [
   'cuadernos/13-autoresearch-ratchet-pyspark-databricks.html',
   'cuadernos/14-presentaciones-cinematograficas-scrolltide.html',
   'cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html',
+  'cuadernos/16-consultoria-decks-hire-your-mck-vscode.html',
   'assets/m365-agents/M365_Agent_Frontend_Design_UI.zip',
   'assets/m365-agents/M365_Agent_PPTX_Executive.zip',
   'assets/m365-agents/M365_Agent_XLSX_Architect.zip',
   'assets/autoresearch-pyspark/Autoresearch_PySpark_Databricks_Kit.zip',
+  'assets/hire-your-mck-vscode/Hire_Your_McK_VSCode_ES_Kit.zip',
   'skills/m365-agents-suite/PROMPTS_MAESTROS_3_AGENTES_M365.md',
   'presentacion-ridge-ia-digital-commercial.html',
   'cuadernos/_template.html'
@@ -116,7 +118,8 @@ const htmlFiles = [
   'cuadernos/12-spec-driven-analytics-databricks.html',
   'cuadernos/13-autoresearch-ratchet-pyspark-databricks.html',
   'cuadernos/14-presentaciones-cinematograficas-scrolltide.html',
-  'cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html'
+  'cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html',
+  'cuadernos/16-consultoria-decks-hire-your-mck-vscode.html'
 ];
 
 htmlFiles.forEach(file => {
@@ -152,7 +155,8 @@ const cuadernoFiles = [
   'cuadernos/12-spec-driven-analytics-databricks.html',
   'cuadernos/13-autoresearch-ratchet-pyspark-databricks.html',
   'cuadernos/14-presentaciones-cinematograficas-scrolltide.html',
-  'cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html'
+  'cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html',
+  'cuadernos/16-consultoria-decks-hire-your-mck-vscode.html'
 ];
 
 cuadernoFiles.forEach(file => {
@@ -380,6 +384,37 @@ scrolltideSlugs.forEach(slug => {
     let ok = true, err = '';
     try { new vm.Script(m[1], { filename: `${c13Path}#inline-${idx}` }); } catch (e) { ok = false; err = e.message; }
     assert(ok, `${c13Path}: sintaxis JS inline #${idx + 1} válida (AST parse)${err ? ' - ' + err : ''}`);
+  });
+})();
+
+// Verificación específica Cuaderno 16 (hire-your-mck VS Code ES/€)
+(function checkCuaderno16() {
+  const c16Path = 'cuadernos/16-consultoria-decks-hire-your-mck-vscode.html';
+  if (!fileExists(c16Path)) return;
+  const html = readFile(c16Path);
+  const vm = require('vm');
+  const jsonMatch = html.match(/<script type="application\/json" id="mck-kit-data">([\s\S]*?)<\/script>/);
+  assert(!!jsonMatch, `${c16Path}: contiene bloque JSON #mck-kit-data`);
+  if (jsonMatch) {
+    let parsed = null;
+    try { parsed = JSON.parse(jsonMatch[1]); } catch (e) {}
+    assert(!!parsed && Array.isArray(parsed) && parsed.length === 11, `${c16Path}: JSON válido con exactamente 11 ficheros del kit`);
+    if (Array.isArray(parsed)) {
+      parsed.forEach(item => {
+        const diskPath = `skills/hire-your-mck-vscode/${item.path}`;
+        assert(fileExists(diskPath), `${c16Path}: existe fichero espejo en disco ${diskPath}`);
+        if (fileExists(diskPath)) {
+          assert(readFile(diskPath) === item.content, `${c16Path}: contenido coincide byte a byte con ${diskPath}`);
+        }
+      });
+    }
+  }
+  const inlineJsScripts = [...html.matchAll(/<script(?![^>]*src=)(?![^>]*type="application\/json")[^>]*>([\s\S]*?)<\/script>/gi)];
+  assert(inlineJsScripts.length > 0, `${c16Path}: contiene bloque <script> JS inline`);
+  inlineJsScripts.forEach((m, idx) => {
+    let ok = true, err = '';
+    try { new vm.Script(m[1], { filename: `${c16Path}#inline-${idx}` }); } catch (e) { ok = false; err = e.message; }
+    assert(ok, `${c16Path}: sintaxis JS inline #${idx + 1} válida (AST parse)${err ? ' - ' + err : ''}`);
   });
 })();
 

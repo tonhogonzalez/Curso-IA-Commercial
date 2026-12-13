@@ -1,0 +1,1526 @@
+{
+  "spec_version": "0.1",
+  "mode": "deck_detailed",
+  "meta": {
+    "title": "Copiloto Comercial de IA para IberiaTech B2B",
+    "subtitle": "Documento de decisión para el Comité de Dirección",
+    "company_name": "IberiaTech B2B (ficticia)",
+    "audience": "CEO y Comité de Dirección",
+    "purpose": "Decidir si lanzar en 2027 un Copiloto Comercial de IA propio para cuentas mid-market",
+    "date": "2026-12-13",
+    "language": "es-ES",
+    "confidentiality": "Caso sintético ilustrativo — empresa, cifras y fuentes ficticias",
+    "theme": "navy"
+  },
+  "inputs": [
+    {
+      "id": "in-1",
+      "kind": "pasted_research",
+      "label": "Diagnóstico comercial y modelo piloto de IberiaTech B2B (datos sintéticos)",
+      "content": "- Encuesta interna de uso del tiempo comercial (n = 210, 2026): los comerciales dedican a tareas administrativas el 42% en Mid-market, el 36% en Pymes, el 26% en Cuentas clave y el 22% en Enterprise, frente a una media sectorial B2B del 30%.\n- Histórico de tasa de cierre (win rate) en CRM (2022–2026): Mid-market bajó del 28% (2022) al 26% (2023), 25% (2024), 23% (2025) y 22% (2026); Enterprise se mantuvo estable en 27% (2022), 27% (2023), 28% (2024), 27% (2025) y 28% (2026).\n- Plantilla y P&L mid-market (cierre 2026): 125 comerciales activos y €18.0M de margen bruto anual actual.\n- Despliegue CRM previo y piloto controlado (30 comerciales durante 90 días, 2026): adopción semanal objetivo del 80% (rango histórico en herramientas CRM del 45% al 90%); el margen bruto incremental por comercial activo alcanza €54K anuales (rango €35K–€72K en cuartiles del piloto).\n- Desglose del impacto bruto estimado por palanca en 2027E: +€2.9M por mayor tasa de cierre, +€1.5M por expansión en renovaciones y +€1.0M por ciclos de venta más cortos.\n- Coste estimado de inferencia y soporte IA: €0.6M anuales (rango €0.4M–€1.0M según tarifa de tokens).\n- Opciones evaluadas por Tecnología y Compras (2026): Copiloto CRM propio con CapEx de €3.6M; Licencia IA genérica con CapEx de €1.4M; Suite completa a medida con CapEx de €7.8M.\n- Restricciones financieras del Comité (2026): presupuesto máximo aprobado de CapEx de €4.5M y payback máximo de 24 meses (despliegue completo previsto en 12 meses)."
+    }
+  ],
+  "storyline": {
+    "governing_thought": "IberiaTech B2B debe lanzar en 2027 su Copiloto Comercial de IA integrado en el CRM para recuperar las cuentas mid-market, con un payback base de 9 meses",
+    "exec_summary": [
+      {
+        "id": "1",
+        "text": "La carga administrativa frena al equipo mid-market y erosiona su tasa de cierre frente a Enterprise",
+        "supports": [
+          "1",
+          "2"
+        ],
+        "sub_points": [
+          {
+            "text": "Los comerciales de mid-market dedican 42% del tiempo a tareas administrativas, 12 puntos porcentuales sobre el sector",
+            "slide_id": "1"
+          },
+          {
+            "text": "La tasa de cierre en mid-market cayó 6 puntos porcentuales desde 2022 hasta 22%, mientras Enterprise subió a 28%",
+            "slide_id": "2"
+          }
+        ]
+      },
+      {
+        "id": "2",
+        "text": "El copiloto aportaría €4.8M netos de margen anual al año en 2027E y elevaría el margen del segmento a €22.8M",
+        "supports": [
+          "3",
+          "4"
+        ],
+        "sub_points": [
+          {
+            "text": "Tres palancas comerciales suman €5.4M brutos que, tras descontar €0.6M de inferencia IA, dejan €4.8M netos",
+            "slide_id": "3"
+          },
+          {
+            "text": "El cálculo parte de 125 comerciales al 80% de adopción con €54K brutos por comercial activo",
+            "slide_id": "4"
+          }
+        ]
+      },
+      {
+        "id": "3",
+        "text": "El Copiloto CRM propio es la única opción viable en presupuesto y se desplegará en cuatro trimestres con dos puertas de control",
+        "supports": [
+          "5",
+          "6"
+        ],
+        "sub_points": [
+          {
+            "text": "La solución propia exige €3.6M de CapEx dentro del tope de €4.5M y supera a la licencia genérica en integración",
+            "slide_id": "5"
+          },
+          {
+            "text": "El piloto de Q2 2027 fija un corte de 36% de adopción semanal antes de escalar a toda la plantilla",
+            "slide_id": "6"
+          }
+        ]
+      }
+    ],
+    "next_steps": [
+      {
+        "action": "Aprobar el presupuesto de €3.6M de CapEx para el Copiloto CRM propio",
+        "owner": "CEO y CFO",
+        "timing": "Dic 2026"
+      },
+      {
+        "action": "Desarrollar la integración nativa en CRM y los controles de cita verificable",
+        "owner": "Producto y Tecnología",
+        "timing": "Q1 2027"
+      },
+      {
+        "action": "Ejecutar el piloto de 90 días con 30 comerciales mid-market y medir adopción semanal",
+        "owner": "Dirección Comercial",
+        "timing": "Q2 2027"
+      },
+      {
+        "action": "Evaluar las puertas de decisión y autorizar el despliegue completo a 125 comerciales",
+        "owner": "Comité de Dirección",
+        "timing": "Jul 2027"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "1",
+      "title": "Diagnóstico comercial",
+      "exec_item_id": "1",
+      "tracker_label": "Diagnóstico"
+    },
+    {
+      "id": "2",
+      "title": "Impacto económico",
+      "exec_item_id": "2",
+      "tracker_label": "Impacto"
+    },
+    {
+      "id": "3",
+      "title": "Opciones y despliegue",
+      "exec_item_id": "3",
+      "tracker_label": "Despliegue"
+    }
+  ],
+  "slides": [
+    {
+      "id": "c",
+      "role": "cover",
+      "status": "filled"
+    },
+    {
+      "id": "es",
+      "role": "exec_summary",
+      "status": "filled",
+      "archetype": "exec-summary",
+      "message_type": "navigation"
+    },
+    {
+      "id": "1",
+      "role": "content",
+      "section_id": "1",
+      "status": "filled",
+      "archetype": "bar-ranking",
+      "message_type": "item",
+      "lead_message": {
+        "text": "Mid-market dedica 42% de su jornada a administración, 12 puntos porcentuales sobre el sector",
+        "numbers": [
+          {
+            "text": "42%",
+            "data_ref": "adm_mm"
+          },
+          {
+            "text": "12 puntos porcentuales",
+            "data_ref": "adm_gap"
+          }
+        ],
+        "highlights": [
+          "Mid-market"
+        ],
+        "clauses": 1
+      },
+      "rationale": "Comparación de segmentos contra referencia sectorial -> bar-ranking con benchmark",
+      "unit_line": "**Tiempo dedicado a tareas administrativas**, % de la jornada comercial, 2026",
+      "layout": {
+        "variant": "takeaway_sidebar",
+        "sidebar": {
+          "kind": "big_number",
+          "header": "La carga dobla a Enterprise",
+          "big_number": {
+            "data_ref": "adm_gap"
+          },
+          "caption": "puntos porcentuales sobre la media B2B (30%)",
+          "bullets": [
+            "**Mid-market:** ofertas frecuentes y registro manual ocupan casi media semana",
+            "**Pymes:** procesos estándar reducen la carga frente a mid-market",
+            "**Enterprise:** apoyo de preventa dedicado libera tiempo comercial"
+          ]
+        }
+      },
+      "body": {
+        "kind": "chart",
+        "chart_type": "bar",
+        "categories": [
+          "Mid-market",
+          "Pymes",
+          "Cuentas clave",
+          "Enterprise"
+        ],
+        "series": [
+          {
+            "name": "Tiempo administrativo",
+            "points": [
+              {
+                "data_ref": "adm_mm"
+              },
+              {
+                "data_ref": "adm_py"
+              },
+              {
+                "data_ref": "adm_cc"
+              },
+              {
+                "data_ref": "adm_en"
+              }
+            ]
+          }
+        ],
+        "sort": "desc",
+        "highlight": [
+          "Mid-market"
+        ],
+        "benchmark": {
+          "label": "Media sectorial",
+          "point": {
+            "data_ref": "adm_bm"
+          }
+        },
+        "value_format": "0%"
+      },
+      "footnotes": [
+        "Encuesta interna sobre 210 comerciales de IberiaTech B2B realizada en el tercer trimestre de 2026"
+      ]
+    },
+    {
+      "id": "2",
+      "role": "content",
+      "section_id": "1",
+      "status": "filled",
+      "archetype": "line-trend",
+      "message_type": "time-series",
+      "lead_message": {
+        "text": "La tasa de cierre en mid-market cayó hasta 22% desde 2022, mientras Enterprise se mantuvo en 28%",
+        "numbers": [
+          {
+            "text": "22%",
+            "data_ref": "wr_mm26"
+          },
+          {
+            "text": "28%",
+            "data_ref": "wr_en26"
+          }
+        ],
+        "highlights": [
+          "Mid-market"
+        ],
+        "clauses": 1
+      },
+      "rationale": "Evolución plurianual comparada entre dos segmentos -> line-trend",
+      "unit_line": "**Tasa de cierre sobre oportunidades cualificadas**, %, 2022–2026",
+      "layout": {
+        "variant": "takeaway_sidebar",
+        "sidebar": {
+          "kind": "bullets",
+          "header": "El deterioro se concentra en el seguimiento de ofertas",
+          "bullets": [
+            "**2022–2023:** ambos segmentos parten casi empatados, pero mid-market pierde tracción al crecer la cartera",
+            "**2024–2025:** la falta de tiempo de seguimiento abre una brecha creciente frente a cuentas Enterprise",
+            "**2026:** recuperar la tasa histórica de cierre es la vía más directa para recomponer el margen"
+          ]
+        }
+      },
+      "body": {
+        "kind": "chart",
+        "chart_type": "line",
+        "categories": [
+          "2022",
+          "2023",
+          "2024",
+          "2025",
+          "2026"
+        ],
+        "series": [
+          {
+            "name": "Mid-market",
+            "points": [
+              {
+                "data_ref": "wr_mm22"
+              },
+              {
+                "data_ref": "wr_mm23"
+              },
+              {
+                "data_ref": "wr_mm24"
+              },
+              {
+                "data_ref": "wr_mm25"
+              },
+              {
+                "data_ref": "wr_mm26"
+              }
+            ]
+          },
+          {
+            "name": "Enterprise",
+            "points": [
+              {
+                "data_ref": "wr_en22"
+              },
+              {
+                "data_ref": "wr_en23"
+              },
+              {
+                "data_ref": "wr_en24"
+              },
+              {
+                "data_ref": "wr_en25"
+              },
+              {
+                "data_ref": "wr_en26"
+              }
+            ]
+          }
+        ],
+        "sort": "none",
+        "highlight": [
+          "Mid-market"
+        ],
+        "value_format": "0%"
+      }
+    },
+    {
+      "id": "3",
+      "role": "content",
+      "section_id": "2",
+      "status": "filled",
+      "archetype": "waterfall-bridge",
+      "message_type": "component",
+      "lead_message": {
+        "text": "El copiloto eleva el margen anual a €22.8M netos: la mayor tasa de cierre aporta 54% de la mejora bruta",
+        "numbers": [
+          {
+            "text": "€22.8M",
+            "data_ref": "m2027"
+          },
+          {
+            "text": "54%",
+            "data_ref": "lev_win_sh"
+          }
+        ],
+        "highlights": [
+          "Mayor tasa de cierre"
+        ],
+        "clauses": 1
+      },
+      "rationale": "Descomposición aditiva del margen actual al objetivo neto -> waterfall-bridge",
+      "unit_line": "**Margen bruto anual del segmento mid-market**, € millones, 2026 a 2027E",
+      "layout": {
+        "variant": "takeaway_sidebar",
+        "sidebar": {
+          "kind": "big_number",
+          "header": "La mejora comercial supera el coste IA",
+          "big_number": {
+            "data_ref": "lev_win_sh"
+          },
+          "caption": "de la mejora bruta viene de la tasa de cierre",
+          "bullets": [
+            "**Tasa de cierre:** borradores y alertas evitan pérdidas en seguimiento",
+            "**Renovación y ciclos:** alertas de uso elevan la venta cruzada",
+            "**Inferencia IA:** equivale a un noveno del impacto bruto"
+          ]
+        }
+      },
+      "body": {
+        "kind": "chart",
+        "chart_type": "waterfall",
+        "categories": [
+          "Margen 2026",
+          "Mayor tasa de cierre",
+          "Expansión renovaciones",
+          "Ciclos más cortos",
+          "Coste inferencia IA",
+          "Margen 2027E"
+        ],
+        "series": [
+          {
+            "name": "Margen",
+            "points": [
+              {
+                "data_ref": "m2026"
+              },
+              {
+                "data_ref": "lev_win"
+              },
+              {
+                "data_ref": "lev_ren"
+              },
+              {
+                "data_ref": "lev_cyc"
+              },
+              {
+                "data_ref": "cost_neg"
+              },
+              {
+                "data_ref": "m2027"
+              }
+            ]
+          }
+        ],
+        "sort": "none",
+        "highlight": [
+          "Mayor tasa de cierre"
+        ],
+        "value_format": "\"€\"#,##0.0\"M\""
+      },
+      "basis": {
+        "header": "Cálculo neto",
+        "terms": [
+          {
+            "point": {
+              "data_ref": "m2026"
+            },
+            "caption": "margen 2026"
+          },
+          {
+            "op": "+",
+            "point": {
+              "data_ref": "gross_upl"
+            },
+            "caption": "mejora bruta"
+          },
+          {
+            "op": "−",
+            "point": {
+              "data_ref": "cost_ia"
+            },
+            "caption": "coste IA anual"
+          },
+          {
+            "op": "=",
+            "point": {
+              "data_ref": "m2027"
+            },
+            "caption": "margen 2027E"
+          }
+        ]
+      }
+    },
+    {
+      "id": "4",
+      "role": "content",
+      "section_id": "2",
+      "status": "filled",
+      "archetype": "calculation-bridge",
+      "message_type": "component",
+      "lead_message": {
+        "text": "Con 125 comerciales y 80% de adopción, el copiloto generaría €4.8M netos al año antes de CapEx",
+        "numbers": [
+          {
+            "text": "125",
+            "data_ref": "n_reps"
+          },
+          {
+            "text": "80%",
+            "data_ref": "adop"
+          },
+          {
+            "text": "€4.8M",
+            "data_ref": "net_upl"
+          }
+        ],
+        "clauses": 1
+      },
+      "rationale": "Fórmula multiplicativa de 4 factores para la estimación central -> calculation-bridge",
+      "unit_line": "**Impacto neto anual en margen bruto**, € millones, modelo base 2027E",
+      "layout": {
+        "variant": "full"
+      },
+      "body": {
+        "kind": "equation",
+        "terms": [
+          {
+            "point": {
+              "data_ref": "n_reps"
+            },
+            "caption": "comerciales en cuentas mid-market (CRM 2026)"
+          },
+          {
+            "op": "×",
+            "point": {
+              "data_ref": "adop"
+            },
+            "caption": "adopción semanal prevista del copiloto"
+          },
+          {
+            "op": "×",
+            "point": {
+              "data_ref": "upl_rep"
+            },
+            "caption": "margen bruto anual extra por usuario activo (piloto)"
+          },
+          {
+            "op": "−",
+            "point": {
+              "data_ref": "cost_ia"
+            },
+            "caption": "coste anual de inferencia y soporte IA"
+          },
+          {
+            "op": "=",
+            "point": {
+              "data_ref": "net_upl"
+            },
+            "caption": "ganancia neta anual antes de CapEx"
+          }
+        ],
+        "assumptions_header": "El impacto neto anual descansa en cuatro supuestos verificables en el piloto",
+        "assumptions": [
+          "La plantilla mid-market se mantiene estable alrededor de 125 comerciales durante el despliegue en 2027",
+          "El 80% de adopción semanal replica el nivel alcanzado en herramientas previas integradas dentro del CRM",
+          "Cada comercial activo aporta €54K de margen bruto anual, igual a la mediana observada en el piloto",
+          "El coste de inferencia y soporte se mantiene en €0.6M al año con precios negociados por volumen de uso"
+        ]
+      },
+      "footnotes": [
+        "La sensibilidad de cada parámetro y la fórmula viva figuran en el anexo de sensibilidad y en la hoja Calculations del libro"
+      ]
+    },
+    {
+      "id": "5",
+      "role": "content",
+      "section_id": "3",
+      "status": "filled",
+      "archetype": "harvey-ball-table",
+      "message_type": "structure",
+      "lead_message": {
+        "text": "El Copiloto CRM propio es la única opción dentro del presupuesto que captura la integración y precisión requeridas",
+        "highlights": [
+          "Copiloto CRM propio"
+        ],
+        "count_word": 4,
+        "clauses": 1
+      },
+      "rationale": "Evaluación de tres alternativas estratégicas frente a cuatro criterios y CapEx -> harvey-ball-table",
+      "unit_line": "**Evaluación de opciones de despliegue**, criterios cualitativos y CapEx estimado (€M)",
+      "layout": {
+        "variant": "full"
+      },
+      "body": {
+        "kind": "table",
+        "table_type": "harvey",
+        "columns": [
+          "Integración CRM",
+          "Impacto en cierre",
+          "Control y precisión",
+          "Rapidez de salida",
+          "CapEx",
+          "Veredicto"
+        ],
+        "verdict_header": "Veredicto",
+        "legend": "Tope máximo aprobado de CapEx de €4.5M; evaluación conjunta de Tecnología y Compras",
+        "rows": [
+          {
+            "label": "Copiloto CRM propio",
+            "highlight": true,
+            "cells": [
+              {
+                "rating": 4
+              },
+              {
+                "rating": 4
+              },
+              {
+                "rating": 4
+              },
+              {
+                "rating": 3
+              },
+              {
+                "point": {
+                  "data_ref": "cap_own"
+                }
+              },
+              {
+                "text": "Dentro del límite de €4.5M; retorno base en 9 meses",
+                "status": "pass",
+                "status_label": "Elegir"
+              }
+            ]
+          },
+          {
+            "label": "Licencia IA genérica",
+            "cells": [
+              {
+                "rating": 1
+              },
+              {
+                "rating": 2
+              },
+              {
+                "rating": 2
+              },
+              {
+                "rating": 4
+              },
+              {
+                "point": {
+                  "data_ref": "cap_gen"
+                }
+              },
+              {
+                "text": "Sin contexto CRM ni citas verificables de cuentas",
+                "status": "watch",
+                "status_label": "Reserva"
+              }
+            ],
+            "note": "Alternativa de respaldo si el piloto falla"
+          },
+          {
+            "label": "Suite completa a medida",
+            "cells": [
+              {
+                "rating": 3
+              },
+              {
+                "rating": 3
+              },
+              {
+                "rating": 3
+              },
+              {
+                "rating": 1
+              },
+              {
+                "point": {
+                  "data_ref": "cap_ste"
+                }
+              },
+              {
+                "text": "Supera el tope de €4.5M y retrasa el uso a 2028",
+                "status": "fail",
+                "status_label": "Descartar"
+              }
+            ],
+            "note": "Fuera de presupuesto y plazo"
+          }
+        ]
+      },
+      "callout": {
+        "target": "Copiloto CRM propio",
+        "header": "Opción elegida",
+        "detail": "Payback de 9 meses dentro de presupuesto"
+      }
+    },
+    {
+      "id": "6",
+      "role": "content",
+      "section_id": "3",
+      "status": "filled",
+      "archetype": "timeline-roadmap",
+      "message_type": "structure",
+      "lead_message": {
+        "text": "El despliegue en cuatro trimestres incluye dos puertas tras el piloto inicial para proteger el payback",
+        "clauses": 1
+      },
+      "rationale": "Plan trimestral 2027 con hitos y puertas de decisión -> timeline-roadmap",
+      "unit_line": "**Hoja de ruta de despliegue 2027**, hitos de control y umbrales de decisión",
+      "layout": {
+        "variant": "full"
+      },
+      "body": {
+        "kind": "timeline",
+        "periods": [
+          "Q1 2027",
+          "Q2 2027",
+          "Q3 2027",
+          "Q4 2027"
+        ],
+        "rows": [
+          {
+            "label": "Producto e IA",
+            "bars": [
+              {
+                "start": "Q1 2027",
+                "end": "Q1 2027",
+                "label": "Integración en CRM"
+              },
+              {
+                "start": "Q2 2027",
+                "end": "Q2 2027",
+                "label": "Piloto controlado",
+                "emphasis": true
+              },
+              {
+                "start": "Q3 2027",
+                "end": "Q4 2027",
+                "label": "Despliegue completo"
+              }
+            ]
+          },
+          {
+            "label": "Equipo comercial",
+            "bars": [
+              {
+                "start": "Q1 2027",
+                "end": "Q1 2027",
+                "label": "Selección de 30 reps"
+              },
+              {
+                "start": "Q2 2027",
+                "end": "Q2 2027",
+                "label": "Uso en 90 días",
+                "emphasis": true
+              },
+              {
+                "start": "Q3 2027",
+                "end": "Q4 2027",
+                "label": "Escala a 125 reps"
+              }
+            ]
+          },
+          {
+            "label": "Gobierno y control",
+            "bars": [
+              {
+                "start": "Q1 2027",
+                "end": "Q1 2027",
+                "label": "Controles de cita"
+              },
+              {
+                "start": "Q2 2027",
+                "end": "Q2 2027",
+                "label": "Revisión de puertas",
+                "emphasis": true
+              },
+              {
+                "start": "Q3 2027",
+                "end": "Q4 2027",
+                "label": "Auditoría de margen"
+              }
+            ]
+          }
+        ],
+        "milestones": [
+          {
+            "at": "Q1 2027",
+            "label": "Aprobación €3.6M"
+          },
+          {
+            "at": "Q2 2027",
+            "label": "Puerta 1: adopción >= 36%"
+          },
+          {
+            "at": "Q3 2027",
+            "label": "Puerta 2: >= €2.4M/año"
+          },
+          {
+            "at": "Q4 2027",
+            "label": "Payback 9 meses"
+          }
+        ]
+      },
+      "so_what": "Payback base en 9 meses (18 meses al 45% de adopción); bajo 36% en 90 días se pausa el despliegue",
+      "so_what_style": "bar"
+    },
+    {
+      "id": "app",
+      "role": "appendix_divider",
+      "status": "filled"
+    },
+    {
+      "id": "B1",
+      "role": "backup",
+      "backup_of": "4",
+      "section_id": "2",
+      "status": "filled",
+      "archetype": "estimate-model",
+      "message_type": "component",
+      "lead_message": {
+        "text": "El margen por comercial activo y la adopción semanal explican la mayor parte de la variación del impacto neto",
+        "clauses": 1,
+        "prefix": "ANEXO:"
+      },
+      "rationale": "Análisis de sensibilidad tornado sobre los 4 factores del modelo de la página 6 -> estimate-model (B-13)",
+      "unit_line": "**Sensibilidad del margen neto anual**, € millones, variando un factor cada vez",
+      "layout": {
+        "variant": "full"
+      },
+      "body": {
+        "kind": "model",
+        "sensitivity_header": "Margen neto anual (€M), rango bajo–alto",
+        "drivers": [
+          {
+            "point": {
+              "data_ref": "upl_rep"
+            },
+            "label": "Margen por comercial",
+            "basis": "cuartiles del piloto"
+          },
+          {
+            "point": {
+              "data_ref": "adop"
+            },
+            "label": "Adopción semanal",
+            "basis": "despliegues CRM"
+          },
+          {
+            "point": {
+              "data_ref": "n_reps"
+            },
+            "label": "Comerciales mid-market",
+            "basis": "rotación prevista"
+          },
+          {
+            "point": {
+              "data_ref": "cost_ia"
+            },
+            "label": "Coste inferencia IA",
+            "basis": "tarifas de tokens"
+          }
+        ],
+        "result": {
+          "point": {
+            "data_ref": "net_upl"
+          },
+          "label": "Margen neto anual",
+          "formula": "comerciales × adopción × margen/comercial − coste IA"
+        }
+      },
+      "footnotes": [
+        "Incluso en el extremo bajo de adopción (45%) el impacto neto anual supera €2.4M y cumple el payback máximo de 24 meses"
+      ]
+    },
+    {
+      "id": "end",
+      "role": "end_page",
+      "status": "filled"
+    }
+  ],
+  "data_points": [
+    {
+      "id": "adm_mm",
+      "slide_id": "1",
+      "label": "Tiempo administrativo de comerciales en Mid-market",
+      "value": 0.42,
+      "unit": "%",
+      "period": "2026",
+      "source_id": "s1",
+      "excerpt": "dedican a tareas administrativas el 42% en Mid-market",
+      "locator": "Encuesta interna 2026, pto. 1",
+      "used_in": "barra Mid-market y título"
+    },
+    {
+      "id": "adm_py",
+      "slide_id": "1",
+      "label": "Tiempo administrativo de comerciales en Pymes",
+      "value": 0.36,
+      "unit": "%",
+      "period": "2026",
+      "source_id": "s1",
+      "excerpt": "el 36% en Pymes",
+      "locator": "Encuesta interna 2026, pto. 1",
+      "used_in": "barra Pymes"
+    },
+    {
+      "id": "adm_cc",
+      "slide_id": "1",
+      "label": "Tiempo administrativo de comerciales en Cuentas clave",
+      "value": 0.26,
+      "unit": "%",
+      "period": "2026",
+      "source_id": "s1",
+      "excerpt": "el 26% en Cuentas clave",
+      "locator": "Encuesta interna 2026, pto. 1",
+      "used_in": "barra Cuentas clave"
+    },
+    {
+      "id": "adm_en",
+      "slide_id": "1",
+      "label": "Tiempo administrativo de comerciales en Enterprise",
+      "value": 0.22,
+      "unit": "%",
+      "period": "2026",
+      "source_id": "s1",
+      "excerpt": "el 22% en Enterprise",
+      "locator": "Encuesta interna 2026, pto. 1",
+      "used_in": "barra Enterprise"
+    },
+    {
+      "id": "adm_bm",
+      "slide_id": "1",
+      "label": "Media sectorial B2B de tiempo administrativo comercial",
+      "value": 0.3,
+      "unit": "%",
+      "period": "2026",
+      "source_id": "s1",
+      "excerpt": "media sectorial B2B del 30%",
+      "locator": "Encuesta interna 2026, pto. 1",
+      "used_in": "barra benchmark y sidebar"
+    },
+    {
+      "id": "adm_gap",
+      "slide_id": "1",
+      "label": "Brecha de tiempo administrativo Mid-market frente a media sectorial",
+      "value": 12,
+      "unit": "pp",
+      "period": "2026",
+      "source_id": "s2",
+      "derived_from": [
+        "adm_mm",
+        "adm_bm"
+      ],
+      "formula": "(42% − 30%) × 100 = 12 pp",
+      "calc": "(adm_mm - adm_bm) * 100",
+      "used_in": "gran cifra en sidebar y título"
+    },
+    {
+      "id": "wr_mm22",
+      "slide_id": "2",
+      "label": "Tasa de cierre Mid-market, 2022",
+      "value": 0.28,
+      "unit": "%",
+      "period": "2022",
+      "source_id": "s1",
+      "excerpt": "Mid-market bajó del 28% (2022)",
+      "locator": "Histórico CRM, pto. 2",
+      "used_in": "gráfico de líneas"
+    },
+    {
+      "id": "wr_mm23",
+      "slide_id": "2",
+      "label": "Tasa de cierre Mid-market, 2023",
+      "value": 0.26,
+      "unit": "%",
+      "period": "2023",
+      "source_id": "s1",
+      "excerpt": "al 26% (2023)",
+      "locator": "Histórico CRM, pto. 2",
+      "used_in": "gráfico de líneas"
+    },
+    {
+      "id": "wr_mm24",
+      "slide_id": "2",
+      "label": "Tasa de cierre Mid-market, 2024",
+      "value": 0.25,
+      "unit": "%",
+      "period": "2024",
+      "source_id": "s1",
+      "excerpt": "25% (2024)",
+      "locator": "Histórico CRM, pto. 2",
+      "used_in": "gráfico de líneas"
+    },
+    {
+      "id": "wr_mm25",
+      "slide_id": "2",
+      "label": "Tasa de cierre Mid-market, 2025",
+      "value": 0.23,
+      "unit": "%",
+      "period": "2025",
+      "source_id": "s1",
+      "excerpt": "23% (2025)",
+      "locator": "Histórico CRM, pto. 2",
+      "used_in": "gráfico de líneas"
+    },
+    {
+      "id": "wr_mm26",
+      "slide_id": "2",
+      "label": "Tasa de cierre Mid-market, 2026",
+      "value": 0.22,
+      "unit": "%",
+      "period": "2026",
+      "source_id": "s1",
+      "excerpt": "y 22% (2026)",
+      "locator": "Histórico CRM, pto. 2",
+      "used_in": "gráfico de líneas y título"
+    },
+    {
+      "id": "wr_en22",
+      "slide_id": "2",
+      "label": "Tasa de cierre Enterprise, 2022",
+      "value": 0.27,
+      "unit": "%",
+      "period": "2022",
+      "source_id": "s1",
+      "excerpt": "Enterprise se mantuvo estable en 27% (2022)",
+      "locator": "Histórico CRM, pto. 2",
+      "used_in": "gráfico de líneas"
+    },
+    {
+      "id": "wr_en23",
+      "slide_id": "2",
+      "label": "Tasa de cierre Enterprise, 2023",
+      "value": 0.27,
+      "unit": "%",
+      "period": "2023",
+      "source_id": "s1",
+      "excerpt": "27% (2023)",
+      "locator": "Histórico CRM, pto. 2",
+      "used_in": "gráfico de líneas"
+    },
+    {
+      "id": "wr_en24",
+      "slide_id": "2",
+      "label": "Tasa de cierre Enterprise, 2024",
+      "value": 0.28,
+      "unit": "%",
+      "period": "2024",
+      "source_id": "s1",
+      "excerpt": "28% (2024)",
+      "locator": "Histórico CRM, pto. 2",
+      "used_in": "gráfico de líneas"
+    },
+    {
+      "id": "wr_en25",
+      "slide_id": "2",
+      "label": "Tasa de cierre Enterprise, 2025",
+      "value": 0.27,
+      "unit": "%",
+      "period": "2025",
+      "source_id": "s1",
+      "excerpt": "27% (2025)",
+      "locator": "Histórico CRM, pto. 2",
+      "used_in": "gráfico de líneas"
+    },
+    {
+      "id": "wr_en26",
+      "slide_id": "2",
+      "label": "Tasa de cierre Enterprise, 2026",
+      "value": 0.28,
+      "unit": "%",
+      "period": "2026",
+      "source_id": "s1",
+      "excerpt": "y 28% (2026)",
+      "locator": "Histórico CRM, pto. 2",
+      "used_in": "gráfico de líneas y título"
+    },
+    {
+      "id": "m2026",
+      "slide_id": "3",
+      "label": "Margen bruto anual actual del segmento mid-market",
+      "value": 18.0,
+      "unit": "€M",
+      "period": "2026",
+      "source_id": "s1",
+      "excerpt": "€18.0M de margen bruto anual actual",
+      "locator": "P&L mid-market 2026, pto. 3",
+      "used_in": "cascada barra inicial y tira de cálculo"
+    },
+    {
+      "id": "lev_win",
+      "slide_id": "3",
+      "label": "Aporte bruto por mayor tasa de cierre",
+      "value": 2.9,
+      "unit": "€M",
+      "period": "2027E",
+      "source_id": "s1",
+      "excerpt": "+€2.9M por mayor tasa de cierre",
+      "locator": "Desglose de palancas 2027E, pto. 5",
+      "used_in": "cascada barra destacada"
+    },
+    {
+      "id": "lev_ren",
+      "slide_id": "3",
+      "label": "Aporte bruto por expansión en renovaciones",
+      "value": 1.5,
+      "unit": "€M",
+      "period": "2027E",
+      "source_id": "s1",
+      "excerpt": "+€1.5M por expansión en renovaciones",
+      "locator": "Desglose de palancas 2027E, pto. 5",
+      "used_in": "cascada barra 3"
+    },
+    {
+      "id": "lev_cyc",
+      "slide_id": "3",
+      "label": "Aporte bruto por ciclos de venta más cortos",
+      "value": 1.0,
+      "unit": "€M",
+      "period": "2027E",
+      "source_id": "s1",
+      "excerpt": "+€1.0M por ciclos de venta más cortos",
+      "locator": "Desglose de palancas 2027E, pto. 5",
+      "used_in": "cascada barra 4"
+    },
+    {
+      "id": "cost_ia",
+      "slide_id": "3",
+      "label": "Coste anual estimado de inferencia y soporte IA",
+      "value": 0.6,
+      "unit": "€M",
+      "period": "2027E",
+      "source_id": "s1",
+      "excerpt": "Coste estimado de inferencia y soporte IA: €0.6M anuales",
+      "locator": "Estimación técnica IA, pto. 6",
+      "range": {
+        "low": 0.4,
+        "high": 1.0,
+        "basis": "horquilla de tarifas de tokens y volumen de consultas"
+      },
+      "used_in": "tira de cálculo, ecuación (p. 6) y sensibilidad (p. 9)"
+    },
+    {
+      "id": "cost_neg",
+      "slide_id": "3",
+      "label": "Impacto negativo del coste anual de inferencia IA en margen",
+      "value": -0.6,
+      "unit": "€M",
+      "period": "2027E",
+      "source_id": "s2",
+      "derived_from": [
+        "cost_ia"
+      ],
+      "formula": "-0.6",
+      "calc": "-cost_ia",
+      "used_in": "cascada barra 5"
+    },
+    {
+      "id": "gross_upl",
+      "slide_id": "3",
+      "label": "Mejora bruta total de las tres palancas comerciales",
+      "value": 5.4,
+      "unit": "€M",
+      "period": "2027E",
+      "source_id": "s2",
+      "derived_from": [
+        "lev_win",
+        "lev_ren",
+        "lev_cyc"
+      ],
+      "formula": "2.9 + 1.5 + 1.0 = 5.4",
+      "calc": "lev_win + lev_ren + lev_cyc",
+      "used_in": "tira de cálculo"
+    },
+    {
+      "id": "m2027",
+      "slide_id": "3",
+      "label": "Margen bruto anual proyectado mid-market, 2027E",
+      "value": 22.8,
+      "unit": "€M",
+      "period": "2027E",
+      "source_id": "s2",
+      "derived_from": [
+        "m2026",
+        "gross_upl",
+        "cost_ia"
+      ],
+      "formula": "18.0 + 5.4 - 0.6 = 22.8",
+      "calc": "m2026 + gross_upl - cost_ia",
+      "estimate": true,
+      "assumptions": [
+        "Se ejecutan las tres palancas comerciales con 80% de adopción semanal del copiloto",
+        "El coste de inferencia y soporte IA se mantiene en €0.6M al año"
+      ],
+      "used_in": "cascada barra final, tira de cálculo y título"
+    },
+    {
+      "id": "lev_win_sh",
+      "slide_id": "3",
+      "label": "Participación de la tasa de cierre en la mejora bruta",
+      "value": 0.537,
+      "unit": "%",
+      "period": "2027E",
+      "source_id": "s2",
+      "derived_from": [
+        "lev_win",
+        "lev_ren",
+        "lev_cyc"
+      ],
+      "formula": "2.9 / (2.9 + 1.5 + 1.0) = 53.7%",
+      "calc": "lev_win / (lev_win + lev_ren + lev_cyc)",
+      "decimals": 0,
+      "used_in": "gran cifra en sidebar y título"
+    },
+    {
+      "id": "n_reps",
+      "slide_id": "4",
+      "label": "Comerciales activos en el segmento mid-market",
+      "value": 125,
+      "unit": "comerciales",
+      "period": "2026",
+      "source_id": "s1",
+      "excerpt": "125 comerciales activos",
+      "locator": "P&L mid-market 2026, pto. 3",
+      "range": {
+        "low": 115,
+        "high": 135,
+        "basis": "variación esperada por rotación y nuevas altas en 2027"
+      },
+      "used_in": "ecuación término 1, sensibilidad y roadmap"
+    },
+    {
+      "id": "adop",
+      "slide_id": "4",
+      "label": "Tasa prevista de adopción semanal del copiloto",
+      "value": 0.8,
+      "unit": "%",
+      "period": "2027E",
+      "source_id": "s1",
+      "excerpt": "adopción semanal objetivo del 80%",
+      "locator": "Despliegue CRM previo, pto. 4",
+      "range": {
+        "low": 0.45,
+        "high": 0.9,
+        "basis": "rango observado en despliegues previos de CRM interno"
+      },
+      "used_in": "ecuación término 2, sensibilidad y título"
+    },
+    {
+      "id": "upl_rep",
+      "slide_id": "4",
+      "label": "Margen bruto anual incremental por comercial activo",
+      "value": 54,
+      "unit": "€K",
+      "period": "piloto 2026",
+      "source_id": "s1",
+      "excerpt": "margen bruto incremental por comercial activo alcanza €54K anuales",
+      "locator": "Piloto controlado 2026, pto. 4",
+      "range": {
+        "low": 35,
+        "high": 72,
+        "basis": "cuartil inferior y superior del piloto de 90 días"
+      },
+      "used_in": "ecuación término 3 y sensibilidad"
+    },
+    {
+      "id": "net_upl",
+      "slide_id": "4",
+      "label": "Ganancia neta anual en margen bruto antes de CapEx",
+      "value": 4.8,
+      "unit": "€M",
+      "period": "2027E",
+      "source_id": "s2",
+      "derived_from": [
+        "n_reps",
+        "adop",
+        "upl_rep",
+        "cost_ia"
+      ],
+      "formula": "(125 × 80% × €54K / 1000) - €0.6M = €4.8M",
+      "calc": "n_reps * adop * upl_rep / 1000 - cost_ia",
+      "estimate": true,
+      "assumptions": [
+        "La plantilla mid-market se mantiene estable alrededor de 125 comerciales durante el despliegue en 2027",
+        "El 80% de adopción semanal replica el nivel alcanzado en herramientas previas integradas dentro del CRM",
+        "Cada comercial activo aporta €54K de margen bruto anual, igual a la mediana observada en el piloto",
+        "El coste de inferencia y soporte se mantiene en €0.6M al año con precios negociados por volumen de uso"
+      ],
+      "used_in": "ecuación resultado, sensibilidad (p. 9) y tabla opciones"
+    },
+    {
+      "id": "cap_own",
+      "slide_id": "5",
+      "label": "CapEx de inversión para Copiloto CRM propio",
+      "value": 3.6,
+      "unit": "€M",
+      "period": "2027",
+      "source_id": "s1",
+      "excerpt": "Copiloto CRM propio con CapEx de €3.6M",
+      "locator": "Evaluación de opciones, pto. 7",
+      "used_in": "tabla de opciones y roadmap"
+    },
+    {
+      "id": "cap_gen",
+      "slide_id": "5",
+      "label": "CapEx de implantación para Licencia IA genérica",
+      "value": 1.4,
+      "unit": "€M",
+      "period": "2027",
+      "source_id": "s1",
+      "excerpt": "Licencia IA genérica con CapEx de €1.4M",
+      "locator": "Evaluación de opciones, pto. 7",
+      "used_in": "tabla de opciones"
+    },
+    {
+      "id": "cap_ste",
+      "slide_id": "5",
+      "label": "CapEx de inversión para Suite completa a medida",
+      "value": 7.8,
+      "unit": "€M",
+      "period": "2027",
+      "source_id": "s1",
+      "excerpt": "Suite completa a medida con CapEx de €7.8M",
+      "locator": "Evaluación de opciones, pto. 7",
+      "used_in": "tabla de opciones"
+    },
+    {
+      "id": "cap_max",
+      "slide_id": "5",
+      "label": "Presupuesto máximo aprobado de CapEx",
+      "value": 4.5,
+      "unit": "€M",
+      "period": "2027",
+      "source_id": "s1",
+      "excerpt": "presupuesto máximo aprobado de CapEx de €4.5M",
+      "locator": "Restricciones del Comité, pto. 8",
+      "used_in": "leyenda y veredictos de tabla"
+    },
+    {
+      "id": "pb_base",
+      "slide_id": "5",
+      "label": "Payback en caso base del Copiloto CRM propio",
+      "value": 9,
+      "unit": "meses",
+      "period": "2027",
+      "source_id": "s2",
+      "derived_from": [
+        "cap_own",
+        "net_upl"
+      ],
+      "formula": "(3.6 / 4.8) × 12 = 9 meses",
+      "calc": "(cap_own / net_upl) * 12",
+      "used_in": "veredicto opción elegida, callout y roadmap"
+    },
+    {
+      "id": "deploy_m",
+      "slide_id": "5",
+      "label": "Horizonte de despliegue completo",
+      "value": 12,
+      "unit": "meses",
+      "period": "2027",
+      "source_id": "s1",
+      "excerpt": "despliegue completo previsto en 12 meses",
+      "locator": "Restricciones del Comité, pto. 8",
+      "used_in": "leyenda de tabla"
+    },
+    {
+      "id": "pb_max",
+      "slide_id": "6",
+      "label": "Payback máximo exigido por Finanzas",
+      "value": 24,
+      "unit": "meses",
+      "period": "2027",
+      "source_id": "s1",
+      "excerpt": "payback máximo de 24 meses",
+      "locator": "Restricciones del Comité, pto. 8",
+      "used_in": "nota de respaldo y puerta de decisión"
+    },
+    {
+      "id": "pilot_days",
+      "slide_id": "6",
+      "label": "Duración del piloto controlado",
+      "value": 90,
+      "unit": "días",
+      "period": "piloto 2026",
+      "source_id": "s1",
+      "excerpt": "30 comerciales durante 90 días",
+      "locator": "Piloto controlado 2026, pto. 4",
+      "used_in": "barra del roadmap y barra inferior"
+    },
+    {
+      "id": "pilot_reps",
+      "slide_id": "6",
+      "label": "Comerciales participantes en el piloto",
+      "value": 30,
+      "unit": "comerciales",
+      "period": "piloto 2026",
+      "source_id": "s1",
+      "excerpt": "30 comerciales durante 90 días",
+      "locator": "Piloto controlado 2026, pto. 4",
+      "used_in": "barra del roadmap"
+    },
+    {
+      "id": "adop_str",
+      "slide_id": "6",
+      "label": "Adopción semanal en el escenario de estrés",
+      "value": 0.45,
+      "unit": "%",
+      "period": "2027E",
+      "source_id": "s1",
+      "excerpt": "rango histórico en herramientas CRM del 45% al 90%",
+      "locator": "Despliegue CRM previo, pto. 4",
+      "used_in": "barra inferior y sensibilidad"
+    },
+    {
+      "id": "net_str",
+      "slide_id": "6",
+      "label": "Ganancia neta anual en escenario de estrés (45% adopción)",
+      "value": 2.4375,
+      "unit": "€M",
+      "period": "2027E",
+      "source_id": "s2",
+      "derived_from": [
+        "n_reps",
+        "adop_str",
+        "upl_rep",
+        "cost_ia"
+      ],
+      "formula": "125 × 45% × €54K / 1000 - €0.6M = €2.44M",
+      "calc": "n_reps * adop_str * upl_rep / 1000 - cost_ia",
+      "decimals": 1,
+      "used_in": "hito Puerta 2 y nota de respaldo"
+    },
+    {
+      "id": "pb_str",
+      "slide_id": "6",
+      "label": "Payback en escenario de estrés (45% adopción)",
+      "value": 17.72,
+      "unit": "meses",
+      "period": "2027E",
+      "source_id": "s2",
+      "derived_from": [
+        "cap_own",
+        "net_str"
+      ],
+      "formula": "(3.6 / 2.4375) × 12 = 17.7 meses (~18 meses)",
+      "calc": "(cap_own / net_str) * 12",
+      "decimals": 0,
+      "used_in": "barra inferior del roadmap"
+    },
+    {
+      "id": "adop_min",
+      "slide_id": "6",
+      "label": "Adopción semanal mínima para cumplir el payback de 24 meses",
+      "value": 0.356,
+      "unit": "%",
+      "period": "2027E",
+      "source_id": "s2",
+      "derived_from": [
+        "cap_own",
+        "pb_max",
+        "cost_ia",
+        "n_reps",
+        "upl_rep"
+      ],
+      "formula": "((3.6 / (24/12)) + 0.6) / (125 × 54 / 1000) = 35.6%",
+      "calc": "((cap_own / (pb_max / 12)) + cost_ia) / (n_reps * upl_rep / 1000)",
+      "decimals": 0,
+      "used_in": "hito Puerta 1 y barra inferior"
+    }
+  ],
+  "sources": [
+    {
+      "id": "s1",
+      "kind": "user_provided",
+      "name": "Diagnóstico comercial y piloto interno IberiaTech B2B (datos sintéticos)",
+      "input_id": "in-1"
+    },
+    {
+      "id": "s2",
+      "kind": "derived",
+      "name": "Análisis y modelización del equipo sobre datos internos de IberiaTech B2B"
+    }
+  ],
+  "decision_audit": {
+    "constraints": [
+      {
+        "item": "Tope máximo de inversión CapEx aprobado de €4.5M",
+        "reflected": true,
+        "effect": "descarta la Suite completa a medida (€7.8M) y valida el Copiloto CRM propio (€3.6M)",
+        "slide_ids": [
+          "5"
+        ]
+      },
+      {
+        "item": "Coste recurrente de inferencia y soporte IA de €0.6M al año",
+        "reflected": true,
+        "effect": "descontado de los €5.4M brutos para reportar €4.8M netos de mejora en margen",
+        "slide_ids": [
+          "3",
+          "4"
+        ]
+      },
+      {
+        "item": "Límite de payback máximo de 24 meses exigido por Finanzas",
+        "reflected": true,
+        "effect": "fija los umbrales de parada de las dos puertas tras el piloto de 90 días",
+        "slide_ids": [
+          "5",
+          "6"
+        ]
+      }
+    ],
+    "alternatives": [
+      {
+        "option": "Contratar una licencia de IA genérica externa (€1.4M CapEx)",
+        "verdict": "rejected",
+        "why": "sale antes al mercado pero no accede al historial de oportunidades ni garantiza citas verificables en CRM",
+        "triage": "body",
+        "slide_ids": [
+          "5"
+        ]
+      },
+      {
+        "option": "Construir una suite comercial completa a medida (€7.8M CapEx)",
+        "verdict": "rejected",
+        "why": "supera en €3.3M el tope de CapEx aprobado y retrasa la captura de valor hasta 2028",
+        "triage": "body",
+        "slide_ids": [
+          "5"
+        ]
+      }
+    ],
+    "failure_threshold": {
+      "driver": "adopción semanal sostenida del copiloto por los comerciales",
+      "threshold": "por debajo del 36% de adopción semanal al cierre del piloto de 90 días, el payback supera el tope de 24 meses",
+      "range": "bajo €2.4M anuales (45% adopción) / base €4.8M (80% adopción) / alto €5.9M (90% adopción)",
+      "triage": "body",
+      "slide_ids": [
+        "6",
+        "B1"
+      ]
+    },
+    "consistency": {
+      "headline": "IberiaTech B2B debe lanzar en 2027 su Copiloto Comercial de IA integrado en el CRM ... con un payback base de 9 meses",
+      "holds": true,
+      "fix": ""
+    },
+    "cases": {
+      "base": "€4.8M de margen bruto neto anual y payback de 9 meses con 80% de adopción",
+      "stress": "€2.4M anuales con 45% de adopción (extremo bajo histórico de CRM), payback de 18 meses; aún por debajo del límite de 24 meses",
+      "holds_in_stress": true,
+      "slide_ids": [
+        "4",
+        "6"
+      ]
+    },
+    "gates": [
+      {
+        "metric": "adopción semanal activa en los 30 comerciales del piloto",
+        "threshold": "inferior al 36% tras 90 días de piloto en Q2 2027",
+        "when": "cierre del piloto (final de Q2 2027)",
+        "response": "pausar el despliegue completo y evaluar la licencia genérica como alternativa de menor coste",
+        "slide_ids": [
+          "6"
+        ]
+      },
+      {
+        "metric": "margen neto anualizado proyectado según retorno por comercial",
+        "threshold": "inferior a €2.4M anuales al cierre del piloto",
+        "when": "revisión de puerta en julio de 2027",
+        "response": "limitar el despliegue a los casos de seguimiento de ofertas antes de ampliar alcance",
+        "slide_ids": [
+          "6"
+        ]
+      }
+    ]
+  }
+}
