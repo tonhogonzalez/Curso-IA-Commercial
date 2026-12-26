@@ -77,16 +77,30 @@ Todos los componentes HTML, tablas, SVG nativos y gráficos **Apache ECharts 5**
 
 ---
 
-## 4. Retícula, Ritmo y Patrones de Visualización
+## 4. Retícula, Ritmo y Matriz de Selección de 8 Visualizaciones «Folio»
 
 - **Retícula de 12 columnas** (`max-width: 1440px`) con divisores verticales y horizontales de `1px solid var(--rule)`.
 - **Banda KPI sin cajas:** 3 a 5 métricas separadas únicamente por reglas verticales de `1px`, cada una con micro-etiqueta mono arriba, cifra grande, delta semántico y *sparkline* SVG inline.
-- **Catálogo de visualizaciones recomendadas (SVG nativo o Apache ECharts 5 con fallback SVG offline):**
-  - **Matriz de unidades (Unit Grid SVG):** cada cuadrado representa una unidad de negocio/registro, clicable para filtrar la cartera completa.
-  - **Series temporales con contexto:** curva suave, degradado vertical muy sutil, línea de objetivo (`markLine`), `dataZoom` y tooltip HTML tabular.
-  - **Gráfico Dumbbell (comparativa Objetivo vs. Real):** muestra brechas con claridad editorial inmediata.
-  - **Mapa de calor (Heatmap) con slider de umbral:** permite resaltar celdas por encima/debajo de un corte interactivo.
-  - **Tabla editorial sincronizada:** buscable, ordenable, con medidores/sparklines inline, botón **`Descargar CSV ↓`** (solo filas filtradas) y acceso **`Ver tabla de datos ↓`** bajo cada gráfico principal.
+
+### Matriz de Selección de 8 Visualizaciones por Tipo de Dato
+
+Elige la visualización exacta según la forma de los datos del proyecto (en **SVG nativo puro** para inmunidad offline/CSP o **Apache ECharts 5** con fallback SVG):
+
+| # | Tipo de Dato | Arquetipo «Folio» | Interacción y Reglas Editoriales Obligatorias |
+| :-: | :--- | :--- | :--- |
+| **01** | **Composición discreta** *(registros, cuentas, proyectos)* | **Matriz de Unidades SVG** (*Unit Grid*) | 1 cuadrado (`0px–2px`) = 1 unidad/bloque; filtros animados por categoría/estado; clic para filtrar cartera; pie `FIG. 01` + `Ver tabla de datos ↓`. |
+| **02** | **Comparativa Antes vs. Después o Brecha** *(2 periodos u Objetivo vs. Real)* | **Gráfico Dumbbell SVG** | Anillo hueco (origen) → punto sólido (actual/meta) unidos por barra de `2px`; ordenación en vivo (`Actual \| Variación \| Origen`); delta en columna tabular derecha con color semántico y margen derecho amplio en `viewBox` (cero clipping). |
+| **03** | **Evolución temporal + hitos** *(series mensuales/anuales)* | **Línea Temporal + Hitos Clicables** | Curva limpia con área vertical muy sutil, línea objetivo punteada (`markLine`), selector de métrica y hitos clicables en el eje X que actualizan una nota editorial contextual. |
+| **04** | **Matriz 2D / Intensidad** *(áreas × periodos o segmentos × regiones)* | **Mapa de Calor (Heatmap Grid)** | Escala tonal monocroma/bicolor derivada de `tokens.css`, **slider de umbral en vivo** (`Resaltar ≥ X %`) con contador (`N de M celdas`), foco en cruz al pasar el ratón y leyenda cromática explícita. |
+| **05** | **Correlación entre 2 variables** *(esfuerzo vs. retorno, coste vs. calidad)* | **Scatter Multi-Forma + Regresión OLS Real** | Formas geométricas distintas por categoría (**círculo, cuadrado, triángulo, rombo**) para accesibilidad daltónica, chips de filtro, toggle `Mostrar recta OLS` y **cálculo real en cliente de pendiente y $R^2$** recalculado al filtrar. |
+| **06** | **Proporción y encuesta / sentimiento** *(escala de acuerdo 1–5)* | **Waffle 10×10 + Barras Divergentes Likert** | Selector de segmento; Waffle 10×10 diferenciando sólido, **trama diagonal `<pattern>`** (estimaciones/parciales) y contorno; barras divergentes de 5 niveles ordenables por acuerdo neto. |
+| **07** | **Puente de valor / descomposición** *(Base → adiciones/deducciones → Neto)* | **Gráfico Waterfall (Cascada)** | Selector de escenario (`Real \| Presupuesto \| Optimista`), conectores punteados `1px`, diferenciación cromática positivo/negativo/total y formato estricto de signos (`-€120k`, **nunca** `€-120k`). |
+| **08** | **Ranking multivariable y tendencia** *(listado operativo completo)* | **Tabla Editorial + Medidores Inline + Sparklines + CSV** | Buscador instantáneo, filtro categórico, ordenación por columna, barras de progreso inline, sparklines SVG inline y botón **`Descargar CSV ↓`** (UTF-8 BOM de filas filtradas). |
+
+### Reglas transversales de las 8 visualizaciones
+- **Cero clipping en `viewBox`:** reservar siempre márgenes explícitos para etiquetas de ejes y columnas de deltas a la derecha (`text-anchor="end"`).
+- **Tramas `<pattern>` y formas accesibles:** nunca depender únicamente del color para distinguir series o valores estimados (combinar relleno sólido, trama diagonal `<pattern>` y formas geométricas distintas).
+- **Trazabilidad universal:** toda figura `FIG. 01`–`FIG. 08` incluye `Fuente:` y botón funcional **`Ver tabla de datos ↓`** directamente debajo.
 
 ---
 

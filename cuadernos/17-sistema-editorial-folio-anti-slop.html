@@ -161,11 +161,61 @@
     .sb-tokens-bar { display: flex; flex-wrap: wrap; gap: 12px; padding: 10px 24px; border-top: 1px solid var(--sb-rule); background: var(--sb-alt); font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--sb-ink2); }
     .sb-table-btn { margin-top: 10px; padding: 4px 10px; font-size: 11px; border: 1px solid var(--sb-rule-strong); background: transparent; color: var(--sb-ink); cursor: pointer; }
     .sb-table-btn:hover { background: var(--sb-ink); color: var(--sb-paper); }
-    .sb-data-drawer { display: none; margin-top: 12px; border-top: 1px solid var(--sb-rule); padding-top: 10px; }
+    .sb-data-drawer { display: none; margin-top: 12px; border-top: 1px solid var(--sb-rule); padding-top: 10px; overflow-x: auto; }
     .sb-data-drawer.open { display: block; }
     .sb-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
-    .sb-table th, .sb-table td { padding: 6px 8px; border-bottom: 1px solid var(--sb-rule); text-align: left; }
+    .sb-table th, .sb-table td { padding: 6px 8px; border-bottom: 1px solid var(--sb-rule); text-align: left; white-space: nowrap; }
     .sb-table th.r, .sb-table td.r { text-align: right; font-family: 'Geist Mono', monospace; }
+    .sb-table th.sb-sort { cursor: pointer; user-select: none; }
+    .sb-table th.sb-sort:hover { color: var(--sb-accent); }
+
+    /* Barra sticky/integrada del Laboratorio de 8 Visualizaciones */
+    .fl-lab-bar {
+      position: sticky;
+      top: 62px;
+      z-index: 25;
+      background: var(--bg-card);
+      border: 1px solid var(--border-medium);
+      border-radius: 8px;
+      padding: .75rem .9rem;
+      margin: 1rem 0 .9rem;
+      display: flex;
+      flex-direction: column;
+      gap: .65rem;
+      backdrop-filter: blur(10px);
+    }
+    .fl-cat-pills { display: flex; flex-wrap: wrap; gap: .35rem; padding-top: .55rem; border-top: 1px solid var(--border-subtle); }
+    .fl-cat-btn { padding: .3rem .65rem; border-radius: 4px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-secondary); font-family: 'Geist Mono', monospace; font-size: .71rem; font-weight: 600; cursor: pointer; transition: all 140ms ease; }
+    .fl-cat-btn:hover { border-color: #38bdf8; color: var(--text-primary); }
+    .fl-cat-btn.active { background: #0f766e; border-color: #0f766e; color: #fff; }
+
+    /* Capítulos internos del Sandbox Folio (FIG. 01 - FIG. 08) */
+    .sb-spread { padding: 26px 24px 24px; border-bottom: 1px solid var(--sb-rule); }
+    .sb-spread:last-of-type { border-bottom: none; }
+    .sb-spread.hidden { display: none; }
+    .sb-spread-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 12px; margin-bottom: 14px; }
+    .sb-spread-kicker { font-family: 'Geist Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: .06em; color: var(--sb-muted); }
+    .sb-spread-title { font-size: clamp(18px, 2vw, 24px); font-weight: 500; letter-spacing: -0.025em; line-height: 1.15; color: var(--sb-ink); margin: 3px 0 0; }
+    .sb-spread-sub { font-size: 12.5px; color: var(--sb-ink2); margin: 4px 0 0; max-width: 72ch; }
+    .sb-svg-box { width: 100%; overflow: hidden; }
+    .sb-svg-box svg { width: 100%; height: auto; display: block; }
+    .sb-fig-foot { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--sb-rule); }
+    .sb-fig-meta { font-family: 'Geist Mono', monospace; font-size: 10px; color: var(--sb-muted); }
+    .sb-fig-note { font-size: 11.5px; color: var(--sb-ink2); margin-top: 4px; }
+    .sb-chip { padding: 3px 8px; font-family: 'Geist Mono', monospace; font-size: 10.5px; border: 1px solid var(--sb-rule-strong); background: transparent; color: var(--sb-ink); cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+    .sb-chip.active { background: var(--sb-ink); color: var(--sb-paper); }
+    .sb-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; align-items: start; }
+    .sb-grid-2-rule { border-left: 1px solid var(--sb-rule); padding-left: 24px; }
+    @media (max-width: 820px) { .sb-grid-2 { grid-template-columns: 1fr; } .sb-grid-2-rule { border-left: none; padding-left: 0; border-top: 1px solid var(--sb-rule); padding-top: 18px; } }
+    .sb-input, .sb-select { padding: 5px 9px; font-size: 11.5px; border: 1px solid var(--sb-rule-strong); background: var(--sb-paper); color: var(--sb-ink); border-radius: 1px; }
+    .sb-range { -webkit-appearance: none; appearance: none; height: 3px; background: var(--sb-rule-strong); width: 130px; vertical-align: middle; }
+    .sb-range::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; background: var(--sb-accent); border: 1.5px solid var(--sb-paper); cursor: pointer; }
+    .sb-note-box { margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--sb-accent); background: var(--sb-alt); font-size: 12px; color: var(--sb-ink); line-height: 1.5; }
+    .sb-hm-cell { transition: opacity 150ms ease; cursor: pointer; }
+    .sb-hm-cell.dim { opacity: 0.2; }
+    .sb-meter-track { width: 52px; height: 5px; background: var(--sb-rule); display: inline-block; vertical-align: middle; margin-right: 6px; }
+    .sb-meter-fill { height: 100%; background: var(--sb-accent); }
+    .fl-sb-tip { position: fixed; pointer-events: none; z-index: 10010; background: #1a1714; color: #f5f0e3; border: 1px solid rgba(255,255,255,.22); padding: 7px 10px; font-family: 'Geist Mono', monospace; font-size: 11px; line-height: 1.45; display: none; max-width: 260px; }
 
     /* ==========================================================================
        SECCIÓN 06 · AUDITOR INTERACTIVO ANTI-SLOP (SCORECARD 25 PUNTOS)
@@ -367,67 +417,79 @@
       <section id="laboratorio-folio" class="transcript-section">
         <div class="section-header">
           <span class="section-number">01</span>
-          <h2 class="section-title">Laboratorio Interactivo «Folio» embebido (5 temas WCAG 2.2 AA en vivo)</h2>
+          <h2 class="section-title">Laboratorio Editorial «Folio»: 8 Visualizaciones Interactivas por Tipo de Dato</h2>
         </div>
         <div class="section-divider"></div>
         <div class="transcript-text">
           <p>
-            Antes de escribir un solo prompt, experimenta en directo cómo funciona el sistema <strong>Folio</strong> con un ejemplo comercial genérico (<strong>Cuadro de Mando Comercial Q1</strong>). Cambia entre los <strong>5 temas editoriales</strong>, agrupa los bloques de la matriz de unidades SVG y despliega la tabla auditable debajo de la figura.
+            Experimenta en vivo el repertorio completo de <strong>8 visualizaciones editoriales en SVG/HTML nativo</strong> (100 % inmunes a bloqueos CDN/CSP). Usa la barra superior para cambiar al instante entre los <strong>5 temas WCAG 2.2 AA</strong> o filtrar por tipo de dato. Cada figura incluye su botón <strong><code>Ver tabla de datos ↓</code></strong> y responde a tus interacciones en tiempo real.
           </p>
 
-          <div class="fl-lab-controls">
-            <div class="fl-theme-pills" id="flLabThemeBtns" role="group" aria-label="Selector de temas Folio">
-              <button type="button" class="fl-theme-btn active" data-sb-pick="newsprint"><span class="fl-sw-dot" style="background:#f0eadb"></span><span class="fl-sw-dot" style="background:#1a1714"></span>Newsprint</button>
-              <button type="button" class="fl-theme-btn" data-sb-pick="lavender"><span class="fl-sw-dot" style="background:#e8e6ef"></span><span class="fl-sw-dot" style="background:#6c50f6"></span>Lavender Press</button>
-              <button type="button" class="fl-theme-btn" data-sb-pick="night"><span class="fl-sw-dot" style="background:#121318"></span><span class="fl-sw-dot" style="background:#f2b84b"></span>Night Edition</button>
-              <button type="button" class="fl-theme-btn" data-sb-pick="swiss"><span class="fl-sw-dot" style="background:#f3f1ec"></span><span class="fl-sw-dot" style="background:#d7141a"></span>Swiss Poster</button>
-              <button type="button" class="fl-theme-btn" data-sb-pick="forest"><span class="fl-sw-dot" style="background:#eae6d6"></span><span class="fl-sw-dot" style="background:#24432e"></span>Forest &amp; Ochre</button>
+          <!-- BARRA INTEGRADA DE TEMAS + FILTRO POR TIPO DE DATO -->
+          <div class="fl-lab-bar">
+            <div style="display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;">
+              <div class="fl-theme-pills" id="flLabThemeBtns" role="group" aria-label="Selector de temas Folio">
+                <button type="button" class="fl-theme-btn active" data-sb-pick="newsprint"><span class="fl-sw-dot" style="background:#f0eadb"></span><span class="fl-sw-dot" style="background:#1a1714"></span>Newsprint</button>
+                <button type="button" class="fl-theme-btn" data-sb-pick="lavender"><span class="fl-sw-dot" style="background:#e8e6ef"></span><span class="fl-sw-dot" style="background:#6c50f6"></span>Lavender Press</button>
+                <button type="button" class="fl-theme-btn" data-sb-pick="night"><span class="fl-sw-dot" style="background:#121318"></span><span class="fl-sw-dot" style="background:#f2b84b"></span>Night Edition</button>
+                <button type="button" class="fl-theme-btn" data-sb-pick="swiss"><span class="fl-sw-dot" style="background:#f3f1ec"></span><span class="fl-sw-dot" style="background:#d7141a"></span>Swiss Poster</button>
+                <button type="button" class="fl-theme-btn" data-sb-pick="forest"><span class="fl-sw-dot" style="background:#eae6d6"></span><span class="fl-sw-dot" style="background:#24432e"></span>Forest &amp; Ochre</button>
+              </div>
+              <span class="fl-badge" id="flLabActiveLabel">Tema activo: Newsprint (WCAG AA)</span>
             </div>
-            <span class="fl-badge" id="flLabActiveLabel">Tema activo: Newsprint (WCAG AA)</span>
+            <div class="fl-cat-pills" id="flLabCatBar" role="tablist" aria-label="Filtrar visualizaciones por tipo de dato">
+              <button type="button" class="fl-cat-btn active" data-viz-filter="all">Todas (8)</button>
+              <button type="button" class="fl-cat-btn" data-viz-filter="composicion">01 · Composición</button>
+              <button type="button" class="fl-cat-btn" data-viz-filter="comparativa">02 · Comparativa</button>
+              <button type="button" class="fl-cat-btn" data-viz-filter="temporal">03 · Temporal</button>
+              <button type="button" class="fl-cat-btn" data-viz-filter="matriz">04 · Matriz 2D</button>
+              <button type="button" class="fl-cat-btn" data-viz-filter="correlacion">05 · Correlación</button>
+              <button type="button" class="fl-cat-btn" data-viz-filter="encuesta">06 · Encuesta</button>
+              <button type="button" class="fl-cat-btn" data-viz-filter="cascada">07 · Cascada</button>
+              <button type="button" class="fl-cat-btn" data-viz-filter="indice">08 · Índice CSV</button>
+            </div>
           </div>
 
-          <!-- MINI-SANDBOX FOLIO REAL -->
+          <!-- SANDBOX EDITORIAL FOLIO CON 8 VISUALIZACIONES INTEGRALES -->
           <div class="fl-sandbox" id="flSandbox" data-sb-theme="newsprint">
             <div class="sb-masthead">
               <div class="fl-mono" style="font-size:11px;display:flex;gap:12px;">
-                <span style="opacity:.7;">001</span>
-                <span>Resumen Comercial</span>
+                <span style="opacity:.7;">001–008</span>
+                <span>Laboratorio Editorial</span>
               </div>
-              <div style="font-size:11.5px;"><strong>folio</strong> <span style="opacity:.65;">| Plantilla Universal de Datos</span></div>
-              <div class="sb-pager">
-                <span style="opacity:.7;">Sec.</span>
-                <span class="sb-pg-active">01</span>
-                <span style="opacity:.65;">02</span>
-                <span style="opacity:.65;">03</span>
+              <div style="font-size:11.5px;"><strong>folio</strong> <span style="opacity:.65;">| 8 Arquetipos de Datos</span></div>
+              <div class="sb-pager" id="flSbMastPager">
+                <span style="opacity:.7;">Vista:</span>
+                <span class="sb-pg-active" id="flSbCountPill">8</span>
               </div>
             </div>
 
-            <div class="sb-body">
+            <!-- FIG. 01 · COMPOSICIÓN DISCRETA — MATRIZ DE UNIDADES SVG -->
+            <div class="sb-spread" id="fig-01" data-viz="composicion">
               <div class="sb-grid">
                 <div>
-                  <div class="fl-mono" style="font-size:10px;text-transform:uppercase;color:var(--sb-muted);">01 — Panorama Operativo</div>
+                  <div class="sb-spread-kicker">FIG. 01 · Composición Discreta</div>
                   <h3 class="sb-h3">Resultados Q1 y cartera por unidad de negocio.</h3>
                   <hr class="sb-rule">
                   <p style="font-size:13px;line-height:1.55;color:var(--sb-ink2);">
-                    Sin cajas decorativas ni sombras. Cada cuadrado de la matriz representa <strong>€80k de facturación</strong>. Haz clic en los controles superiores para desagregar por región o estado sin abandonar la narrativa.
+                    Sin cajas ni sombras. Cada bloque representa <strong>€80k de facturación</strong> (60 bloques = €4,80M exactos). Agrupa por región o estado para revelar la estructura del total sin perder la escala unitaria.
                   </p>
                 </div>
-
                 <div>
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
-                    <span style="font-size:11.5px;font-weight:600;">Matriz de unidades (n = 60 bloques · €80k/u)</span>
+                    <span style="font-size:11.5px;font-weight:600;">Matriz de unidades SVG (n = 60 bloques · €80k/u)</span>
                     <div class="sb-seg" id="flSbGroupSeg">
                       <button type="button" class="active" data-sb-g="all">Todas</button>
                       <button type="button" data-sb-g="region">Región</button>
                       <button type="button" data-sb-g="status">Estado</button>
                     </div>
                   </div>
-                  <div id="flSbSvgHost" style="min-height:112px;"></div>
-                  <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--sb-rule);">
-                    <div class="fl-mono" style="font-size:10px;color:var(--sb-muted);">FIG. 01 · Fuente: ERP Comercial Consolidado Q1 (n = 60 unidades)</div>
-                    <div style="font-size:11px;color:var(--sb-ink2);margin-top:3px;" id="flSbHoverNote">Pasa el cursor sobre cualquier bloque para inspeccionar región y estado.</div>
-                    <button type="button" class="sb-table-btn" id="flSbToggleTbl">Ver tabla de datos ↓</button>
-                    <div class="sb-data-drawer" id="flSbTblDrawer">
+                  <div class="sb-svg-box" id="flSbSvgHost"></div>
+                  <div class="sb-fig-foot">
+                    <div class="sb-fig-meta">FIG. 01 · Fuente: ERP Comercial Consolidado Q1 (n = 60 unidades · €4,80M)</div>
+                    <div class="sb-fig-note" id="flSbHoverNote">Pasa el cursor sobre cualquier bloque para inspeccionar región y estado.</div>
+                    <button type="button" class="sb-table-btn" data-sb-tbl="flTbl01">Ver tabla de datos ↓</button>
+                    <div class="sb-data-drawer" id="flTbl01">
                       <table class="sb-table">
                         <thead><tr><th>Región</th><th class="r">Unidades</th><th class="r">Facturación Q1</th><th class="r">Margen</th><th class="r">Cumplimiento</th></tr></thead>
                         <tbody>
@@ -441,26 +503,243 @@
                   </div>
                 </div>
               </div>
-
-              <!-- Banda de 3 KPIs gigantes sin tarjetas -->
               <div class="sb-kpis">
-                <div class="sb-kpi">
-                  <div class="sb-kpi-num">€4,80M</div>
-                  <div class="sb-kpi-lbl">facturación consolidada Q1 (60 bloques)</div>
+                <div class="sb-kpi"><div class="sb-kpi-num">€4,80M</div><div class="sb-kpi-lbl">facturación consolidada Q1 (60 bloques)</div></div>
+                <div class="sb-kpi"><div class="sb-kpi-num">18,4%</div><div class="sb-kpi-lbl">margen operativo neto <span class="fl-mono" style="color:var(--sb-accent);font-weight:700;">↑ +1,6 pp</span></div></div>
+                <div class="sb-kpi"><div class="sb-kpi-num">94,2%</div><div class="sb-kpi-lbl">cumplimiento SLA de entregas</div></div>
+              </div>
+            </div>
+
+            <!-- FIG. 02 · COMPARATIVA ANTES VS. DESPUÉS — DUMBBELL SVG -->
+            <div class="sb-spread" id="fig-02" data-viz="comparativa">
+              <div class="sb-spread-head">
+                <div>
+                  <div class="sb-spread-kicker">FIG. 02 · Comparativa Antes vs. Después</div>
+                  <h3 class="sb-spread-title">Gráfico Dumbbell: Índice de Madurez Operativa 2024 → 2026</h3>
+                  <p class="sb-spread-sub">Anillo hueco = línea base 2024; punto sólido = desempeño 2026. Reordena para destacar líderes o retrocesos (rojo).</p>
                 </div>
-                <div class="sb-kpi">
-                  <div class="sb-kpi-num">18,4%</div>
-                  <div class="sb-kpi-lbl">margen operativo neto <span class="fl-mono" style="color:var(--sb-accent);font-weight:700;">↑ +1,6 pp</span></div>
+                <div class="sb-seg" id="flDbSortSeg">
+                  <button type="button" class="active" data-db-sort="y26">Por 2026</button>
+                  <button type="button" data-db-sort="delta">Por variación</button>
+                  <button type="button" data-db-sort="y24">Por 2024</button>
                 </div>
-                <div class="sb-kpi">
-                  <div class="sb-kpi-num">94,2%</div>
-                  <div class="sb-kpi-lbl">cumplimiento SLA de entregas</div>
+              </div>
+              <div class="sb-svg-box" id="flDbSvgHost"></div>
+              <div class="sb-fig-foot">
+                <div class="sb-fig-meta">FIG. 02 · Fuente: Auditoría Operativa Interna (escala 0–100, n = 6 áreas corporativas)</div>
+                <button type="button" class="sb-table-btn" data-sb-tbl="flTbl02">Ver tabla de datos ↓</button>
+                <div class="sb-data-drawer" id="flTbl02">
+                  <table class="sb-table">
+                    <thead><tr><th>Área Corporativa</th><th class="r">Índice 2024</th><th class="r">Índice 2026</th><th class="r">Variación (pp)</th></tr></thead>
+                    <tbody id="flDbTblBody"></tbody>
+                  </table>
                 </div>
+              </div>
+            </div>
+
+            <!-- FIG. 03 · EVOLUCIÓN TEMPORAL + HITOS CLICABLES (SVG) -->
+            <div class="sb-spread" id="fig-03" data-viz="temporal">
+              <div class="sb-spread-head">
+                <div>
+                  <div class="sb-spread-kicker">FIG. 03 · Evolución Temporal + Hitos</div>
+                  <h3 class="sb-spread-title">Trayectoria 2021–2026 con Hitos Estratégicos Clicables</h3>
+                  <p class="sb-spread-sub">Cambia de indicador y haz clic en cualquiera de los 4 hitos marcados en el eje temporal para leer su impacto en el negocio.</p>
+                </div>
+                <div class="sb-seg" id="flTlMetricSeg">
+                  <button type="button" class="active" data-tl-m="adopcion">Adopción %</button>
+                  <button type="button" data-tl-m="eficiencia">Eficiencia</button>
+                  <button type="button" data-tl-m="retencion">Retención</button>
+                </div>
+              </div>
+              <div class="sb-svg-box" id="flTlSvgHost"></div>
+              <div class="sb-note-box" id="flTlMilestoneNote"></div>
+              <div class="sb-fig-foot">
+                <div class="sb-fig-meta">FIG. 03 · Fuente: Cuadro de Mando Histórico Corporativo (serie anual 2021–2026)</div>
+                <button type="button" class="sb-table-btn" data-sb-tbl="flTbl03">Ver tabla de datos ↓</button>
+                <div class="sb-data-drawer" id="flTbl03">
+                  <table class="sb-table">
+                    <thead><tr><th>Año</th><th class="r">Adopción %</th><th class="r">Eficiencia (pts)</th><th class="r">Retención %</th><th>Hito clave</th></tr></thead>
+                    <tbody id="flTlTblBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- FIG. 04 · DISTRIBUCIÓN 2D / INTENSIDAD — HEATMAP INTERACTIVO -->
+            <div class="sb-spread" id="fig-04" data-viz="matriz">
+              <div class="sb-spread-head">
+                <div>
+                  <div class="sb-spread-kicker">FIG. 04 · Distribución 2D / Intensidad</div>
+                  <h3 class="sb-spread-title">Mapa de Calor: Cumplimiento Trimestral por Área (5 × 6)</h3>
+                  <p class="sb-spread-sub">Mueve el umbral para aislar celdas sobresalientes y pasa el ratón para activar el foco en cruz (fila + columna).</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                  <label class="fl-mono" style="font-size:11px;display:flex;align-items:center;gap:7px;">
+                    <span>Resaltar ≥ <strong id="flHmValLbl" style="color:var(--sb-accent);">70%</strong></span>
+                    <input type="range" class="sb-range" id="flHmSlider" min="30" max="95" step="5" value="70">
+                  </label>
+                  <span class="fl-mono" style="font-size:11px;padding:2px 7px;border:1px solid var(--sb-rule-strong);" id="flHmCountLbl">0 de 30 celdas</span>
+                </div>
+              </div>
+              <div class="sb-svg-box" id="flHmSvgHost"></div>
+              <div class="sb-fig-foot">
+                <div class="sb-fig-meta">FIG. 04 · Fuente: Seguimiento Operativo Trimestral (30 celdas: 5 áreas × 6 trimestres)</div>
+                <button type="button" class="sb-table-btn" data-sb-tbl="flTbl04">Ver tabla de datos ↓</button>
+                <div class="sb-data-drawer" id="flTbl04">
+                  <table class="sb-table">
+                    <thead><tr><th>Área</th><th class="r">T3 24</th><th class="r">T4 24</th><th class="r">T1 25</th><th class="r">T2 25</th><th class="r">T3 25</th><th class="r">T4 25</th></tr></thead>
+                    <tbody id="flHmTblBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- FIG. 05 · CORRELACIÓN Y TENDENCIA — SCATTER MULTI-FORMA + OLS REAL -->
+            <div class="sb-spread" id="fig-05" data-viz="correlacion">
+              <div class="sb-spread-head">
+                <div>
+                  <div class="sb-spread-kicker">FIG. 05 · Correlación y Tendencia (OLS Real en Cliente)</div>
+                  <h3 class="sb-spread-title">Inversión en Capacitación vs. Crecimiento Productivo (n = 20 equipos)</h3>
+                  <p class="sb-spread-sub">4 formas geométricas accesibles (círculo, cuadrado, triángulo, rombo). Filtra categorías y observa cómo se recalculan la pendiente y el R² en vivo.</p>
+                </div>
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                  <div id="flScCatChips" style="display:flex;gap:4px;flex-wrap:wrap;"></div>
+                  <label class="fl-mono" style="font-size:11px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+                    <input type="checkbox" id="flScOlsCheck" checked>
+                    <span>Recta OLS</span>
+                  </label>
+                </div>
+              </div>
+              <div class="fl-mono" style="font-size:11px;margin-bottom:8px;color:var(--sb-accent);font-weight:600;" id="flScOlsStats">Calculando OLS...</div>
+              <div class="sb-svg-box" id="flScSvgHost"></div>
+              <div class="sb-fig-foot">
+                <div class="sb-fig-meta">FIG. 05 · Fuente: Estudio Interno de Productividad (20 unidades, regresión por mínimos cuadrados ordinarios)</div>
+                <button type="button" class="sb-table-btn" data-sb-tbl="flTbl05">Ver tabla de datos ↓</button>
+                <div class="sb-data-drawer" id="flTbl05">
+                  <table class="sb-table">
+                    <thead><tr><th>Equipo</th><th>Categoría</th><th class="r">Horas Capacitación (X)</th><th class="r">Mejora Productiva % (Y)</th></tr></thead>
+                    <tbody id="flScTblBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- FIG. 06 · PROPORCIÓN Y OPINIÓN — WAFFLE 10×10 + BARRAS LIKERT DIVERGENTES -->
+            <div class="sb-spread" id="fig-06" data-viz="encuesta">
+              <div class="sb-spread-head">
+                <div>
+                  <div class="sb-spread-kicker">FIG. 06 · Proporción y Encuesta de Opinión</div>
+                  <h3 class="sb-spread-title">Waffle 10×10 de Despliegue + Escala Likert Divergente (5 niveles)</h3>
+                  <p class="sb-spread-sub">Codificación redundante accesible en el Waffle (sólido, trama diagonal &lt;pattern&gt; y contorno) combinada con barras divergentes de acuerdo.</p>
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <div class="sb-seg" id="flWfSeg">
+                    <button type="button" class="active" data-wf-s="global">Global</button>
+                    <button type="button" data-wf-s="pymes">Pymes</button>
+                    <button type="button" data-wf-s="mid">Mid-Market</button>
+                    <button type="button" data-wf-s="ent">Enterprise</button>
+                  </div>
+                  <div class="sb-seg" id="flLkSortSeg">
+                    <button type="button" class="active" data-lk-s="agree">Acuerdo ↓</button>
+                    <button type="button" data-lk-s="orig">Orden original</button>
+                  </div>
+                </div>
+              </div>
+              <div class="sb-grid-2">
+                <div>
+                  <div class="fl-mono" style="font-size:10.5px;color:var(--sb-muted);margin-bottom:8px;">WAFFLE 10×10 · ESTADO DE IMPLANTACIÓN (100 %)</div>
+                  <div class="sb-svg-box" id="flWfSvgHost"></div>
+                </div>
+                <div class="sb-grid-2-rule">
+                  <div class="fl-mono" style="font-size:10.5px;color:var(--sb-muted);margin-bottom:8px;">BARRAS DIVERGENTES LIKERT · DESACUERDO ← 0% → ACUERDO</div>
+                  <div class="sb-svg-box" id="flLkSvgHost"></div>
+                </div>
+              </div>
+              <div class="sb-fig-foot">
+                <div class="sb-fig-meta">FIG. 06 · Fuente: Encuesta Anual de Adopción Corporativa (n = 420 respuestas verificadas)</div>
+                <button type="button" class="sb-table-btn" data-sb-tbl="flTbl06">Ver tabla de datos ↓</button>
+                <div class="sb-data-drawer" id="flTbl06">
+                  <table class="sb-table">
+                    <thead><tr><th>Afirmación Encuesta</th><th class="r">Muy Desac.</th><th class="r">Desac.</th><th class="r">Neutral</th><th class="r">De Acu.</th><th class="r">Muy Acu.</th><th class="r">% Acuerdo Neto</th></tr></thead>
+                    <tbody id="flLkTblBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- FIG. 07 · PUENTE DE VALOR / DESCOMPOSICIÓN — WATERFALL SVG -->
+            <div class="sb-spread" id="fig-07" data-viz="cascada">
+              <div class="sb-spread-head">
+                <div>
+                  <div class="sb-spread-kicker">FIG. 07 · Puente de Valor / Descomposición</div>
+                  <h3 class="sb-spread-title">Gráfico Waterfall (Cascada): Puente de Ingresos Q1 (€k)</h3>
+                  <p class="sb-spread-sub">Descompone con exactitud aritmética el salto desde Base hasta Neto Final mediante columnas flotantes y conectores punteados de 1px.</p>
+                </div>
+                <div class="sb-seg" id="flWfallSeg">
+                  <button type="button" class="active" data-wfall="real">Real</button>
+                  <button type="button" data-wfall="presupuesto">Presupuesto</button>
+                  <button type="button" data-wfall="optimista">Optimista</button>
+                </div>
+              </div>
+              <div class="sb-svg-box" id="flWfallSvgHost"></div>
+              <div class="sb-fig-foot">
+                <div class="sb-fig-meta" id="flWfallMeta">FIG. 07 · Fuente: Control de Gestión · Escenario Real (Base + Variaciones = Neto Final exacto)</div>
+                <button type="button" class="sb-table-btn" data-sb-tbl="flTbl07">Ver tabla de datos ↓</button>
+                <div class="sb-data-drawer" id="flTbl07">
+                  <table class="sb-table">
+                    <thead><tr><th>Componente del Puente</th><th>Tipo</th><th class="r">Importe (€k)</th><th class="r">Acumulado (€k)</th></tr></thead>
+                    <tbody id="flWfallTblBody"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+
+            <!-- FIG. 08 · RANKING MULTIVARIABLE — TABLA CON MEDIDORES, SPARKLINES Y CSV -->
+            <div class="sb-spread" id="fig-08" data-viz="indice">
+              <div class="sb-spread-head">
+                <div>
+                  <div class="sb-spread-kicker">FIG. 08 · Índice Multivariable y Tendencia (Folio Sec. 10)</div>
+                  <h3 class="sb-spread-title">Ranking de Unidades con Medidores Inline, Sparklines SVG y Exportación CSV</h3>
+                  <p class="sb-spread-sub">Busca, filtra por región, ordena clicando en cualquier cabecera y descarga en CSV (UTF-8 Excel) exactamente las filas visibles.</p>
+                </div>
+                <button type="button" class="sb-table-btn" id="flIdxCsvBtn" style="margin-top:0;font-weight:600;">Descargar CSV ↓</button>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                  <input type="text" class="sb-input" id="flIdxSearch" placeholder="Buscar unidad o líder..." style="width:200px;">
+                  <select class="sb-select" id="flIdxRegion">
+                    <option value="ALL">Todas las regiones</option>
+                    <option value="Norte / EMEA">Norte / EMEA</option>
+                    <option value="Centro / Iberia">Centro / Iberia</option>
+                    <option value="América">América</option>
+                    <option value="APAC">APAC</option>
+                  </select>
+                </div>
+                <span class="fl-mono" style="font-size:11px;color:var(--sb-muted);" id="flIdxCount">Mostrando 10 de 10 unidades</span>
+              </div>
+              <div style="overflow-x:auto;">
+                <table class="sb-table">
+                  <thead>
+                    <tr>
+                      <th class="sb-sort" data-idx-sort="name">Unidad ↕</th>
+                      <th class="sb-sort" data-idx-sort="region">Región ↕</th>
+                      <th class="r sb-sort" data-idx-sort="rev">Facturación ↕</th>
+                      <th class="r sb-sort" data-idx-sort="score">Índice (Medidor) ↕</th>
+                      <th class="r sb-sort" data-idx-sort="delta">Var. YoY ↕</th>
+                      <th class="r">Tendencia 21–26</th>
+                    </tr>
+                  </thead>
+                  <tbody id="flIdxTblBody"></tbody>
+                </table>
+              </div>
+              <div class="sb-fig-foot">
+                <div class="sb-fig-meta">FIG. 08 · Fuente: Índice Consolidado de Unidades de Negocio (2021–2026) · Exportación CSV filtrada UTF-8 BOM</div>
               </div>
             </div>
 
             <div class="sb-tokens-bar" id="flSbTokensBar"></div>
           </div>
+          <div class="fl-sb-tip" id="flSbTip"></div>
         </div>
       </section>
 
@@ -493,24 +772,27 @@
             </div>
           </div>
 
-          <h3>Catálogo Universal de Visualizaciones (SVG Nativo + Apache ECharts 5)</h3>
+          <h3>Matriz de Decisión Rápida: qué visualización elegir según la forma de tus datos</h3>
+          <p>Usa esta guía enlazada directamente al Laboratorio de la Sección 01 para mapear cualquier hoja de Excel o tabla CSV al arquetipo editorial óptimo:</p>
           <div class="fl-table-wrap">
             <table class="fl-table">
               <thead>
                 <tr>
-                  <th>Visualización</th>
-                  <th>Cuándo usarla (cualquier sector)</th>
-                  <th>Motor recomendado</th>
-                  <th>Regla obligatoria Folio</th>
+                  <th>Forma de tus datos</th>
+                  <th>Arquetipo «Folio» recomendado</th>
+                  <th>Ejemplo en vivo</th>
+                  <th>Regla de diseño obligatoria</th>
                 </tr>
               </thead>
               <tbody>
-                <tr><td><strong>Matriz de Unidades</strong></td><td>Mostrar volumen discreto (clientes, proyectos, tiendas, €100k de presupuesto) y desagregarlo por categoría.</td><td>SVG nativo (0 dependencias)</td><td>Filtros segmentados animados + clic para filtrar el resto de la página.</td></tr>
-                <tr><td><strong>Heatmap con Umbral</strong></td><td>Cruzar dos dimensiones (Región × Mes, Equipo × Trimestre, Producto × Canal) detectando brechas.</td><td>SVG nativo</td><td>Slider <code>Resaltar ≥ X%</code> + foco en cruz (fila + columna) + leyenda cromática explícita.</td></tr>
-                <tr><td><strong>Gráfico Dumbbell</strong></td><td>Comparar 2–3 estados por entidad (Presupuesto vs. Real vs. Previsión; Año N-1 vs. Año N).</td><td>SVG nativo</td><td>Línea de referencia central <code>0%</code> y columna tabular derecha fija para evitar recortes.</td></tr>
-                <tr><td><strong>Series Temporales / Cascada</strong></td><td>Evolución mensual, comparativa real vs. objetivo, descomposición de variaciones (<em>Waterfall</em>).</td><td>Apache ECharts 5 + Fallback SVG</td><td><code>containLabel: true</code>, línea <code>markLine</code> de objetivo, <code>dataZoom</code> y respaldo SVG offline.</td></tr>
-                <tr><td><strong>Simulador Multivariable</strong></td><td>Escenarios «qué pasa si» (3–6 sliders acoplados: precio, volumen, coste, capacidad, objetivo).</td><td>ECharts 5 + sliders <em>in-place</em></td><td>Actualizar etiquetas sin destruir el <code>&lt;input type="range"&gt;</code> para arrastre continuo a 60 fps.</td></tr>
-                <tr><td><strong>Tabla Auditable (Sec. 10)</strong></td><td>Registro operativo de pedidos, incidencias, facturas, proyectos o aprobaciones.</td><td>HTML semántico + SVG inline</td><td>Buscador, ordenación por columna, medidor + sparkline SVG inline y <code>Descargar CSV ↓</code> filtrado.</td></tr>
+                <tr><td><strong>Composición discreta</strong> (partes de un total, unidades)</td><td><strong>Matriz de Unidades SVG</strong></td><td><a href="#fig-01" class="fl-btn" data-jump-fig="composicion">Ver FIG. 01 ↑</a></td><td>Agrupaciones animadas (<code>Todas | Cat. | Estado</code>) sin tarta saturada.</td></tr>
+                <tr><td><strong>Comparativa Antes vs. Después</strong> (2 momentos o Plan vs. Real)</td><td><strong>Gráfico Dumbbell SVG</strong></td><td><a href="#fig-02" class="fl-btn" data-jump-fig="comparativa">Ver FIG. 02 ↑</a></td><td>Anillo hueco (antes) → punto sólido (después) + columna delta tabular a la derecha.</td></tr>
+                <tr><td><strong>Evolución temporal + hitos</strong> (meses/años con eventos)</td><td><strong>Línea Temporal + Hitos Clicables</strong></td><td><a href="#fig-03" class="fl-btn" data-jump-fig="temporal">Ver FIG. 03 ↑</a></td><td>Línea de objetivo punteada + pines clicables con nota editorial contextual.</td></tr>
+                <tr><td><strong>Matriz 2D / intensidad</strong> (Filas × Columnas con %)</td><td><strong>Heatmap con Slider de Umbral</strong></td><td><a href="#fig-04" class="fl-btn" data-jump-fig="matriz">Ver FIG. 04 ↑</a></td><td>Deslizador <code>Resaltar ≥ X%</code> + contador exacto + foco en cruz al pasar el ratón.</td></tr>
+                <tr><td><strong>Relación entre 2 variables</strong> (X vs. Y por grupo)</td><td><strong>Scatter Multi-Forma + OLS Real</strong></td><td><a href="#fig-05" class="fl-btn" data-jump-fig="correlacion">Ver FIG. 05 ↑</a></td><td>4 formas geométricas accesibles + pendiente y <code>R²</code> recalculados en cliente.</td></tr>
+                <tr><td><strong>Proporción y encuesta</strong> (estado % + escala Likert)</td><td><strong>Waffle 10×10 + Likert Divergente</strong></td><td><a href="#fig-06" class="fl-btn" data-jump-fig="encuesta">Ver FIG. 06 ↑</a></td><td>Trama diagonal <code>&lt;pattern&gt;</code> accesible + eje <code>0%</code> centrado en barras divergentes.</td></tr>
+                <tr><td><strong>Puente de valor / variaciones</strong> (Base ± factores = Final)</td><td><strong>Gráfico Waterfall (Cascada SVG)</strong></td><td><a href="#fig-07" class="fl-btn" data-jump-fig="cascada">Ver FIG. 07 ↑</a></td><td>Conectores punteados <code>1px</code>, suma exacta verificada y signos <code>-€</code> correctos.</td></tr>
+                <tr><td><strong>Ranking multivariable</strong> (muchas entidades + histórico)</td><td><strong>Tabla Sec. 10 + Sparklines + CSV</strong></td><td><a href="#fig-08" class="fl-btn" data-jump-fig="indice">Ver FIG. 08 ↑</a></td><td>Buscador, ordenación, medidores y sparklines SVG inline + CSV filtrado UTF-8 BOM.</td></tr>
               </tbody>
             </table>
           </div>
@@ -882,16 +1164,58 @@
     }
 
     /* ==========================================================================
-       SECCIÓN 01 · LABORATORIO INTERACTIVO FOLIO (5 TEMAS + MATRIZ SVG)
+       SECCIÓN 01 · LABORATORIO EDITORIAL FOLIO (5 TEMAS + 8 VISUALIZACIONES SVG)
        ========================================================================== */
     const SB_THEMES = {
-      newsprint: { label: 'Newsprint (WCAG AA)', paper: '#f0eadb', band: '#1a1714', ink: '#1a1714', accent: '#0f6b53', accent2: '#b45309', danger: '#b91c1c', unit: '#5b544b', c: ['#0f6b53', '#1d4ed8', '#b45309', '#b91c1c'] },
-      lavender:  { label: 'Lavender Press (WCAG AA)', paper: '#e8e6ef', band: '#6c50f6', ink: '#171622', accent: '#5538e0', accent2: '#0d7a5f', danger: '#c81e42', unit: '#5d5b6a', c: ['#5538e0', '#0d7a5f', '#b45309', '#c81e42'] },
-      night:     { label: 'Night Edition (WCAG AA)', paper: '#121318', band: '#0a0b0f', ink: '#f3f1ea', accent: '#f2b84b', accent2: '#34d399', danger: '#fb7185', unit: '#6e7285', c: ['#f2b84b', '#34d399', '#60a5fa', '#fb7185'] },
-      swiss:     { label: 'Swiss Poster (WCAG AA)', paper: '#f3f1ec', band: '#d7141a', ink: '#111111', accent: '#1e4fd6', accent2: '#d7141a', danger: '#d7141a', unit: '#4c4c4c', c: ['#1e4fd6', '#d7141a', '#0f766e', '#52525b'] },
-      forest:    { label: 'Forest & Ochre (WCAG AA)', paper: '#eae6d6', band: '#24432e', ink: '#18251c', accent: '#24432e', accent2: '#b8761c', danger: '#a82820', unit: '#59695e', c: ['#24432e', '#b8761c', '#2a6382', '#a82820'] }
+      newsprint: { label: 'Newsprint (WCAG AA)', paper: '#f0eadb', alt: '#e6dec8', band: '#1a1714', bandInk: '#f5f0e3', ink: '#1a1714', muted: '#6e6559', rule: 'rgba(26,23,20,0.18)', accent: '#0f6b53', accent2: '#b45309', danger: '#b91c1c', unit: '#5b544b', c: ['#0f6b53', '#1d4ed8', '#b45309', '#b91c1c'] },
+      lavender:  { label: 'Lavender Press (WCAG AA)', paper: '#e8e6ef', alt: '#dcd9e8', band: '#6c50f6', bandInk: '#ffffff', ink: '#171622', muted: '#615e78', rule: 'rgba(23,22,34,0.18)', accent: '#5538e0', accent2: '#0d7a5f', danger: '#c81e42', unit: '#5d5b6a', c: ['#5538e0', '#0d7a5f', '#b45309', '#c81e42'] },
+      night:     { label: 'Night Edition (WCAG AA)', paper: '#121318', alt: '#1b1e27', band: '#0a0b0f', bandInk: '#f3f1ea', ink: '#f3f1ea', muted: '#8b8880', rule: 'rgba(243,241,234,0.16)', accent: '#f2b84b', accent2: '#34d399', danger: '#fb7185', unit: '#6e7285', c: ['#f2b84b', '#34d399', '#60a5fa', '#fb7185'] },
+      swiss:     { label: 'Swiss Poster (WCAG AA)', paper: '#f3f1ec', alt: '#e7e4dc', band: '#d7141a', bandInk: '#ffffff', ink: '#111111', muted: '#626262', rule: 'rgba(17,17,17,0.18)', accent: '#1e4fd6', accent2: '#d7141a', danger: '#d7141a', unit: '#4c4c4c', c: ['#1e4fd6', '#d7141a', '#0f766e', '#52525b'] },
+      forest:    { label: 'Forest & Ochre (WCAG AA)', paper: '#eae6d6', alt: '#dfd9c4', band: '#24432e', bandInk: '#f4f1e6', ink: '#18251c', muted: '#5d6e61', rule: 'rgba(24,37,28,0.18)', accent: '#24432e', accent2: '#b8761c', danger: '#a82820', unit: '#59695e', c: ['#24432e', '#b8761c', '#2a6382', '#a82820'] }
     };
 
+    const LAB = {
+      theme: 'newsprint',
+      vizFilter: 'all',
+      unitGroup: 'all',
+      dbSort: 'y26',
+      tlMetric: 'adopcion',
+      tlMilestoneYear: 2024,
+      hmThresh: 70,
+      scCats: { Comercial: true, Operaciones: true, Producto: true, Soporte: true },
+      scShowOls: true,
+      wfSeg: 'global',
+      lkSort: 'agree',
+      wfallScen: 'real',
+      idxSearch: '',
+      idxRegion: 'ALL',
+      idxSort: { key: 'score', dir: -1 }
+    };
+
+    /* Shared Tooltip for all 8 SVG visualizations */
+    function sbTipShow(evt, html) {
+      const tip = $('flSbTip');
+      if (!tip) return;
+      const th = SB_THEMES[LAB.theme];
+      tip.style.background = th.band;
+      tip.style.color = th.bandInk;
+      tip.innerHTML = html;
+      tip.style.display = 'block';
+      tip.style.left = Math.min(window.innerWidth - 270, evt.clientX + 14) + 'px';
+      tip.style.top = Math.min(window.innerHeight - 100, evt.clientY + 14) + 'px';
+    }
+    function sbTipHide() {
+      const tip = $('flSbTip');
+      if (tip) tip.style.display = 'none';
+    }
+    function fmtEurK(v, signed) {
+      const abs = Math.abs(Math.round(v)).toLocaleString('es-ES');
+      if (v < 0) return '-€' + abs + 'k';
+      if (signed && v > 0) return '+€' + abs + 'k';
+      return '€' + abs + 'k';
+    }
+
+    /* -------- FIG. 01 DATA & RENDERER (UNIT MATRIX) -------- */
     const SB_UNITS = [];
     const SB_REGIONS = [
       { name: 'Norte / EMEA', count: 22, onTrack: 19 },
@@ -901,21 +1225,530 @@
     ];
     SB_REGIONS.forEach((reg, ri) => {
       for (let i = 0; i < reg.count; i++) {
-        SB_UNITS.push({
-          region: reg.name,
-          rIdx: ri,
-          status: i < reg.onTrack ? 'En objetivo' : 'En seguimiento'
-        });
+        SB_UNITS.push({ region: reg.name, rIdx: ri, status: i < reg.onTrack ? 'En objetivo' : 'En seguimiento' });
       }
     });
 
-    let sbTheme = 'newsprint';
-    let sbGroup = 'all';
+    function renderFig01(th) {
+      const sq = 13, gap = 3.5, step = sq + gap, cols = 20;
+      let inner = '', h = 100;
+      if (LAB.unitGroup === 'all') {
+        h = Math.ceil(SB_UNITS.length / cols) * step + 4;
+        SB_UNITS.forEach((u, i) => {
+          inner += '<rect x="' + ((i % cols) * step) + '" y="' + (Math.floor(i / cols) * step) + '" width="' + sq + '" height="' + sq + '" rx="1" fill="' + th.unit + '" opacity="0.9" style="cursor:pointer;" data-sbi="' + i + '"/>';
+        });
+      } else {
+        const keys = LAB.unitGroup === 'region' ? SB_REGIONS.map(r => r.name) : ['En objetivo', 'En seguimiento'];
+        let curY = 14;
+        keys.forEach((k, ki) => {
+          const subset = SB_UNITS.map((u, idx) => ({ u, idx })).filter(o => (LAB.unitGroup === 'region' ? o.u.region === k : o.u.status === k));
+          const colFill = LAB.unitGroup === 'region' ? th.c[ki % th.c.length] : (k === 'En objetivo' ? th.accent : th.danger);
+          inner += '<text x="0" y="' + (curY - 3) + '" fill="' + th.ink + '" font-family="Geist Mono, monospace" font-size="10" font-weight="600">' + k.toUpperCase() + ' · €' + (subset.length * 80) + 'k (' + subset.length + ' u.)</text>';
+          subset.forEach((item, j) => {
+            inner += '<rect x="' + ((j % cols) * step) + '" y="' + (curY + 3 + Math.floor(j / cols) * step) + '" width="' + sq + '" height="' + sq + '" rx="1" fill="' + colFill + '" opacity="0.92" style="cursor:pointer;" data-sbi="' + item.idx + '"/>';
+          });
+          curY += Math.ceil(subset.length / cols) * step + 22;
+        });
+        h = curY;
+      }
+      $('flSbSvgHost').innerHTML = '<svg viewBox="0 0 ' + (cols * step) + ' ' + h + '" role="img" aria-label="FIG 01 Matriz de unidades">' + inner + '</svg>';
+      $('flSbSvgHost').querySelectorAll('[data-sbi]').forEach(rect => {
+        rect.addEventListener('mousemove', evt => {
+          const u = SB_UNITS[Number(rect.getAttribute('data-sbi'))];
+          $('flSbHoverNote').innerHTML = 'Bloque (€80k): <strong>' + u.region + '</strong> · Estado: <strong>' + u.status + '</strong>';
+          sbTipShow(evt, '<strong>€80k · ' + u.region + '</strong><br>Estado: ' + u.status);
+        });
+        rect.addEventListener('mouseleave', sbTipHide);
+      });
+    }
 
-    function renderSandbox() {
-      const box = $('flSandbox');
-      const th = SB_THEMES[sbTheme];
-      box.setAttribute('data-sb-theme', sbTheme);
+    /* -------- FIG. 02 DATA & RENDERER (DUMBBELL 2024 → 2026) -------- */
+    const DB_DATA = [
+      { area: 'Operaciones', y24: 64, y26: 86 },
+      { area: 'Comercial', y24: 58, y26: 82 },
+      { area: 'Atención Cliente', y24: 61, y26: 79 },
+      { area: 'Finanzas', y24: 70, y26: 84 },
+      { area: 'Producto', y24: 55, y26: 74 },
+      { area: 'Cadena Suministro', y24: 68, y26: 62 }
+    ];
+
+    function renderFig02(th) {
+      const rows = DB_DATA.map(d => ({ area: d.area, y24: d.y24, y26: d.y26, delta: d.y26 - d.y24 }));
+      if (LAB.dbSort === 'y26') rows.sort((a, b) => b.y26 - a.y26);
+      else if (LAB.dbSort === 'delta') rows.sort((a, b) => b.delta - a.delta);
+      else rows.sort((a, b) => b.y24 - a.y24);
+
+      const W = 640, H = 278, L = 148, R = 78, T = 30, rowH = 36;
+      const xMap = v => L + ((v - 40) / 60) * (W - L - R);
+      let svg = '';
+      [40, 55, 70, 85, 100].forEach(tk => {
+        const x = xMap(tk);
+        svg += '<line x1="' + x + '" y1="' + (T - 6) + '" x2="' + x + '" y2="' + (T + rows.length * rowH - 8) + '" stroke="' + th.rule + '" stroke-width="1"/>';
+        svg += '<text x="' + x + '" y="16" text-anchor="middle" fill="' + th.muted + '" font-family="Geist Mono" font-size="10">' + tk + '</text>';
+      });
+
+      rows.forEach((r, i) => {
+        const y = T + i * rowH + 14;
+        const x1 = xMap(r.y24), x2 = xMap(r.y26);
+        const col = r.delta >= 0 ? th.accent : th.danger;
+        svg += '<text x="0" y="' + (y + 4) + '" fill="' + th.ink + '" font-family="Geist, sans-serif" font-size="11.5" font-weight="600">' + r.area + '</text>';
+        svg += '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="' + col + '" stroke-width="2.6"/>';
+        svg += '<circle cx="' + x1 + '" cy="' + y + '" r="5.2" fill="' + th.paper + '" stroke="' + th.ink + '" stroke-width="2" data-dbi="' + i + '" style="cursor:pointer;"/>';
+        svg += '<circle cx="' + x2 + '" cy="' + y + '" r="5.8" fill="' + col + '" stroke="' + th.paper + '" stroke-width="1.4" data-dbi="' + i + '" style="cursor:pointer;"/>';
+        svg += '<text x="' + (W - 4) + '" y="' + (y + 4) + '" text-anchor="end" fill="' + col + '" font-family="Geist Mono" font-size="11" font-weight="700">' + (r.delta >= 0 ? '+' : '') + r.delta + ' pp</text>';
+      });
+
+      const ly = H - 10;
+      svg += '<circle cx="' + L + '" cy="' + ly + '" r="4.5" fill="' + th.paper + '" stroke="' + th.ink + '" stroke-width="1.8"/><text x="' + (L + 10) + '" y="' + (ly + 3.5) + '" fill="' + th.muted + '" font-size="10.5">2024 (Base)</text>' +
+        '<circle cx="' + (L + 100) + '" cy="' + ly + '" r="4.8" fill="' + th.accent + '"/><text x="' + (L + 110) + '" y="' + (ly + 3.5) + '" fill="' + th.muted + '" font-size="10.5">2026 (Actual)</text>';
+
+      $('flDbSvgHost').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="FIG 02 Dumbbell comparativa">' + svg + '</svg>';
+      $('flDbSvgHost').querySelectorAll('[data-dbi]').forEach(el => {
+        el.addEventListener('mousemove', evt => {
+          const r = rows[Number(el.getAttribute('data-dbi'))];
+          sbTipShow(evt, '<strong>' + r.area + '</strong><br>2024: ' + r.y24 + ' · 2026: ' + r.y26 + '<br>Variación: <strong>' + (r.delta >= 0 ? '+' : '') + r.delta + ' pp</strong>');
+        });
+        el.addEventListener('mouseleave', sbTipHide);
+      });
+      $('flDbTblBody').innerHTML = rows.map(r =>
+        '<tr><td>' + r.area + '</td><td class="r">' + r.y24 + '</td><td class="r"><strong>' + r.y26 + '</strong></td><td class="r" style="color:' + (r.delta >= 0 ? 'var(--sb-accent)' : 'var(--sb-danger)') + ';font-weight:700;">' + (r.delta >= 0 ? '+' : '') + r.delta + ' pp</td></tr>'
+      ).join('');
+    }
+
+    /* -------- FIG. 03 DATA & RENDERER (TIMELINE + HITOS CLICABLES) -------- */
+    const TL_DATA = [
+      { year: 2021, adopcion: 28, eficiencia: 54, retencion: 81, hito: null },
+      { year: 2022, adopcion: 41, eficiencia: 62, retencion: 84, hito: 'Unificación de Datos ERP', note: '2022 · Unificación ERP: la consolidación en una única fuente de datos redujo los cierres manuales un 35 % y elevó la adopción +13 pp.' },
+      { year: 2023, adopcion: 55, eficiencia: 70, retencion: 87, hito: 'Automatización Procesos', note: '2023 · Automatización: los flujos estandarizados en 4 regiones empujaron la eficiencia a 70 pts y redujeron errores operativos.' },
+      { year: 2024, adopcion: 68, eficiencia: 77, retencion: 90, hito: 'Copilotos por Equipo', note: '2024 · Copilotos Corporativos: el despliegue con plantillas guiadas aceleró la adopción al 68 % y consolidó la retención en el 90 %.' },
+      { year: 2025, adopcion: 79, eficiencia: 84, retencion: 92, hito: null },
+      { year: 2026, adopcion: 86, eficiencia: 89, retencion: 94, hito: 'Sistema Editorial Folio', note: '2026 · Estándar Editorial Folio: todos los cuadros de mando adoptan auditoría de 25 pts, superando el objetivo corporativo en los 3 ejes.' }
+    ];
+    const TL_META = {
+      adopcion: { label: 'Adopción %', target: 75, unit: '%' },
+      eficiencia: { label: 'Eficiencia (pts)', target: 80, unit: ' pts' },
+      retencion: { label: 'Retención %', target: 90, unit: '%' }
+    };
+
+    function renderFig03(th) {
+      const m = TL_META[LAB.tlMetric];
+      const W = 640, H = 260, L = 48, R = 44, T = 26, B = 52;
+      const xAt = i => L + (i / (TL_DATA.length - 1)) * (W - L - R);
+      const yAt = v => T + (1 - (v - 20) / 80) * (H - T - B);
+
+      let svg = '';
+      [20, 40, 60, 80, 100].forEach(tk => {
+        const y = yAt(tk);
+        svg += '<line x1="' + L + '" y1="' + y + '" x2="' + (W - R) + '" y2="' + y + '" stroke="' + th.rule + '" stroke-width="1"/>';
+        svg += '<text x="' + (L - 8) + '" y="' + (y + 3.5) + '" text-anchor="end" fill="' + th.muted + '" font-family="Geist Mono" font-size="10">' + tk + '</text>';
+      });
+
+      const yTgt = yAt(m.target);
+      svg += '<line x1="' + L + '" y1="' + yTgt + '" x2="' + (W - R) + '" y2="' + yTgt + '" stroke="' + th.accent2 + '" stroke-dasharray="4 3" stroke-width="1.5"/>';
+      svg += '<text x="' + (W - R) + '" y="' + (yTgt - 5) + '" text-anchor="end" fill="' + th.accent2 + '" font-family="Geist Mono" font-size="10" font-weight="600">Objetivo ' + m.target + m.unit + '</text>';
+
+      const pts = TL_DATA.map((d, i) => [xAt(i), yAt(d[LAB.tlMetric])]);
+      const polyArea = pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + ' ' + xAt(TL_DATA.length - 1).toFixed(1) + ',' + yAt(20).toFixed(1) + ' ' + xAt(0).toFixed(1) + ',' + yAt(20).toFixed(1);
+      svg += '<polygon points="' + polyArea + '" fill="' + th.accent + '" fill-opacity="0.11"/>';
+      svg += '<polyline fill="none" stroke="' + th.accent + '" stroke-width="2.5" points="' + pts.map(p => p[0].toFixed(1) + ',' + p[1].toFixed(1)).join(' ') + '"/>';
+
+      TL_DATA.forEach((d, i) => {
+        const x = pts[i][0], y = pts[i][1];
+        const isSel = d.year === LAB.tlMilestoneYear;
+        if (d.hito) {
+          svg += '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (H - B + 8) + '" stroke="' + (isSel ? th.accent : th.muted) + '" stroke-dasharray="2 2" stroke-width="' + (isSel ? '1.6' : '1') + '"/>';
+        }
+        svg += '<circle cx="' + x + '" cy="' + y + '" r="' + (isSel ? 6 : 4.5) + '" fill="' + (isSel ? th.accent : th.paper) + '" stroke="' + th.accent + '" stroke-width="2" data-tli="' + i + '" style="cursor:pointer;"/>';
+        svg += '<text x="' + x + '" y="' + (H - B + 20) + '" text-anchor="middle" fill="' + th.ink + '" font-family="Geist Mono" font-size="10.5" font-weight="' + (isSel ? '700' : '500') + '">' + d.year + '</text>';
+        if (d.hito) {
+          const bx = Math.min(W - 74, Math.max(2, x - 36));
+          svg += '<rect x="' + bx + '" y="' + (H - 22) + '" width="72" height="17" rx="1" fill="' + (isSel ? th.ink : th.alt) + '" stroke="' + th.ink + '" stroke-width="0.9" data-tly="' + d.year + '" style="cursor:pointer;"/>';
+          svg += '<text x="' + (bx + 36) + '" y="' + (H - 10) + '" text-anchor="middle" fill="' + (isSel ? th.paper : th.ink) + '" font-family="Geist Mono" font-size="8.8" font-weight="600" data-tly="' + d.year + '" style="cursor:pointer;">Hito ' + d.year + '</text>';
+        }
+      });
+
+      $('flTlSvgHost').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="FIG 03 Evolución temporal con hitos">' + svg + '</svg>';
+      $('flTlSvgHost').querySelectorAll('[data-tly]').forEach(el => {
+        el.addEventListener('click', () => {
+          LAB.tlMilestoneYear = Number(el.getAttribute('data-tly'));
+          renderFig03(SB_THEMES[LAB.theme]);
+        });
+      });
+      $('flTlSvgHost').querySelectorAll('[data-tli]').forEach(el => {
+        el.addEventListener('mousemove', evt => {
+          const d = TL_DATA[Number(el.getAttribute('data-tli'))];
+          sbTipShow(evt, '<strong>' + d.year + ' · ' + m.label + '</strong><br>Valor: <strong>' + d[LAB.tlMetric] + m.unit + '</strong>' + (d.hito ? '<br>Hito: ' + d.hito : ''));
+        });
+        el.addEventListener('mouseleave', sbTipHide);
+        el.addEventListener('click', () => {
+          const d = TL_DATA[Number(el.getAttribute('data-tli'))];
+          if (d.hito) { LAB.tlMilestoneYear = d.year; renderFig03(SB_THEMES[LAB.theme]); }
+        });
+      });
+
+      const activeH = TL_DATA.find(d => d.year === LAB.tlMilestoneYear) || TL_DATA[3];
+      $('flTlMilestoneNote').innerHTML = '<strong class="fl-mono" style="font-size:10.5px;text-transform:uppercase;color:var(--sb-accent);">Nota editorial del hito seleccionado</strong><br>' + activeH.note;
+      $('flTlTblBody').innerHTML = TL_DATA.map(d =>
+        '<tr><td class="fl-mono"><strong>' + d.year + '</strong></td><td class="r">' + d.adopcion + '%</td><td class="r">' + d.eficiencia + '</td><td class="r">' + d.retencion + '%</td><td>' + (d.hito || '—') + '</td></tr>'
+      ).join('');
+    }
+
+    /* -------- FIG. 04 DATA & RENDERER (HEATMAP 5×6 + THRESHOLD SLIDER) -------- */
+    const HM_COLS = ['T3 24', 'T4 24', 'T1 25', 'T2 25', 'T3 25', 'T4 25'];
+    const HM_ROWS = [
+      { area: 'Operaciones', vals: [62, 68, 74, 79, 84, 88] },
+      { area: 'Comercial',   vals: [58, 65, 71, 76, 81, 85] },
+      { area: 'Producto',    vals: [49, 54, 63, 72, 76, 82] },
+      { area: 'Soporte',     vals: [66, 70, 73, 78, 82, 86] },
+      { area: 'Finanzas',    vals: [72, 75, 77, 80, 83, 91] }
+    ];
+
+    function renderFig04(th) {
+      const tr = LAB.hmThresh;
+      $('flHmValLbl').textContent = tr + '%';
+      let matchCount = 0;
+      const L = 104, T = 28, cW = 84, rH = 38;
+      const W = L + HM_COLS.length * cW + 10;
+      const H = T + HM_ROWS.length * rH + 30;
+      let svg = '';
+
+      HM_COLS.forEach((col, ci) => {
+        svg += '<text x="' + (L + ci * cW + cW / 2) + '" y="16" text-anchor="middle" fill="' + th.muted + '" font-family="Geist Mono" font-size="10.5" font-weight="600">' + col + '</text>';
+      });
+      HM_ROWS.forEach((row, ri) => {
+        const y = T + ri * rH;
+        svg += '<text x="0" y="' + (y + rH / 2 + 4) + '" fill="' + th.ink + '" font-family="Geist, sans-serif" font-size="11.5" font-weight="600">' + row.area + '</text>';
+        row.vals.forEach((v, ci) => {
+          const x = L + ci * cW;
+          const ok = v >= tr;
+          if (ok) matchCount++;
+          const fill = v >= 75 ? th.accent : (v >= 55 ? th.accent2 : th.danger);
+          const alpha = (0.16 + ((v - 40) / 60) * 0.56).toFixed(2);
+          svg += '<g class="sb-hm-cell' + (ok ? '' : ' dim') + '" data-hmr="' + ri + '" data-hmc="' + ci + '" data-hmv="' + v + '">' +
+            '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="' + (cW - 4) + '" height="' + (rH - 4) + '" fill="' + fill + '" fill-opacity="' + alpha + '" stroke="' + (ok ? fill : th.rule) + '" stroke-width="' + (ok ? '1.3' : '0.8') + '"/>' +
+            '<text x="' + (x + cW / 2) + '" y="' + (y + rH / 2 + 4) + '" text-anchor="middle" fill="' + th.ink + '" font-family="Geist Mono" font-size="11" font-weight="700">' + v + '%</text>' +
+          '</g>';
+        });
+      });
+
+      const ly = H - 10;
+      svg += '<rect x="' + L + '" y="' + (ly - 8) + '" width="10" height="10" fill="' + th.danger + '" fill-opacity="0.55"/><text x="' + (L + 14) + '" y="' + ly + '" fill="' + th.muted + '" font-family="Geist Mono" font-size="9.5">&lt;55% Alerta</text>' +
+        '<rect x="' + (L + 106) + '" y="' + (ly - 8) + '" width="10" height="10" fill="' + th.accent2 + '" fill-opacity="0.55"/><text x="' + (L + 120) + '" y="' + ly + '" fill="' + th.muted + '" font-family="Geist Mono" font-size="9.5">55–74% Medio</text>' +
+        '<rect x="' + (L + 224) + '" y="' + (ly - 8) + '" width="10" height="10" fill="' + th.accent + '" fill-opacity="0.62"/><text x="' + (L + 238) + '" y="' + ly + '" fill="' + th.muted + '" font-family="Geist Mono" font-size="9.5">≥75% Óptimo</text>';
+
+      $('flHmCountLbl').textContent = matchCount + ' de 30 celdas';
+      $('flHmSvgHost').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="FIG 04 Heatmap de cumplimiento">' + svg + '</svg>';
+
+      const cells = $('flHmSvgHost').querySelectorAll('.sb-hm-cell');
+      cells.forEach(g => {
+        g.addEventListener('mousemove', evt => {
+          const ri = Number(g.getAttribute('data-hmr')), ci = Number(g.getAttribute('data-hmc')), v = Number(g.getAttribute('data-hmv'));
+          cells.forEach(o => {
+            const same = Number(o.getAttribute('data-hmr')) === ri || Number(o.getAttribute('data-hmc')) === ci;
+            o.classList.toggle('dim', !same);
+          });
+          sbTipShow(evt, '<strong>' + HM_ROWS[ri].area + ' · ' + HM_COLS[ci] + '</strong><br>Cumplimiento: <strong>' + v + '%</strong>');
+        });
+        g.addEventListener('mouseleave', () => {
+          sbTipHide();
+          cells.forEach(o => o.classList.toggle('dim', Number(o.getAttribute('data-hmv')) < LAB.hmThresh));
+        });
+      });
+
+      $('flHmTblBody').innerHTML = HM_ROWS.map(r =>
+        '<tr><td>' + r.area + '</td>' + r.vals.map(v => '<td class="r">' + v + '%</td>').join('') + '</tr>'
+      ).join('');
+    }
+
+    /* -------- FIG. 05 DATA & RENDERER (SCATTER MULTI-FORMA + OLS REAL) -------- */
+    const SC_CATS = ['Comercial', 'Operaciones', 'Producto', 'Soporte'];
+    const SC_DATA = [
+      { team: 'EQ-01', cat: 'Comercial', x: 12, y: 11 }, { team: 'EQ-02', cat: 'Comercial', x: 22, y: 18 }, { team: 'EQ-03', cat: 'Comercial', x: 31, y: 27 }, { team: 'EQ-04', cat: 'Comercial', x: 42, y: 34 }, { team: 'EQ-05', cat: 'Comercial', x: 52, y: 43 },
+      { team: 'EQ-06', cat: 'Operaciones', x: 16, y: 13 }, { team: 'EQ-07', cat: 'Operaciones', x: 26, y: 22 }, { team: 'EQ-08', cat: 'Operaciones', x: 36, y: 29 }, { team: 'EQ-09', cat: 'Operaciones', x: 46, y: 37 }, { team: 'EQ-10', cat: 'Operaciones', x: 56, y: 45 },
+      { team: 'EQ-11', cat: 'Producto', x: 14, y: 15 }, { team: 'EQ-12', cat: 'Producto', x: 24, y: 24 }, { team: 'EQ-13', cat: 'Producto', x: 35, y: 33 }, { team: 'EQ-14', cat: 'Producto', x: 44, y: 41 }, { team: 'EQ-15', cat: 'Producto', x: 54, y: 47 },
+      { team: 'EQ-16', cat: 'Soporte', x: 10, y: 9 }, { team: 'EQ-17', cat: 'Soporte', x: 20, y: 15 }, { team: 'EQ-18', cat: 'Soporte', x: 29, y: 21 }, { team: 'EQ-19', cat: 'Soporte', x: 39, y: 30 }, { team: 'EQ-20', cat: 'Soporte', x: 48, y: 35 }
+    ];
+
+    function computeOls(points) {
+      const n = points.length;
+      if (n < 2) return null;
+      const mx = points.reduce((s, p) => s + p.x, 0) / n;
+      const my = points.reduce((s, p) => s + p.y, 0) / n;
+      let ssxx = 0, ssyy = 0, ssxy = 0;
+      points.forEach(p => {
+        const dx = p.x - mx, dy = p.y - my;
+        ssxx += dx * dx; ssyy += dy * dy; ssxy += dx * dy;
+      });
+      if (ssxx === 0) return null;
+      const slope = ssxy / ssxx;
+      const intercept = my - slope * mx;
+      const r2 = ssyy === 0 ? 1 : (ssxy * ssxy) / (ssxx * ssyy);
+      return { n, slope, intercept, r2 };
+    }
+
+    function scatterShapeSvg(catIdx, cx, cy, col, i) {
+      if (catIdx === 0) return '<circle cx="' + cx + '" cy="' + cy + '" r="5.5" fill="' + col + '" data-sci="' + i + '" style="cursor:pointer;"/>';
+      if (catIdx === 1) return '<rect x="' + (cx - 5) + '" y="' + (cy - 5) + '" width="10" height="10" fill="' + col + '" data-sci="' + i + '" style="cursor:pointer;"/>';
+      if (catIdx === 2) return '<polygon points="' + cx + ',' + (cy - 6.5) + ' ' + (cx + 6) + ',' + (cy + 5) + ' ' + (cx - 6) + ',' + (cy + 5) + '" fill="' + col + '" data-sci="' + i + '" style="cursor:pointer;"/>';
+      return '<polygon points="' + cx + ',' + (cy - 6.5) + ' ' + (cx + 6.5) + ',' + cy + ' ' + cx + ',' + (cy + 6.5) + ' ' + (cx - 6.5) + ',' + cy + '" fill="' + col + '" data-sci="' + i + '" style="cursor:pointer;"/>';
+    }
+
+    function renderFig05(th) {
+      const symLabels = ['● Comercial', '■ Operaciones', '▲ Producto', '◆ Soporte'];
+      $('flScCatChips').innerHTML = SC_CATS.map((c, idx) =>
+        '<button type="button" class="sb-chip' + (LAB.scCats[c] ? ' active' : '') + '" data-sccat="' + c + '">' + symLabels[idx] + '</button>'
+      ).join('');
+      $('flScCatChips').querySelectorAll('[data-sccat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-sccat');
+          const activeCount = SC_CATS.filter(k => LAB.scCats[k]).length;
+          if (LAB.scCats[cat] && activeCount <= 1) return;
+          LAB.scCats[cat] = !LAB.scCats[cat];
+          renderFig05(SB_THEMES[LAB.theme]);
+        });
+      });
+
+      const activePts = SC_DATA.filter(p => LAB.scCats[p.cat]);
+      const ols = computeOls(activePts);
+      $('flScOlsStats').textContent = ols
+        ? 'OLS en vivo (n = ' + ols.n + ') · y = ' + ols.slope.toFixed(2).replace('.', ',') + 'x ' + (ols.intercept >= 0 ? '+ ' : '− ') + Math.abs(ols.intercept).toFixed(2).replace('.', ',') + '  |  R² = ' + ols.r2.toFixed(3).replace('.', ',')
+        : 'Selecciona al menos 2 puntos para calcular regresión OLS.';
+
+      const W = 640, H = 296, L = 56, R = 24, T = 20, B = 44;
+      const xMap = x => L + ((x - 5) / 55) * (W - L - R);
+      const yMap = y => T + (1 - (y - 0) / 55) * (H - T - B);
+      let svg = '';
+
+      [0, 15, 30, 45].forEach(yv => {
+        const y = yMap(yv);
+        svg += '<line x1="' + L + '" y1="' + y + '" x2="' + (W - R) + '" y2="' + y + '" stroke="' + th.rule + '"/>';
+        svg += '<text x="' + (L - 8) + '" y="' + (y + 3.5) + '" text-anchor="end" fill="' + th.muted + '" font-family="Geist Mono" font-size="10">' + yv + '%</text>';
+      });
+      [10, 20, 30, 40, 50, 60].forEach(xv => {
+        const x = xMap(xv);
+        svg += '<line x1="' + x + '" y1="' + T + '" x2="' + x + '" y2="' + (H - B) + '" stroke="' + th.rule + '"/>';
+        svg += '<text x="' + x + '" y="' + (H - B + 16) + '" text-anchor="middle" fill="' + th.muted + '" font-family="Geist Mono" font-size="10">' + xv + 'h</text>';
+      });
+      svg += '<text x="' + ((L + W - R) / 2) + '" y="' + (H - 6) + '" text-anchor="middle" fill="' + th.muted + '" font-family="Geist Mono" font-size="10">Horas anuales de capacitación por equipo (X) → Mejora productiva % (Y)</text>';
+
+      if (ols && LAB.scShowOls) {
+        const x1 = 8, x2 = 58;
+        const y1 = Math.max(0, Math.min(54, ols.slope * x1 + ols.intercept));
+        const y2 = Math.max(0, Math.min(54, ols.slope * x2 + ols.intercept));
+        svg += '<line x1="' + xMap(x1) + '" y1="' + yMap(y1) + '" x2="' + xMap(x2) + '" y2="' + yMap(y2) + '" stroke="' + th.ink + '" stroke-dasharray="5 3" stroke-width="1.8"/>';
+      }
+
+      activePts.forEach((pt, idx) => {
+        const ci = SC_CATS.indexOf(pt.cat);
+        svg += scatterShapeSvg(ci, xMap(pt.x), yMap(pt.y), th.c[ci % th.c.length], idx);
+      });
+
+      $('flScSvgHost').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="FIG 05 Scatter multi-forma con OLS">' + svg + '</svg>';
+      $('flScSvgHost').querySelectorAll('[data-sci]').forEach(el => {
+        el.addEventListener('mousemove', evt => {
+          const p = activePts[Number(el.getAttribute('data-sci'))];
+          sbTipShow(evt, '<strong>' + p.team + ' · ' + p.cat + '</strong><br>Capacitación: ' + p.x + ' h<br>Mejora productiva: <strong>+' + p.y + '%</strong>');
+        });
+        el.addEventListener('mouseleave', sbTipHide);
+      });
+      $('flScTblBody').innerHTML = activePts.map(p =>
+        '<tr><td class="fl-mono">' + p.team + '</td><td>' + p.cat + '</td><td class="r">' + p.x + ' h</td><td class="r">+' + p.y + '%</td></tr>'
+      ).join('');
+    }
+
+    /* -------- FIG. 06 DATA & RENDERER (WAFFLE 10×10 + LIKERT DIVERGENTE) -------- */
+    const WF_DATA = {
+      global: { cons: 56, desp: 28, plan: 16 },
+      pymes:  { cons: 42, desp: 36, plan: 22 },
+      mid:    { cons: 61, desp: 26, plan: 13 },
+      ent:    { cons: 74, desp: 18, plan: 8 }
+    };
+    const LK_BASE = [
+      { item: 'Claridad en decisiones', v: [4, 7, 11, 38, 40] },
+      { item: 'Ahorro semanal real',    v: [5, 9, 14, 36, 36] },
+      { item: 'Confianza en datos',     v: [6, 11, 15, 34, 34] },
+      { item: 'Facilidad de adopción',  v: [8, 13, 18, 33, 28] },
+      { item: 'Integración con flujos', v: [10, 16, 20, 30, 24] }
+    ];
+
+    function renderFig06(th) {
+      // 1. Waffle 10x10 with <pattern> diagonal hatch
+      const seg = WF_DATA[LAB.wfSeg];
+      const cell = 18, gap = 3, step = cell + gap, pad = 16;
+      const W = 248, H = 10 * step + 50;
+      let wf = '<defs><pattern id="flHatchPat" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="' + th.accent2 + '" stroke-width="2.2"/></pattern></defs>';
+      for (let i = 0; i < 100; i++) {
+        const col = i % 10, row = 9 - Math.floor(i / 10);
+        const x = pad + col * step, y = 4 + row * step;
+        let fill = 'none', stroke = th.ink, sw = '1.2', lbl = 'Planificado';
+        if (i < seg.cons) { fill = th.accent; stroke = th.accent; sw = '0.8'; lbl = 'Consolidado'; }
+        else if (i < seg.cons + seg.desp) { fill = 'url(#flHatchPat)'; stroke = th.accent2; sw = '1.1'; lbl = 'En despliegue'; }
+        wf += '<rect x="' + x + '" y="' + y + '" width="' + cell + '" height="' + cell + '" rx="1" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '" data-wfl="' + lbl + '"/>';
+      }
+      const ly = 10 * step + 20;
+      wf += '<rect x="2" y="' + ly + '" width="11" height="11" fill="' + th.accent + '"/><text x="16" y="' + (ly + 9.5) + '" fill="' + th.ink + '" font-family="Geist Mono" font-size="9.5">' + seg.cons + '% Cons.</text>' +
+        '<rect x="84" y="' + ly + '" width="11" height="11" fill="url(#flHatchPat)" stroke="' + th.accent2 + '"/><text x="98" y="' + (ly + 9.5) + '" fill="' + th.ink + '" font-family="Geist Mono" font-size="9.5">' + seg.desp + '% Desp.</text>' +
+        '<rect x="166" y="' + ly + '" width="11" height="11" fill="none" stroke="' + th.ink + '"/><text x="180" y="' + (ly + 9.5) + '" fill="' + th.ink + '" font-family="Geist Mono" font-size="9.5">' + seg.plan + '% Plan.</text>';
+      $('flWfSvgHost').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="max-width:276px;" role="img" aria-label="FIG 06A Waffle 10 por 10">' + wf + '</svg>';
+
+      // 2. Diverging Likert 5-Level Bars
+      const shift = LAB.wfSeg === 'ent' ? 5 : (LAB.wfSeg === 'pymes' ? -5 : 0);
+      const lkRows = LK_BASE.map((r, idx) => {
+        const d1 = Math.max(2, r.v[0] - Math.round(shift / 2));
+        const d2 = Math.max(4, r.v[1] - Math.round(shift / 2));
+        const a2 = Math.min(48, r.v[4] + shift);
+        const a1 = r.v[3];
+        const neu = 100 - d1 - d2 - a1 - a2;
+        return { orig: idx, item: r.item, v: [d1, d2, neu, a1, a2], agree: a1 + a2 };
+      });
+      if (LAB.lkSort === 'agree') lkRows.sort((a, b) => b.agree - a.agree);
+
+      const LW = 430, LH = 236, LPad = 148, RPad = 52, centerX = LPad + (LW - LPad - RPad) * 0.34;
+      const scale = (LW - LPad - RPad) / 145;
+      let lk = '<line x1="' + centerX + '" y1="18" x2="' + centerX + '" y2="' + (LH - 28) + '" stroke="' + th.ink + '" stroke-dasharray="3 2" stroke-width="1"/>';
+      lk += '<text x="' + centerX + '" y="12" text-anchor="middle" fill="' + th.muted + '" font-family="Geist Mono" font-size="9.5">0% Eje Neutral</text>';
+
+      lkRows.forEach((r, i) => {
+        const y = 26 + i * 36;
+        const [d1, d2, neu, a1, a2] = r.v;
+        const halfN = (neu / 2) * scale;
+        const wD2 = d2 * scale, wD1 = d1 * scale, wA1 = a1 * scale, wA2 = a2 * scale;
+        lk += '<text x="0" y="' + (y + 13) + '" fill="' + th.ink + '" font-family="Geist, sans-serif" font-size="11" font-weight="500">' + r.item + '</text>';
+        lk += '<rect x="' + (centerX - halfN - wD2 - wD1) + '" y="' + y + '" width="' + wD1 + '" height="18" fill="' + th.danger + '"/>';
+        lk += '<rect x="' + (centerX - halfN - wD2) + '" y="' + y + '" width="' + wD2 + '" height="18" fill="' + th.danger + '" fill-opacity="0.45"/>';
+        lk += '<rect x="' + (centerX - halfN) + '" y="' + y + '" width="' + (halfN * 2) + '" height="18" fill="' + th.rule + '"/>';
+        lk += '<rect x="' + (centerX + halfN) + '" y="' + y + '" width="' + wA1 + '" height="18" fill="' + th.accent + '" fill-opacity="0.48"/>';
+        lk += '<rect x="' + (centerX + halfN + wA1) + '" y="' + y + '" width="' + wA2 + '" height="18" fill="' + th.accent + '"/>';
+        lk += '<text x="' + (LW - 2) + '" y="' + (y + 13) + '" text-anchor="end" fill="' + th.accent + '" font-family="Geist Mono" font-size="10.5" font-weight="700">' + r.agree + '%</text>';
+      });
+
+      const lky = LH - 8;
+      lk += '<rect x="' + LPad + '" y="' + (lky - 8) + '" width="9" height="9" fill="' + th.danger + '"/><text x="' + (LPad + 13) + '" y="' + lky + '" fill="' + th.muted + '" font-family="Geist Mono" font-size="9">Desacuerdo</text>' +
+        '<rect x="' + (LPad + 84) + '" y="' + (lky - 8) + '" width="9" height="9" fill="' + th.rule + '"/><text x="' + (LPad + 97) + '" y="' + lky + '" fill="' + th.muted + '" font-family="Geist Mono" font-size="9">Neutral</text>' +
+        '<rect x="' + (LPad + 152) + '" y="' + (lky - 8) + '" width="9" height="9" fill="' + th.accent + '"/><text x="' + (LPad + 165) + '" y="' + lky + '" fill="' + th.muted + '" font-family="Geist Mono" font-size="9">De acuerdo</text>';
+
+      $('flLkSvgHost').innerHTML = '<svg viewBox="0 0 ' + LW + ' ' + LH + '" role="img" aria-label="FIG 06B Barras divergentes Likert">' + lk + '</svg>';
+      $('flLkTblBody').innerHTML = lkRows.map(r =>
+        '<tr><td>' + r.item + '</td><td class="r">' + r.v[0] + '%</td><td class="r">' + r.v[1] + '%</td><td class="r">' + r.v[2] + '%</td><td class="r">' + r.v[3] + '%</td><td class="r">' + r.v[4] + '%</td><td class="r" style="color:var(--sb-accent);font-weight:700;">' + r.agree + '%</td></tr>'
+      ).join('');
+    }
+
+    /* -------- FIG. 07 DATA & RENDERER (WATERFALL / CASCADA SVG) -------- */
+    const WFALL_SCEN = {
+      real:        { label: 'Real',        steps: [{ k: 'Base', t: 'total', v: 3800 }, { k: '+Volumen', t: 'delta', v: 920 }, { k: '+Precio', t: 'delta', v: 340 }, { k: '-Costes', t: 'delta', v: -180 }, { k: '-Bajas', t: 'delta', v: -80 }] },
+      presupuesto: { label: 'Presupuesto', steps: [{ k: 'Base', t: 'total', v: 3800 }, { k: '+Volumen', t: 'delta', v: 750 }, { k: '+Precio', t: 'delta', v: 220 }, { k: '-Costes', t: 'delta', v: -210 }, { k: '-Bajas', t: 'delta', v: -110 }] },
+      optimista:   { label: 'Optimista',   steps: [{ k: 'Base', t: 'total', v: 3800 }, { k: '+Volumen', t: 'delta', v: 1240 }, { k: '+Precio', t: 'delta', v: 460 }, { k: '-Costes', t: 'delta', v: -140 }, { k: '-Bajas', t: 'delta', v: -60 }] }
+    };
+
+    function renderFig07(th) {
+      const sc = WFALL_SCEN[LAB.wfallScen];
+      let run = 0;
+      const bars = sc.steps.map(st => {
+        if (st.t === 'total') { run = st.v; return { k: st.k, t: 'base', v: st.v, y0: 0, y1: st.v, end: run }; }
+        const start = run;
+        run += st.v;
+        return { k: st.k, t: st.v >= 0 ? 'pos' : 'neg', v: st.v, y0: Math.min(start, run), y1: Math.max(start, run), end: run };
+      });
+      bars.push({ k: 'Neto Final', t: 'final', v: run, y0: 0, y1: run, end: run });
+
+      const maxVal = Math.max.apply(null, bars.map(b => b.y1)) * 1.12;
+      const W = 640, H = 264, L = 62, R = 18, T = 26, B = 38;
+      const yAt = v => T + (1 - v / maxVal) * (H - T - B);
+      const slotW = (W - L - R) / bars.length;
+      const barW = Math.min(58, slotW * 0.58);
+
+      let svg = '';
+      [0, 1500, 3000, 4500, 6000].filter(tk => tk <= maxVal).forEach(tk => {
+        const y = yAt(tk);
+        svg += '<line x1="' + L + '" y1="' + y + '" x2="' + (W - R) + '" y2="' + y + '" stroke="' + th.rule + '"/>';
+        svg += '<text x="' + (L - 8) + '" y="' + (y + 3.5) + '" text-anchor="end" fill="' + th.muted + '" font-family="Geist Mono" font-size="10">' + fmtEurK(tk) + '</text>';
+      });
+
+      bars.forEach((b, i) => {
+        const cx = L + i * slotW + slotW / 2;
+        const x = cx - barW / 2;
+        const yTop = yAt(b.y1), yBot = yAt(b.y0);
+        const fill = b.t === 'base' ? th.unit : (b.t === 'final' ? th.ink : (b.t === 'pos' ? th.accent : th.danger));
+        svg += '<rect x="' + x + '" y="' + yTop + '" width="' + barW + '" height="' + Math.max(3, yBot - yTop) + '" fill="' + fill + '" data-wfi="' + i + '" style="cursor:pointer;"/>';
+        const lbl = (b.t === 'pos' || b.t === 'neg') ? fmtEurK(b.v, true) : fmtEurK(b.v);
+        svg += '<text x="' + cx + '" y="' + (yTop - 6) + '" text-anchor="middle" fill="' + (b.t === 'neg' ? th.danger : th.ink) + '" font-family="Geist Mono" font-size="10.5" font-weight="700">' + lbl + '</text>';
+        svg += '<text x="' + cx + '" y="' + (H - 14) + '" text-anchor="middle" fill="' + th.ink + '" font-family="Geist Mono" font-size="10.5">' + b.k + '</text>';
+        if (i < bars.length - 1) {
+          const yConn = yAt(b.end);
+          const nextX = L + (i + 1) * slotW + slotW / 2 - barW / 2;
+          svg += '<line x1="' + (x + barW) + '" y1="' + yConn + '" x2="' + nextX + '" y2="' + yConn + '" stroke="' + th.muted + '" stroke-dasharray="3 2" stroke-width="1"/>';
+        }
+      });
+
+      $('flWfallSvgHost').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="FIG 07 Gráfico Waterfall">' + svg + '</svg>';
+      $('flWfallSvgHost').querySelectorAll('[data-wfi]').forEach(el => {
+        el.addEventListener('mousemove', evt => {
+          const b = bars[Number(el.getAttribute('data-wfi'))];
+          sbTipShow(evt, '<strong>' + b.k + '</strong><br>Importe: <strong>' + fmtEurK(b.v, b.t === 'pos' || b.t === 'neg') + '</strong><br>Acumulado: ' + fmtEurK(b.end));
+        });
+        el.addEventListener('mouseleave', sbTipHide);
+      });
+      $('flWfallMeta').textContent = 'FIG. 07 · Fuente: Control de Gestión · Escenario ' + sc.label + ' (Neto Final exacto: ' + fmtEurK(run) + ')';
+      $('flWfallTblBody').innerHTML = bars.map(b =>
+        '<tr><td><strong>' + b.k + '</strong></td><td>' + (b.t === 'base' || b.t === 'final' ? 'Total' : (b.t === 'pos' ? 'Contribución +' : 'Impacto −')) + '</td><td class="r" style="color:' + (b.t === 'neg' ? 'var(--sb-danger)' : 'var(--sb-ink)') + ';">' + fmtEurK(b.v, b.t === 'pos' || b.t === 'neg') + '</td><td class="r"><strong>' + fmtEurK(b.end) + '</strong></td></tr>'
+      ).join('');
+    }
+
+    /* -------- FIG. 08 DATA & RENDERER (TABLA + MEDIDORES + SPARKLINES + CSV) -------- */
+    const IDX_DATA = [
+      { name: 'Unidad Norte Industrial', region: 'Norte / EMEA', rev: 940, score: 92, delta: 14, trend: [62, 68, 74, 81, 87, 92] },
+      { name: 'Unidad Iberia Directa',   region: 'Centro / Iberia', rev: 820, score: 88, delta: 11, trend: [60, 65, 70, 77, 83, 88] },
+      { name: 'Unidad DACH Enterprise',  region: 'Norte / EMEA', rev: 820, score: 86, delta: 9,  trend: [66, 69, 73, 78, 82, 86] },
+      { name: 'Unidad Cono Norte',       region: 'América', rev: 560, score: 81, delta: 8,       trend: [58, 62, 67, 72, 77, 81] },
+      { name: 'Unidad Levante & Sur',    region: 'Centro / Iberia', rev: 620, score: 79, delta: 6, trend: [61, 64, 68, 72, 76, 79] },
+      { name: 'Unidad Benelux',          region: 'Norte / EMEA', rev: 410, score: 77, delta: 7,  trend: [55, 59, 63, 68, 73, 77] },
+      { name: 'Unidad Cono Sur',         region: 'América', rev: 400, score: 72, delta: 4,       trend: [54, 57, 61, 65, 69, 72] },
+      { name: 'Unidad Pacífico Este',    region: 'APAC', rev: 360, score: 70, delta: 5,          trend: [49, 53, 58, 62, 66, 70] },
+      { name: 'Unidad Sudeste Asiático', region: 'APAC', rev: 280, score: 65, delta: -2,         trend: [69, 68, 67, 66, 67, 65] },
+      { name: 'Unidad Distribución',     region: 'Centro / Iberia', rev: 290, score: 61, delta: -4, trend: [68, 67, 65, 64, 63, 61] }
+    ];
+
+    function getFilteredIdxRows() {
+      const q = LAB.idxSearch.trim().toLowerCase();
+      const arr = IDX_DATA.filter(r => {
+        if (LAB.idxRegion !== 'ALL' && r.region !== LAB.idxRegion) return false;
+        if (q && !(r.name.toLowerCase().includes(q) || r.region.toLowerCase().includes(q))) return false;
+        return true;
+      });
+      const k = LAB.idxSort.key, d = LAB.idxSort.dir;
+      arr.sort((a, b) => (a[k] < b[k] ? -1 * d : (a[k] > b[k] ? 1 * d : 0)));
+      return arr;
+    }
+
+    function miniSparkSvg(vals, stroke) {
+      const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals), span = max - min || 1;
+      const pts = vals.map((v, i) => ((i / (vals.length - 1)) * 56).toFixed(1) + ',' + (16 - ((v - min) / span) * 12).toFixed(1)).join(' ');
+      return '<svg width="58" height="18" viewBox="0 0 58 18" style="vertical-align:middle;"><polyline fill="none" stroke="' + stroke + '" stroke-width="1.6" points="' + pts + '"/></svg>';
+    }
+
+    function renderFig08(th) {
+      const rows = getFilteredIdxRows();
+      $('flIdxCount').textContent = 'Mostrando ' + rows.length + ' de ' + IDX_DATA.length + ' unidades';
+      if (!rows.length) {
+        $('flIdxTblBody').innerHTML = '<tr><td colspan="6" style="text-align:center;padding:16px;color:var(--sb-muted);">Sin resultados para el filtro actual.</td></tr>';
+        return;
+      }
+      $('flIdxTblBody').innerHTML = rows.map(r =>
+        '<tr>' +
+          '<td><strong>' + r.name + '</strong></td>' +
+          '<td>' + r.region + '</td>' +
+          '<td class="r">' + fmtEurK(r.rev) + '</td>' +
+          '<td class="r"><span class="sb-meter-track"><span class="sb-meter-fill" style="width:' + r.score + '%;display:block;"></span></span><strong>' + r.score + '</strong></td>' +
+          '<td class="r" style="color:' + (r.delta >= 0 ? 'var(--sb-accent)' : 'var(--sb-danger)') + ';font-weight:700;">' + (r.delta >= 0 ? '+' : '') + r.delta + ' pp</td>' +
+          '<td class="r">' + miniSparkSvg(r.trend, r.delta >= 0 ? th.accent : th.danger) + '</td>' +
+        '</tr>'
+      ).join('');
+    }
+
+    /* -------- MASTER LAB RENDERER & FILTERING -------- */
+    function renderAllLab() {
+      const th = SB_THEMES[LAB.theme];
+      $('flSandbox').setAttribute('data-sb-theme', LAB.theme);
       $('flLabActiveLabel').textContent = 'Tema activo: ' + th.label;
       $('flSbTokensBar').innerHTML =
         '<span>--paper: <strong>' + th.paper + '</strong></span>' +
@@ -924,67 +1757,134 @@
         '<span>--accent: <strong>' + th.accent + '</strong></span>' +
         '<span>radius: <strong>0px–2px</strong></span>';
 
-      const sq = 13, gap = 3.5, step = sq + gap, cols = 20;
-      let inner = '';
-      let h = 100;
-
-      if (sbGroup === 'all') {
-        const rows = Math.ceil(SB_UNITS.length / cols);
-        h = rows * step + 4;
-        SB_UNITS.forEach((u, i) => {
-          const x = (i % cols) * step;
-          const y = Math.floor(i / cols) * step;
-          inner += '<rect x="' + x + '" y="' + y + '" width="' + sq + '" height="' + sq + '" rx="1" fill="' + th.unit + '" opacity="0.9" style="cursor:pointer;" data-sbi="' + i + '"/>';
-        });
-      } else {
-        const keys = sbGroup === 'region' ? SB_REGIONS.map(r => r.name) : ['En objetivo', 'En seguimiento'];
-        let curY = 14;
-        keys.forEach((k, ki) => {
-          const subset = SB_UNITS.map((u, idx) => ({ u, idx })).filter(o => (sbGroup === 'region' ? o.u.region === k : o.u.status === k));
-          const colFill = sbGroup === 'region' ? th.c[ki % th.c.length] : (k === 'En objetivo' ? th.accent : th.danger);
-          inner += '<text x="0" y="' + (curY - 3) + '" fill="' + th.ink + '" font-family="Geist Mono, monospace" font-size="10" font-weight="600">' + k.toUpperCase() + ' · €' + (subset.length * 80) + 'k (' + subset.length + ' u.)</text>';
-          subset.forEach((item, j) => {
-            const x = (j % cols) * step;
-            const y = curY + 3 + Math.floor(j / cols) * step;
-            inner += '<rect x="' + x + '" y="' + y + '" width="' + sq + '" height="' + sq + '" rx="1" fill="' + colFill + '" opacity="0.92" style="cursor:pointer;" data-sbi="' + item.idx + '"/>';
-          });
-          curY += Math.ceil(subset.length / cols) * step + 22;
-        });
-        h = curY;
-      }
-
-      const w = cols * step;
-      $('flSbSvgHost').innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:auto;display:block;" role="img" aria-label="Matriz de unidades interactiva Folio">' + inner + '</svg>';
-      $('flSbSvgHost').querySelectorAll('[data-sbi]').forEach(rect => {
-        rect.addEventListener('mouseenter', () => {
-          const u = SB_UNITS[Number(rect.getAttribute('data-sbi'))];
-          $('flSbHoverNote').innerHTML = 'Bloque seleccionado (€80k): <strong>' + u.region + '</strong> · Estado: <strong>' + u.status + '</strong>';
-        });
+      let visibleCount = 0;
+      document.querySelectorAll('#flSandbox .sb-spread').forEach(sp => {
+        const show = LAB.vizFilter === 'all' || sp.getAttribute('data-viz') === LAB.vizFilter;
+        sp.classList.toggle('hidden', !show);
+        if (show) visibleCount++;
       });
+      $('flSbCountPill').textContent = String(visibleCount);
+
+      renderFig01(th);
+      renderFig02(th);
+      renderFig03(th);
+      renderFig04(th);
+      renderFig05(th);
+      renderFig06(th);
+      renderFig07(th);
+      renderFig08(th);
     }
 
+    // Bind Lab Controls
     $('flLabThemeBtns').querySelectorAll('[data-sb-pick]').forEach(btn => {
       btn.addEventListener('click', () => {
-        sbTheme = btn.getAttribute('data-sb-pick');
+        LAB.theme = btn.getAttribute('data-sb-pick');
         $('flLabThemeBtns').querySelectorAll('[data-sb-pick]').forEach(b => b.classList.toggle('active', b === btn));
-        renderSandbox();
+        renderAllLab();
+      });
+    });
+
+    $('flLabCatBar').querySelectorAll('[data-viz-filter]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        LAB.vizFilter = btn.getAttribute('data-viz-filter');
+        $('flLabCatBar').querySelectorAll('[data-viz-filter]').forEach(b => b.classList.toggle('active', b === btn));
+        renderAllLab();
+      });
+    });
+
+    document.querySelectorAll('[data-jump-fig]').forEach(link => {
+      link.addEventListener('click', () => {
+        LAB.vizFilter = 'all';
+        $('flLabCatBar').querySelectorAll('[data-viz-filter]').forEach(b => b.classList.toggle('active', b.getAttribute('data-viz-filter') === 'all'));
+        renderAllLab();
+      });
+    });
+
+    document.querySelectorAll('[data-sb-tbl]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el = $(btn.getAttribute('data-sb-tbl'));
+        if (!el) return;
+        const open = el.classList.toggle('open');
+        btn.textContent = open ? 'Ocultar tabla de datos ↑' : 'Ver tabla de datos ↓';
       });
     });
 
     $('flSbGroupSeg').querySelectorAll('[data-sb-g]').forEach(btn => {
       btn.addEventListener('click', () => {
-        sbGroup = btn.getAttribute('data-sb-g');
+        LAB.unitGroup = btn.getAttribute('data-sb-g');
         $('flSbGroupSeg').querySelectorAll('[data-sb-g]').forEach(b => b.classList.toggle('active', b === btn));
-        renderSandbox();
+        renderFig01(SB_THEMES[LAB.theme]);
       });
     });
 
-    $('flSbToggleTbl').addEventListener('click', () => {
-      const open = $('flSbTblDrawer').classList.toggle('open');
-      $('flSbToggleTbl').textContent = open ? 'Ocultar tabla de datos ↑' : 'Ver tabla de datos ↓';
+    $('flDbSortSeg').querySelectorAll('[data-db-sort]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        LAB.dbSort = btn.getAttribute('data-db-sort');
+        $('flDbSortSeg').querySelectorAll('[data-db-sort]').forEach(b => b.classList.toggle('active', b === btn));
+        renderFig02(SB_THEMES[LAB.theme]);
+      });
     });
 
-    renderSandbox();
+    $('flTlMetricSeg').querySelectorAll('[data-tl-m]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        LAB.tlMetric = btn.getAttribute('data-tl-m');
+        $('flTlMetricSeg').querySelectorAll('[data-tl-m]').forEach(b => b.classList.toggle('active', b === btn));
+        renderFig03(SB_THEMES[LAB.theme]);
+      });
+    });
+
+    $('flHmSlider').addEventListener('input', e => {
+      LAB.hmThresh = Number(e.target.value);
+      renderFig04(SB_THEMES[LAB.theme]);
+    });
+
+    $('flScOlsCheck').addEventListener('change', e => {
+      LAB.scShowOls = e.target.checked;
+      renderFig05(SB_THEMES[LAB.theme]);
+    });
+
+    $('flWfSeg').querySelectorAll('[data-wf-s]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        LAB.wfSeg = btn.getAttribute('data-wf-s');
+        $('flWfSeg').querySelectorAll('[data-wf-s]').forEach(b => b.classList.toggle('active', b === btn));
+        renderFig06(SB_THEMES[LAB.theme]);
+      });
+    });
+
+    $('flLkSortSeg').querySelectorAll('[data-lk-s]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        LAB.lkSort = btn.getAttribute('data-lk-s');
+        $('flLkSortSeg').querySelectorAll('[data-lk-s]').forEach(b => b.classList.toggle('active', b === btn));
+        renderFig06(SB_THEMES[LAB.theme]);
+      });
+    });
+
+    $('flWfallSeg').querySelectorAll('[data-wfall]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        LAB.wfallScen = btn.getAttribute('data-wfall');
+        $('flWfallSeg').querySelectorAll('[data-wfall]').forEach(b => b.classList.toggle('active', b === btn));
+        renderFig07(SB_THEMES[LAB.theme]);
+      });
+    });
+
+    $('flIdxSearch').addEventListener('input', e => { LAB.idxSearch = e.target.value; renderFig08(SB_THEMES[LAB.theme]); });
+    $('flIdxRegion').addEventListener('change', e => { LAB.idxRegion = e.target.value; renderFig08(SB_THEMES[LAB.theme]); });
+    document.querySelectorAll('[data-idx-sort]').forEach(thEl => {
+      thEl.addEventListener('click', () => {
+        const k = thEl.getAttribute('data-idx-sort');
+        if (LAB.idxSort.key === k) LAB.idxSort.dir *= -1;
+        else { LAB.idxSort.key = k; LAB.idxSort.dir = -1; }
+        renderFig08(SB_THEMES[LAB.theme]);
+      });
+    });
+    $('flIdxCsvBtn').addEventListener('click', () => {
+      const rows = getFilteredIdxRows();
+      const lines = ['Unidad;Region;Facturacion_EURk;Indice;Variacion_YoY_pp;Serie_2021_2026'];
+      rows.forEach(r => lines.push(['"' + r.name + '"', '"' + r.region + '"', r.rev, r.score, r.delta, '"' + r.trend.join(',') + '"'].join(';')));
+      downloadFile('folio-indice-unidades-filtrado.csv', '\uFEFF' + lines.join('\n'));
+    });
+
+    renderAllLab();
 
     /* Contador de caracteres del Agente M365 + Botones copiar genéricos */
     const agentCodeEl = $('flAgent365Code');
@@ -1022,11 +1922,16 @@ CONTRATO EDITORIAL OBLIGATORIO (SISTEMA FOLIO):
 2. Masthead superior fijo (44px, --band) con: folio de página (001-005) + nombre de sección a la izquierda; marca + paginador circular (01 02 03...) al centro; botones "Panel de Temas" y "AI Copilot" a la derecha. Añade atajos de teclado J/K (siguiente/anterior capítulo), 1-5, T, A y ESC.
 3. Tipografía: 'Geist' + 'Geist Mono' (Google Fonts con fallback), font-variant-numeric: lining-nums tabular-nums, H1 fluido clamp(36px, 4.6vw, 68px) con tracking -0.035em y columnas numéricas alineadas a la derecha.
 4. 5 Temas editoriales WCAG 2.2 AA intercambiables en vivo vía [data-theme]: Newsprint (#f0eadb/#1a1714), Lavender Press (#e8e6ef/#6c50f6), Night Edition (#121318/#f2b84b), Swiss Poster (#f3f1ec/#d7141a) y Forest & Ochre (#eae6d6/#24432e).
-5. Visualizaciones y transparencia:
-   - Una única fuente de datos JS (const DATA = ...) desde la que se calculan TODOS los KPIs, gráficos y tablas (coherencia aritmética 100 %).
-   - Combina SVG nativo (Matriz de Unidades, Heatmap con slider de umbral + foco en cruz, Dumbbell comparativo, Sparklines inline) y Apache ECharts 5 con respaldo SVG automático si falla el CDN y containLabel: true.
-   - Cada figura incluye FIG. XX, descripción analítica, Fuente: y botón desplegable "Ver tabla de datos ↓".
-   - Incluye tabla operativa buscable/ordenable con exportación "Descargar CSV ↓" (UTF-8 BOM) de filas filtradas.
+5. Catálogo de 8 Visualizaciones Folio (elige automáticamente las más adecuadas según los datos pegados):
+   - Composición discreta -> Matriz de Unidades SVG con filtros animados.
+   - Comparativa Antes/Después o Plan vs. Real -> Dumbbell SVG (anillo hueco -> punto sólido + columna delta tabular).
+   - Evolución temporal + eventos -> Línea Temporal SVG con objetivo punteado e hitos clicables.
+   - Distribución 2D (Filas × Columnas) -> Heatmap SVG con slider "Resaltar ≥ X%", contador exacto y foco en cruz.
+   - Correlación X vs. Y -> Scatter SVG multi-forma (círculo/cuadrado/triángulo/rombo) + regresión OLS real en cliente (pendiente y R²).
+   - Encuesta / proporción -> Waffle 10×10 (sólido, trama <pattern> y contorno) + Barras Divergentes Likert 5 niveles.
+   - Puente de valor / variaciones -> Waterfall (Cascada SVG) con conectores punteados 1px y formato estricto -€ (nunca €-).
+   - Ranking multivariable -> Tabla editorial buscable/ordenable con medidores inline, sparklines SVG y "Descargar CSV ↓" (UTF-8 BOM) de filas filtradas.
+   - Regla universal: fuente única de verdad JS (const DATA), respaldo SVG 100 % offline/CSP, y pie FIG. XX + Fuente: + "Ver tabla de datos ↓" en cada figura.
 6. Entrega un único archivo HTML autocontenido, completo, sin placeholders ("// TODO") y con 0 errores de JavaScript.`
       },
       {

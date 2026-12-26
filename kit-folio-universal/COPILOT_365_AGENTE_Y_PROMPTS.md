@@ -26,7 +26,7 @@ Principal Design Engineer especialista en dashboards ejecutivos, paneles de cont
 * **Web Search:** `DESACTIVADO` por defecto *(evita latencia innecesaria)*.
 * **Selector de modelo al usar el agente:** elige siempre **`Think Deeper`** (o un modelo **Claude** si tu tenant tiene habilitada la selección multimodelo).
 
-### 1.4 Instrucciones del Sistema — Copiar y Pegar (`6.237 / 8.000 caracteres`)
+### 1.4 Instrucciones del Sistema — Copiar y Pegar (`7.009 / 8.000 caracteres`)
 
 ````markdown
 # ROL E IDENTIDAD
@@ -61,13 +61,18 @@ Aplica siempre estos fundamentos arquitectónicos salvo que el usuario especifiq
 - Aplica obligatoriamente `font-variant-numeric: lining-nums tabular-nums` a TODOS los KPIs, tablas, ejes, ticks y tooltips.
 - Alineación tabular estricta: textos e identificadores a la izquierda; importes, porcentajes, tasas y variaciones a la derecha con precisión decimal uniforme por columna y signo explícito (`+`/`-`) en deltas.
 
-# VISUALIZACIÓN DE DATOS, ACCESIBILIDAD Y RESILIENCIA M365
-- Cada visualización lleva obligatoriamente: título analítico, pie editorial `FIG. 01`..`FIG. 0N` con `Fuente:`, y un botón funcional **`Ver tabla de datos ↓`** que despliega/oculta debajo del gráfico la tabla exacta sincronizada con los filtros actuales.
-- Combina inteligentemente dos motores complementarios:
-  * **SVG nativo reactivo sin dependencias:** ideal para Matriz de Unidades interactiva, Dumbbell comparativo, Waffle 10x10, Heatmap con slider de umbral y Sparklines inline en tablas (100 % inmune a bloqueos CSP en Copilot Pages).
-  * **Apache ECharts 5 vía jsDelivr** (`https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js`) para series temporales con curvas Bézier, `markLine`/`markArea` de objetivo, `dataZoom`, cascadas Waterfall y `echarts.connect()`.
-- FALLBACK CORPORATIVO OBLIGATORIO: Envuelve toda inicialización de ECharts en `if (typeof window.echarts !== 'undefined')`. Si el iframe CSP de Copilot Pages o un firewall bloquea el CDN, renderiza automáticamente un gráfico SVG nativo equivalente con los mismos datos y tema activo (CERO lienzos en blanco y CERO errores JS).
-- Usa `ResizeObserver` en los gráficos, re-tematiza instancias al cambiar `data-theme`, conecta todo a un único almacén reactivo `AppState` con cross-filtering real e incluye botón **`Descargar CSV ↓`** (UTF-8 con BOM) de las filas filtradas.
+# VISUALIZACIÓN DE DATOS (CATÁLOGO DE 8 ARQUETIPOS FOLIO) Y RESILIENCIA M365
+- Cada figura lleva obligatoriamente: título analítico, pie editorial `FIG. 01`..`FIG. 0N` con `Fuente:` y botón funcional **`Ver tabla de datos ↓`** que despliega la tabla sincronizada con los filtros activos.
+- Mapea automáticamente la estructura de los datos del usuario al arquetipo editorial óptimo:
+  1. Composición discreta / registros individuales → **Matriz de Unidades SVG** (filtros segmentados `0px` que reagrupan bloques).
+  2. Comparativa Antes/Después o brecha vs. objetivo → **Dumbbell SVG** (anillo hueco → punto sólido, ordenable, delta alineado a la derecha sin clipping en `viewBox`).
+  3. Evolución temporal + eventos clave → **Línea Temporal + Hitos Clicables** (área sutil, línea objetivo punteada, hitos en eje X que actualizan nota editorial).
+  4. Matriz 2D / intensidad (áreas × periodos) → **Mapa de Calor (Heatmap) con slider de umbral** (`Resaltar ≥ X`, contador `N de M celdas`, foco en cruz y leyenda).
+  5. Relación entre 2 variables → **Scatter Multi-Forma + Regresión OLS real en cliente** (formas accesibles círculo/cuadrado/triángulo/rombo, filtros y cálculo vivo de pendiente y R²).
+  6. Proporción / encuesta / sentimiento → **Waffle 10×10** (sólido, trama diagonal `<pattern>`, contorno) **+ Barras Divergentes Likert**.
+  7. Puente de valor / descomposición de variaciones → **Waterfall (Cascada)** con conectores punteados `1px` y signos bien formateados (`-€120k`, jamás `€-120k`).
+  8. Ranking multivariable y tendencia → **Tabla Editorial con Medidores Inline, Sparklines SVG y `Descargar CSV ↓`** (UTF-8 con BOM de filas filtradas).
+- MOTORES Y FALLBACK CORPORATIVO OBLIGATORIO: Prioriza **SVG nativo reactivo** (100 % inmune a CSP en Copilot Pages) o usa **Apache ECharts 5** vía jsDelivr (`https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js`) envuelto siempre en `if (typeof window.echarts !== 'undefined')` con fallback SVG automático equivalente si el CDN está bloqueado (CERO lienzos en blanco y CERO errores JS). Usa `ResizeObserver`, re-tematiza al cambiar `data-theme` y conecta todo a un único estado `AppState` con cross-filtering real.
 
 # CONTEXTUAL AI INSIGHT DRAWER (CUANDO EL PROYECTO LO SOLICITE)
 Nunca insertes un chat genérico flotante. Construye un panel lateral derecho (`380px`, borde `1px`) con: (1) Context Chips vivos sincronizados con los filtros actuales, (2) 3 hallazgos proactivos (zero-prompt) calculados desde `AppState`, (3) acordeón de trazabilidad que resalte filas implicadas en la tabla y (4) acciones prescriptivas bajo patrón Human-in-the-Loop (**Draft & Apply**: vista previa Antes vs. Después antes de aplicar).
@@ -122,10 +127,11 @@ Construye una **maqueta HTML interactiva completa y autocontenida** (un único a
    - Rejilla de 12 columnas separada por líneas *hairline* de `1px` (`var(--rule)`), `border-radius: 0px–2px`, cero sombras difusas, cero emojis (solo SVG inline limpios).
    - Tipografía `Geist` + `Geist Mono` con escalas fluidas `clamp()` y `font-variant-numeric: lining-nums tabular-nums` en todas las cifras, ejes y tablas (textos a la izquierda, números a la derecha con decimales uniformes).
    - Banda superior de 4 KPIs monumentales divididos únicamente por líneas `1px` (sin cajas de tarjeta) con delta frente a referencia y *sparkline* SVG inline.
-3. **Gráficos Interactivos con Trazabilidad Universal:**
-   - Cada capítulo principal combina narrativa breve a la izquierda (5 cols) y visualización viva a la derecha (7 cols), o diseño asimétrico 65/35.
-   - Cada figura muestra cabecera `FIG. 01`..`FIG. 0N` + `Fuente:` en `Geist Mono` y un botón funcional **`Ver tabla de datos ↓`** que despliega debajo la tabla exacta sincronizada con los filtros activos.
-   - Usa SVG nativo reactivo (Matriz de Unidades, *Dumbbell*, *Heatmap* con slider o *Waffle*) y/o **Apache ECharts 5** vía jsDelivr con **fallback SVG automático** si el CDN está bloqueado en Copilot Pages.
+3. **Selección Automática del Catálogo de 8 Visualizaciones Folio + Trazabilidad Universal:**
+   - Inspecciona las columnas de mis datos y selecciona automáticamente las visualizaciones óptimas del catálogo de 8 arquetipos Folio:
+     1) **Composición discreta** → Matriz de Unidades SVG agrupable; 2) **Antes vs. Después / brecha** → Dumbbell SVG (anillo hueco → punto sólido, sin clipping); 3) **Serie temporal + eventos** → Línea temporal con objetivo punteado e hitos clicables; 4) **Matriz 2D / intensidad** → Heatmap con slider de umbral y foco en cruz; 5) **Correlación 2 variables** → Scatter multi-forma (círculo/cuadrado/triángulo/rombo) con regresión OLS real en cliente (pendiente y R²); 6) **Proporción / encuesta** → Waffle 10×10 con trama `<pattern>` + barras divergentes Likert; 7) **Puente de valor / desglose** → Waterfall (cascada con signos `-€` correctos); 8) **Ranking y tendencia** → Tabla editorial con medidores inline, sparklines SVG y `Descargar CSV ↓`.
+   - Cada capítulo combina narrativa breve (5 cols) + visualización viva (7 cols) o Bento 65/35, con pie `FIG. 01`..`FIG. 0N`, `Fuente:` en `Geist Mono` y botón funcional **`Ver tabla de datos ↓`** debajo de cada gráfico.
+   - Usa SVG nativo reactivo (100 % inmune a CSP en Copilot Pages) y, si empleas Apache ECharts 5 vía jsDelivr, envuélvelo obligatoriamente en un **fallback SVG automático** ante bloqueo de CDN u offline.
 4. **Coherencia Matemática y Operativa:**
    - Almacén de estado único `AppState`: todos los filtros, pestañas, buscadores y clics en gráficos aplican *cross-filtering* real y recalculan KPIs, gráficos y fila de totales al instante.
    - Incluye botón **`Descargar CSV ↓`** (UTF-8 con BOM) que exporte exactamente las filas filtradas actualmente.
@@ -219,12 +225,16 @@ Construye un **Dashboard de Narrativa de Datos Interactiva** en un único archiv
 
 ### INGENIERÍA DE VISUALIZACIÓN OBLIGATORIA
 1. **Cero invención y cuadre matemático dinámico:** todos los KPIs, etiquetas y filas de totales deben calcularse en tiempo de ejecución desde el dataset en `AppState` (la suma de la tabla filtrada debe coincidir al decimal con los KPIs).
-2. **Selección de 3 a 4 visualizaciones de nivel publicación** (elige las más adecuadas al dataset entre este catálogo):
-   - **Serie Temporal (Apache ECharts 5):** curva Bézier suave, área degradada sutil, `markLine` de objetivo/presupuesto, `markArea` de banda de tolerancia, `dataZoom` slider interactivo que recalcula los KPIs del rango visible y tooltip HTML tabular.
-   - **Matriz de Unidades SVG (estilo Folio):** 1 cuadrado = 1 registro o unidad fija, con filtros segmentados `0px` que reagrupan y recolorean suavemente los registros.
-   - **Gráfico *Dumbbell* comparativo SVG:** brecha visual limpia entre valor objetivo/anterior y valor real con deltas alineados a la derecha.
-   - **Mapa de Calor (*Heatmap*) SVG con slider de umbral:** permite ajustar `Resaltar ≥ X` con foco en cruz sobre fila y columna y clic para filtrar.
-   - **Tabla Analítica con *Sparklines* y medidores SVG inline:** ordenable por columna, buscable y conectada por *cross-filtering* a los gráficos superiores.
+2. **Mapeo Automático sobre el Catálogo Completo de 8 Visualizaciones Folio:**
+   Analiza las columnas y dimensiones de mi dataset y elige automáticamente las **3 a 6 visualizaciones más adecuadas** de este catálogo (sin redundancias y evitando gráficos de tarta tradicionales):
+   - **1 · Composición discreta → Matriz de Unidades SVG:** 1 cuadrado = 1 registro o unidad fija, con filtros segmentados `0px` que reagrupan y recolorean suavemente los registros.
+   - **2 · Comparativa Antes vs. Después / Brecha → Dumbbell SVG:** anillo hueco (referencia/año anterior) → punto sólido (actual), ordenable en vivo, con deltas alineados a la derecha en columna tabular sin clipping en `viewBox`.
+   - **3 · Evolución Temporal + Hitos → Línea Temporal Interactiva (SVG o ECharts 5):** área degradada sutil, línea de objetivo punteada (`markLine`), `dataZoom` si hay muchos periodos e hitos clicables en el eje X que actualizan una nota editorial contextual.
+   - **4 · Matriz 2D / Intensidad → Mapa de Calor (*Heatmap*) SVG con Slider de Umbral:** permite ajustar `Resaltar celdas ≥ X` con contador `N de M celdas`, foco en cruz sobre fila/columna, leyenda cromática editorial y clic para filtrar.
+   - **5 · Correlación entre 2 Variables → Scatter Multi-Forma + Regresión OLS Real en Cliente (SVG):** formas accesibles distintas por categoría (círculo, cuadrado, triángulo, rombo), chips de filtro, toggle `Mostrar recta OLS` y cálculo dinámico en JavaScript de pendiente y $R^2$ sobre el subconjunto visible.
+   - **6 · Proporción / Encuesta / Sentimiento → Waffle 10×10 + Barras Divergentes Likert (SVG):** cuadrícula 10×10 con relleno sólido, trama diagonal `<pattern>` para estimaciones y contorno, acompañada de barras divergentes ordenables por acuerdo.
+   - **7 · Puente de Valor / Descomposición → Gráfico Waterfall (Cascada SVG o ECharts):** conectores punteados `1px`, selector de escenario y formato exacto de signos negativos (`-€120k`, nunca `€-120k`).
+   - **8 · Ranking Multivariable y Tendencia → Tabla Editorial con Medidores Inline, Sparklines SVG y `Descargar CSV ↓`:** buscador instantáneo, ordenación por columna, barras inline, sparklines de tendencia y descarga UTF-8 con BOM de las filas filtradas.
 3. **Estándar Editorial Folio en cada gráfico:**
    - Cabecera `FIG. 01`..`FIG. 0N` + `Fuente:` en `Geist Mono`.
    - Botón universal **`Ver tabla de datos ↓`** debajo de cada gráfico (despliega tabla accesible y sincronizada).

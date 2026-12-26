@@ -20,16 +20,21 @@ applyTo: "**/*.{html,css,js}"
 - Prohibido insertar emojis Unicode en navegación, botones, titulares o badges de estado.
 - Usa únicamente iconos SVG inline minimalistas estilo Lucide (`viewBox="0 0 24 24"`, `width="15"`, `height="15"`, `fill="none"`, `stroke="currentColor"`, `stroke-width="1.65"`).
 
-## 4. Visualización de Datos, `FIG. XX` y `Ver tabla de datos ↓`
+## 4. Visualización de Datos (Catálogo de 8 Arquetipos Folio), `FIG. XX` y `Ver tabla de datos ↓`
 - Cada visualización principal lleva:
-  1. Etiqueta superior mono (`FIG. 01`, `FIG. 02`…) + título conciso + unidad/periodo.
+  1. Etiqueta superior mono (`FIG. 01`…`FIG. 08`) + título conciso + unidad/periodo.
   2. Pie con **`Fuente:`** y botón desplegable funcional **`Ver tabla de datos ↓`** que revela una tabla accesible con las cifras exactas subyacentes.
-- En **Apache ECharts 5**:
-  - Altura explícita del contenedor (`min-height: 280px`), `grid: { containLabel: true }`, tooltips HTML tabulares con `confine: true` y re-tematización instantánea al cambiar `data-theme`.
-  - Incluye al menos una referencia de negocio (`markLine` de objetivo/umbral o banda de tolerancia) y sincroniza gráficos del mismo eje con `echarts.connect([...])`.
-  - En actualizaciones desde sliders o filtros, reutiliza la instancia con `chart.setOption(opt, { notMerge: false })` en lugar de destruir el canvas.
-  - Incluye siempre un **fallback SVG nativo** si `window.echarts` no está disponible.
-- En **SVG nativo** (matrices de unidades, dumbbells, heatmaps con slider de umbral, sparklines inline en KPIs/tablas): verifica márgenes derechos suficientes en `viewBox` para evitar cualquier recorte de etiquetas.
+- **Reglas obligatorias de implementación por arquetipo (SVG nativo o Apache ECharts 5 + fallback offline):**
+  1. **Matriz de Unidades (`Unit Grid`):** cuadros con esquinas `0px–2px`, filtros animados por atributo y clic que actualiza `AppState` (*cross-filtering*).
+  2. **Dumbbell (Antes vs. Después):** anillo hueco de origen + punto sólido de destino; columna derecha de deltas fijada con `text-anchor="end"` y margen derecho suficiente en `viewBox` (`>= 72px`) para cero recortes; color del delta ligado al signo (`--pos` / `--neg`).
+  3. **Línea Temporal + Hitos:** área degradada sutil (`opacity <= 0.18`), línea objetivo punteada y marcadores clicables en el eje X que actualizan una nota editorial contextual.
+  4. **Mapa de Calor (`Heatmap`):** slider de umbral en vivo que actualiza el conteo exacto de celdas activas (`N de M`), foco en cruz en hover y leyenda cromática explícita.
+  5. **Scatter Multi-Forma + OLS:** 4 formas SVG distintas por categoría (`circle`, `rect`, `polygon` triángulo, `polygon` rombo) y cálculo real en cliente de regresión lineal por mínimos cuadrados (pendiente, intercepto y coeficiente $R^2$) recalculado al filtrar categorías.
+  6. **Waffle 10×10 + Likert Divergente:** usar `<pattern>` SVG diagonal para segmentos estimados o intermedios; barras divergentes centradas en el eje neutro `0` con ordenación por acuerdo.
+  7. **Waterfall (Cascada):** conectores punteados `1px` entre bloques y **validación estricta de signos monetarios**: formatear negativos como `-€120k` o `-120.000 €` (**nunca** `€-120k`), verificando que `Base + Σ(variaciones) === Neto Final`.
+  8. **Tabla Editorial con Medidores Inline y Sparklines:** barras proporcionales inline, sparklines SVG en celdas de tendencia, ordenación por columna y **`Descargar CSV ↓`** en UTF-8 BOM de las filas filtradas.
+- **En Apache ECharts 5 (cuando se use para series densas):**
+  - Altura explícita del contenedor (`min-height: 280px`), `grid: { containLabel: true }`, tooltips HTML tabulares con `confine: true`, `ResizeObserver`, re-tematización instantánea al cambiar cualquiera de los 5 `data-theme`, reutilización con `chart.setOption(opt, { notMerge: false })` y **fallback SVG nativo limpio** si el CDN no responde.
 
 ## 5. Interactividad Real, CSV y Asistente IA
 - Implementa **Cross-Filtering real**: hacer clic en un segmento de gráfico o unidad filtra simultáneamente KPIs, gráficos vinculados y tablas, mostrando un indicador visible con botón `Limpiar filtro`.

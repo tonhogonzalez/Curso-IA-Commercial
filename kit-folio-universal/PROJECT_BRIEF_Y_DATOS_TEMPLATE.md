@@ -47,6 +47,23 @@ Define entre **3 y 5 capítulos** navegables desde el paginador superior y con l
 
 ---
 
+## 3.5 Selector de Visualizaciones por Tipo de Dato (8 Arquetipos Folio)
+
+Marca con `[x]` las visualizaciones que quieres incluir en tu proyecto (o deja todas sin marcar para que el agente elija automáticamente según tus datos del bloque 8). **Todas incluyen pie `FIG. XX`, `Fuente:`, botón `Ver tabla de datos ↓` y compatibilidad 100 % con los 5 temas WCAG 2.2 AA y modo sin conexión/CSP:**
+
+| Selección | Arquetipo Editorial Folio | Tipo de Dato / Pregunta | Columnas que necesita tu CSV / JSON |
+| :-: | :--- | :--- | :--- |
+| `[ ]` | **`FIG. 01` · Matriz de Unidades SVG** | Composición discreta de un universo (cada cuadrado = 1 unidad o bloque fijo). | `id`, `categoria_1` (ej. región), `categoria_2` (ej. estado), `valor` |
+| `[ ]` | **`FIG. 02` · Gráfico Dumbbell SVG** | Comparativa Antes vs. Después o brecha entre Objetivo y Real. | `entidad/area`, `valor_inicial` (o `objetivo`), `valor_actual` |
+| `[ ]` | **`FIG. 03` · Línea Temporal + Hitos Clicables** | Evolución en el tiempo frente a objetivo y explicación de eventos clave. | `periodo/fecha`, `metrica_real`, `objetivo` + lista corta `hitos[]` (`fecha`, `titulo`, `nota`) |
+| `[ ]` | **`FIG. 04` · Mapa de Calor (Heatmap) + Slider** | Distribución 2D o intensidad entre dos dimensiones con umbral dinámico. | `fila` (ej. área), `columna` (ej. trimestre/región), `valor_pct` o `indice` |
+| `[ ]` | **`FIG. 05` · Scatter Multi-Forma + Regresión OLS** | Correlación y tendencia estadística ($R^2$) entre dos variables continuas. | `etiqueta`, `categoria` (máx. 4 para formas accesibles), `variable_x`, `variable_y` |
+| `[ ]` | **`FIG. 06` · Waffle 10×10 + Likert Divergente** | Proporciones exactas, encuestas de satisfacción o grados de acuerdo. | `segmento`, `pct_confirmado`, `pct_estimado` y/o 5 niveles Likert (`muy_desacuerdo`..`muy_acuerdo`) |
+| `[ ]` | **`FIG. 07` · Gráfico Waterfall (Cascada)** | Puente de valor o descomposición de variaciones (Base → +/- factores → Neto). | `paso`, `tipo` (`base`, `positivo`, `negativo`, `total`), `importe` (y opcional `escenario`) |
+| `[ ]` | **`FIG. 08` · Tabla Editorial + Medidores + Sparklines + CSV** | Ranking multivariable, auditoría registro a registro y exportación filtrada. | `id`, `nombre`, `region/categoria`, `valor`, `objetivo`, `estado`, `serie_historica` |
+
+---
+
 ## 4. Banda de KPIs Principales (Máximo 4 Indicadores)
 
 | # | Nombre del KPI (Micro-etiqueta) | Fórmula o fuente de cálculo | Formato exacto | Delta comparativo |
