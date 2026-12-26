@@ -1,0 +1,2250 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="newsprint">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Folio — Plantilla Maestra Editorial Interactiva (9 Visualizaciones · 5 Temas WCAG AA)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.0/dist/echarts.min.js"></script>
+<style>
+/* ==========================================================================
+   FOLIO — PLANTILLA MAESTRA EDITORIAL PRINT-FIRST (100% AGNÓSTICA DE DOMINIO)
+   Cero card soup · Cero sombras · Esquinas 0px–2px · Retícula 12 cols · 1px hairlines
+   5 Temas Editoriales WCAG 2.2 AA intercambiables vía [data-theme]
+   ========================================================================== */
+:root {
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --masthead-h: 44px;
+  --max-w: 1340px;
+  --pad-x: clamp(20px, 3vw, 48px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Tema 1 (Defecto): Newsprint */
+  --paper: #f0eadb;
+  --paper-alt: #e6dec8;
+  --surface: #f7f3e8;
+  --band: #1a1714;
+  --band-ink: #f5f0e3;
+  --band-muted: rgba(245, 240, 227, 0.68);
+  --band-pill-bg: #f5f0e3;
+  --band-pill-ink: #1a1714;
+  --ink: #1a1714;
+  --ink-2: #433d35;
+  --ink-muted: #6e6559;
+  --rule: rgba(26, 23, 20, 0.16);
+  --rule-strong: #1a1714;
+  --accent: #0f6b53;
+  --accent-2: #b45309;
+  --accent-soft: rgba(15, 107, 83, 0.11);
+  --danger: #b91c1c;
+  --danger-soft: rgba(185, 28, 28, 0.10);
+  --warn: #a16207;
+  --warn-soft: rgba(161, 98, 7, 0.11);
+  --c1: #0f6b53;
+  --c2: #1d4ed8;
+  --c3: #b45309;
+  --c4: #b91c1c;
+  --unit-base: #5b544b;
+}
+
+/* Tema 2: Lavender Press */
+[data-theme="lavender"] {
+  --paper: #e8e6ef;
+  --paper-alt: #dcd9e8;
+  --surface: #f2f1f7;
+  --band: #6c50f6;
+  --band-ink: #ffffff;
+  --band-muted: rgba(255, 255, 255, 0.74);
+  --band-pill-bg: #ffffff;
+  --band-pill-ink: #6c50f6;
+  --ink: #171622;
+  --ink-2: #3b3950;
+  --ink-muted: #615e78;
+  --rule: rgba(23, 22, 34, 0.16);
+  --rule-strong: #171622;
+  --accent: #5538e0;
+  --accent-2: #0d7a5f;
+  --accent-soft: rgba(108, 80, 246, 0.12);
+  --danger: #c81e42;
+  --danger-soft: rgba(200, 30, 66, 0.10);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.11);
+  --c1: #5538e0;
+  --c2: #0d7a5f;
+  --c3: #b45309;
+  --c4: #c81e42;
+  --unit-base: #5d5b6a;
+}
+
+/* Tema 3: Night Edition */
+[data-theme="night"] {
+  --paper: #121318;
+  --paper-alt: #191c25;
+  --surface: #1b1e27;
+  --band: #0a0b0f;
+  --band-ink: #f3f1ea;
+  --band-muted: rgba(243, 241, 234, 0.64);
+  --band-pill-bg: #f2b84b;
+  --band-pill-ink: #121318;
+  --ink: #f3f1ea;
+  --ink-2: #c5c2b8;
+  --ink-muted: #8b8880;
+  --rule: rgba(243, 241, 234, 0.14);
+  --rule-strong: rgba(243, 241, 234, 0.78);
+  --accent: #f2b84b;
+  --accent-2: #34d399;
+  --accent-soft: rgba(242, 184, 75, 0.14);
+  --danger: #fb7185;
+  --danger-soft: rgba(251, 113, 133, 0.14);
+  --warn: #f59e0b;
+  --warn-soft: rgba(245, 158, 11, 0.14);
+  --c1: #f2b84b;
+  --c2: #34d399;
+  --c3: #60a5fa;
+  --c4: #fb7185;
+  --unit-base: #6e7285;
+}
+
+/* Tema 4: Swiss Poster */
+[data-theme="swiss"] {
+  --paper: #f3f1ec;
+  --paper-alt: #e7e4dc;
+  --surface: #faf9f6;
+  --band: #d7141a;
+  --band-ink: #ffffff;
+  --band-muted: rgba(255, 255, 255, 0.78);
+  --band-pill-bg: #ffffff;
+  --band-pill-ink: #d7141a;
+  --ink: #111111;
+  --ink-2: #333333;
+  --ink-muted: #626262;
+  --rule: rgba(17, 17, 17, 0.16);
+  --rule-strong: #111111;
+  --accent: #1e4fd6;
+  --accent-2: #d7141a;
+  --accent-soft: rgba(30, 79, 214, 0.10);
+  --danger: #d7141a;
+  --danger-soft: rgba(215, 20, 26, 0.10);
+  --warn: #b45309;
+  --warn-soft: rgba(180, 83, 9, 0.11);
+  --c1: #1e4fd6;
+  --c2: #d7141a;
+  --c3: #0f766e;
+  --c4: #b45309;
+  --unit-base: #4c4c4c;
+}
+
+/* Tema 5: Forest & Ochre */
+[data-theme="forest"] {
+  --paper: #eae6d6;
+  --paper-alt: #dfd9c4;
+  --surface: #f4f1e6;
+  --band: #24432e;
+  --band-ink: #f4f1e6;
+  --band-muted: rgba(244, 241, 230, 0.72);
+  --band-pill-bg: #f4f1e6;
+  --band-pill-ink: #24432e;
+  --ink: #18251c;
+  --ink-2: #36473b;
+  --ink-muted: #5d6e61;
+  --rule: rgba(24, 37, 28, 0.17);
+  --rule-strong: #18251c;
+  --accent: #24432e;
+  --accent-2: #b8761c;
+  --accent-soft: rgba(36, 67, 46, 0.12);
+  --danger: #a82820;
+  --danger-soft: rgba(168, 40, 32, 0.11);
+  --warn: #b8761c;
+  --warn-soft: rgba(184, 118, 28, 0.12);
+  --c1: #24432e;
+  --c2: #b8761c;
+  --c3: #2a6382;
+  --c4: #a82820;
+  --unit-base: #59695e;
+}
+
+body.density-compact .spread { padding-top: 38px; padding-bottom: 44px; }
+body.density-compact table.ed-table td { padding: 7px 8px; }
+
+/* ==========================================================================
+   BASE & TIPOGRAFÍA EDITORIAL
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--masthead-h) + 12px); }
+body {
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  line-height: 1.52;
+  color: var(--ink);
+  background: var(--paper);
+  font-variant-numeric: lining-nums tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+button, input, select, textarea { font-family: inherit; color: inherit; }
+button { background: none; border: none; cursor: pointer; }
+button:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.mono { font-family: var(--font-mono); font-variant-numeric: lining-nums tabular-nums; }
+.c-accent { color: var(--accent); }
+.c-accent2 { color: var(--accent-2); }
+.c-danger { color: var(--danger); }
+.c-warn { color: var(--warn); }
+.c-muted { color: var(--ink-muted); }
+
+/* ==========================================================================
+   MASTHEAD FIJO EDITORIAL (44px)
+   ========================================================================== */
+.masthead {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: var(--masthead-h);
+  background: var(--band);
+  color: var(--band-ink);
+  z-index: 60;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  padding: 0 var(--pad-x);
+  gap: 14px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.14);
+}
+.mh-left { display: flex; align-items: center; gap: 12px; min-width: 0; overflow: hidden; }
+.mh-folio { font-family: var(--font-mono); font-size: 11px; color: var(--band-muted); white-space: nowrap; flex-shrink: 0; }
+.mh-section-name { font-size: 12px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.mh-ticker { display: flex; align-items: center; gap: 11px; padding-left: 12px; border-left: 1px solid rgba(255, 255, 255, 0.22); overflow: hidden; }
+.mh-tick { font-family: var(--font-mono); font-size: 10.5px; color: var(--band-muted); white-space: nowrap; }
+.mh-tick strong { color: var(--band-ink); font-weight: 600; }
+
+.mh-center { display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+.mh-brand { font-size: 12.5px; display: flex; align-items: center; gap: 7px; }
+.mh-brand strong { font-weight: 700; }
+.mh-brand span { color: var(--band-muted); }
+.mh-pager { display: flex; align-items: center; gap: 3px; font-family: var(--font-mono); font-size: 11px; }
+.mh-pager-lbl { color: var(--band-muted); margin-right: 4px; font-family: var(--font-sans); font-size: 11px; }
+.pg-btn { width: 22px; height: 22px; border-radius: 50%; display: inline-grid; place-items: center; font-family: var(--font-mono); font-size: 10.5px; color: var(--band-muted); transition: background 140ms ease, color 140ms ease; }
+.pg-btn:hover { color: var(--band-ink); background: rgba(255, 255, 255, 0.14); }
+.pg-btn.active { background: var(--band-pill-bg); color: var(--band-pill-ink); font-weight: 700; }
+
+.mh-right { display: flex; align-items: center; justify-content: flex-end; gap: 8px; }
+.mh-btn { height: 28px; padding: 0 10px; border: 1px solid rgba(255, 255, 255, 0.30); border-radius: 2px; font-size: 11.5px; font-weight: 500; color: var(--band-ink); display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; transition: background 140ms ease; }
+.mh-btn:hover { background: rgba(255, 255, 255, 0.14); }
+.mh-btn.solid { background: var(--band-pill-bg); color: var(--band-pill-ink); border-color: var(--band-pill-bg); font-weight: 600; }
+.mh-badge { font-family: var(--font-mono); font-size: 10px; padding: 0 4px; border: 1px solid currentColor; border-radius: 1px; }
+
+/* ==========================================================================
+   LIENZO EDITORIAL & RETÍCULA 12 COLUMNAS
+   ========================================================================== */
+.folio-doc { padding-top: var(--masthead-h); min-height: 100vh; }
+.spread { max-width: var(--max-w); margin: 0 auto; padding: 52px var(--pad-x) 60px; border-bottom: 1px solid var(--rule); position: relative; }
+.spread:last-of-type { border-bottom: none; padding-bottom: 88px; }
+.spread.ai-flash { animation: spFlash 1.3s var(--ease); }
+@keyframes spFlash { 0% { background: var(--accent-soft); } 100% { background: transparent; } }
+
+.kicker-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+.kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; color: var(--ink-muted); text-transform: uppercase; }
+.hero-h1 { font-size: clamp(36px, 4.6vw, 66px); font-weight: 500; letter-spacing: -0.038em; line-height: 1.03; color: var(--ink); }
+.hero-lead { font-size: 15.5px; line-height: 1.58; color: var(--ink-2); }
+.spread-h2 { font-size: clamp(24px, 2.6vw, 36px); font-weight: 500; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 8px; }
+.spread-lead { font-size: 14.5px; line-height: 1.56; color: var(--ink-2); max-width: 74ch; margin-bottom: 24px; }
+.col-h3 { font-size: 17px; font-weight: 600; letter-spacing: -0.02em; margin-bottom: 4px; }
+.col-sub { font-size: 12.5px; color: var(--ink-muted); line-height: 1.48; margin-bottom: 14px; }
+
+.grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 36px; align-items: start; }
+.col-4 { grid-column: span 4; min-width: 0; }
+.col-5 { grid-column: span 5; min-width: 0; }
+.col-6 { grid-column: span 6; min-width: 0; }
+.col-7 { grid-column: span 7; min-width: 0; }
+.col-8 { grid-column: span 8; min-width: 0; }
+.col-rule-left { border-left: 1px solid var(--rule); padding-left: 32px; }
+.hairline { border: none; border-top: 1px solid var(--rule); margin: 20px 0; }
+
+/* Controles afilados 0px–2px */
+.seg-group { display: inline-flex; border: 1px solid var(--rule-strong); border-radius: 1px; overflow: hidden; flex-wrap: wrap; }
+.seg-btn { padding: 5px 11px; font-size: 11.5px; font-weight: 500; color: var(--ink); border-right: 1px solid var(--rule-strong); background: transparent; transition: background 140ms ease, color 140ms ease; white-space: nowrap; }
+.seg-btn:last-child { border-right: none; }
+.seg-btn:hover { background: var(--paper-alt); }
+.seg-btn.active { background: var(--ink); color: var(--paper); }
+
+.ed-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 6.5px 12px; font-size: 12px; font-weight: 500; border: 1px solid var(--rule-strong); border-radius: 1px; background: transparent; color: var(--ink); white-space: nowrap; transition: background 140ms ease, color 140ms ease; }
+.ed-btn:hover { background: var(--ink); color: var(--paper); }
+.ed-btn-sm { padding: 4.5px 10px; font-size: 11.5px; }
+.ed-btn-xs { padding: 3.5px 8px; font-size: 11px; }
+.ed-btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 600; }
+.ed-btn-primary:hover { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+.ed-btn-accent { background: var(--accent); color: #ffffff; border-color: var(--accent); font-weight: 600; }
+[data-theme="night"] .ed-btn-accent { color: #121318; }
+.ed-btn-danger { border-color: var(--danger); color: var(--danger); }
+.ed-btn-danger:hover { background: var(--danger); color: #ffffff; }
+
+.tag { display: inline-flex; align-items: center; gap: 4px; padding: 2px 7px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; border: 1px solid var(--rule); border-radius: 1px; white-space: nowrap; }
+.tag-accent { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+.tag-warn { border-color: var(--warn); color: var(--warn); background: var(--warn-soft); }
+.tag-danger { border-color: var(--danger); color: var(--danger); background: var(--danger-soft); }
+
+.ed-input, .ed-select { padding: 7px 10px; border: 1px solid var(--rule-strong); border-radius: 1px; background: var(--surface); color: var(--ink); font-size: 12.5px; }
+.ed-input:focus, .ed-select:focus { outline: none; border-color: var(--accent); }
+
+/* Sliders y Switches */
+.slider-block { margin-bottom: 13px; }
+.slider-head { display: flex; justify-content: space-between; align-items: center; font-size: 12px; margin-bottom: 5px; }
+input[type="range"].ed-range { -webkit-appearance: none; appearance: none; width: 100%; height: 3px; background: var(--rule-strong); outline: none; }
+input[type="range"].ed-range::-webkit-slider-thumb { -webkit-appearance: none; width: 13px; height: 13px; border-radius: 1px; background: var(--accent); border: 1.5px solid var(--paper); cursor: pointer; }
+.ed-switch { width: 36px; height: 18px; border: 1.5px solid var(--rule-strong); border-radius: 1px; position: relative; background: transparent; flex-shrink: 0; transition: background 160ms ease; }
+.ed-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; background: var(--ink); transition: transform 160ms var(--ease); }
+.ed-switch.on { background: var(--accent); border-color: var(--accent); }
+.ed-switch.on::after { transform: translateX(18px); background: #ffffff; }
+[data-theme="night"] .ed-switch.on::after { background: #121318; }
+
+/* Bandas KPI gigantes sin cajas */
+.kpi-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1.5px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin-top: 38px; }
+.kpi-cell { padding: 20px 20px 22px 0; border-right: 1px solid var(--rule); min-width: 0; }
+.kpi-cell:not(:first-child) { padding-left: 22px; }
+.kpi-cell:last-child { border-right: none; padding-right: 0; }
+.kpi-giant { font-size: clamp(30px, 3vw, 46px); font-weight: 400; letter-spacing: -0.035em; line-height: 1.08; margin-bottom: 6px; }
+.kpi-desc { font-size: 12px; color: var(--ink-muted); line-height: 1.42; max-width: 24ch; }
+.kpi-delta { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; margin-top: 7px; display: inline-block; }
+
+.metrics-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--rule-strong); border-bottom: 1px solid var(--rule); margin-top: 14px; }
+.m4-cell { padding: 11px 12px 11px 0; border-right: 1px solid var(--rule); min-width: 0; }
+.m4-cell:not(:first-child) { padding-left: 14px; }
+.m4-cell:last-child { border-right: none; padding-right: 0; }
+.m4-label { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); margin-bottom: 3px; }
+.m4-val { font-family: var(--font-mono); font-size: 16.5px; font-weight: 600; }
+
+/* Gráficos, Pies FIG. XX y Tablas Desplegables */
+.chart-echart { width: 100%; height: 310px; }
+.svg-stage { width: 100%; overflow: hidden; }
+.svg-stage svg { width: 100%; height: auto; display: block; }
+.editorial-note { margin-top: 12px; padding: 11px 14px; border-left: 3px solid var(--accent); background: var(--surface); font-size: 12.5px; color: var(--ink-2); line-height: 1.5; }
+.editorial-note strong { color: var(--ink); }
+
+.fig-foot { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--rule); }
+.fig-id { font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; color: var(--ink-muted); text-transform: uppercase; margin-bottom: 3px; }
+.fig-caption { font-size: 12px; color: var(--ink-2); line-height: 1.45; margin-bottom: 4px; }
+.fig-source { font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-muted); margin-bottom: 10px; }
+.data-drawer { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--rule); overflow-x: auto; }
+.data-drawer.open { display: block; }
+
+.table-scroll { width: 100%; overflow-x: auto; }
+table.ed-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+table.ed-table th { text-align: left; padding: 8px 10px; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--ink-muted); border-top: 1.5px solid var(--rule-strong); border-bottom: 1px solid var(--rule-strong); white-space: nowrap; }
+table.ed-table th.sortable { cursor: pointer; user-select: none; }
+table.ed-table th.sortable:hover { color: var(--ink); }
+table.ed-table th.r, table.ed-table td.r { text-align: right; }
+table.ed-table td { padding: 9.5px 10px; border-bottom: 1px solid var(--rule); vertical-align: middle; white-space: nowrap; }
+table.ed-table tbody tr:hover { background: var(--paper-alt); }
+table.ed-table tbody tr.clickable { cursor: pointer; }
+
+.inline-meter { display: inline-flex; align-items: center; gap: 7px; justify-content: flex-end; }
+.meter-track { width: 54px; height: 5px; background: var(--rule); }
+.meter-fill { height: 100%; background: var(--accent); }
+
+.rules-ledger { margin-top: 26px; border-top: 1.5px solid var(--rule-strong); }
+.rule-row { display: grid; grid-template-columns: 2fr 1.1fr 1.2fr 1fr auto; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.rule-row.off { opacity: 0.55; }
+
+.unit-sq { cursor: pointer; transition: opacity 180ms ease; }
+.unit-sq:hover { stroke: var(--ink); stroke-width: 1.4; }
+.hm-cell { cursor: pointer; transition: opacity 140ms ease; }
+.hm-cell.dim { opacity: 0.2; }
+
+/* Drawers, Tooltip & Toast */
+.drawer-mask { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.36); z-index: 90; display: none; justify-content: flex-end; }
+.drawer-mask.open { display: flex; }
+.ed-drawer { width: 410px; max-width: 94vw; height: 100vh; background: var(--paper); color: var(--ink); border-left: 1.5px solid var(--rule-strong); display: flex; flex-direction: column; overflow: hidden; }
+.drawer-head { height: var(--masthead-h); padding: 0 18px; border-bottom: 1px solid var(--rule-strong); display: flex; align-items: center; justify-content: space-between; background: var(--surface); flex-shrink: 0; }
+.drawer-body { flex: 1; overflow-y: auto; padding: 18px; }
+.drawer-foot { padding: 14px 18px; border-top: 1px solid var(--rule); background: var(--surface); flex-shrink: 0; }
+
+.theme-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 18px; }
+.theme-item { width: 100%; display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border: 1px solid var(--rule); background: var(--surface); text-align: left; }
+.theme-item.active { border: 1.5px solid var(--accent); background: var(--accent-soft); }
+.swatches { display: flex; gap: 3px; }
+.sw { width: 14px; height: 14px; border: 1px solid rgba(0, 0, 0, 0.22); }
+.kv-row { display: flex; justify-content: space-between; align-items: center; font-size: 12px; padding: 4px 0; }
+
+.ai-live-box { padding: 12px 14px; border: 1px solid var(--rule-strong); border-left: 3px solid var(--accent); background: var(--surface); margin-bottom: 14px; }
+.ai-feed { display: flex; flex-direction: column; gap: 11px; }
+.ai-msg { display: flex; flex-direction: column; gap: 4px; }
+.ai-msg.user { align-items: flex-end; }
+.ai-bubble { padding: 10px 12px; border: 1px solid var(--rule); background: var(--surface); font-size: 12.5px; line-height: 1.5; max-width: 96%; }
+.ai-msg.user .ai-bubble { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ai-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+
+.floating-tip { position: fixed; pointer-events: none; z-index: 120; background: var(--band); color: var(--band-ink); padding: 8px 11px; border: 1px solid var(--rule-strong); font-family: var(--font-mono); font-size: 11px; line-height: 1.45; display: none; max-width: 260px; }
+.toast-bar { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); z-index: 130; display: flex; flex-direction: column; gap: 6px; pointer-events: none; }
+.toast-item { background: var(--band); color: var(--band-ink); border: 1px solid var(--rule-strong); padding: 9px 14px; font-family: var(--font-mono); font-size: 11.5px; }
+
+/* Responsive */
+@media (max-width: 1460px) { .mh-tick:nth-child(3) { display: none; } }
+@media (max-width: 1320px) { .mh-ticker { display: none; } }
+@media (max-width: 1060px) {
+  .grid-12 { grid-template-columns: 1fr; gap: 26px 0; }
+  .col-4, .col-5, .col-6, .col-7, .col-8 { grid-column: span 1; }
+  .col-rule-left { border-left: none; padding-left: 0; border-top: 1px solid var(--rule); padding-top: 24px; }
+  .kpi-strip, .metrics-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi-cell, .m4-cell { border-bottom: 1px solid var(--rule); padding: 14px 12px !important; }
+  .rule-row { grid-template-columns: 1fr 1fr; gap: 8px; }
+}
+@media (max-width: 760px) {
+  .masthead { grid-template-columns: 1fr auto; }
+  .mh-center { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- ======================= MASTHEAD FIJO EDITORIAL ======================= -->
+<header class="masthead" role="banner">
+  <div class="mh-left">
+    <span class="mh-folio" id="mhFolio">001</span>
+    <span class="mh-section-name" id="mhSecTitle">Resumen Ejecutivo</span>
+    <div class="mh-ticker" aria-label="Indicadores clave">
+      <span class="mh-tick">Facturación <strong id="mhTickRev">€4,80M</strong></span>
+      <span class="mh-tick">Margen <strong id="mhTickMgn">18,4%</strong></span>
+      <span class="mh-tick">SLA <strong id="mhTickSla">94,2%</strong></span>
+    </div>
+  </div>
+
+  <div class="mh-center">
+    <div class="mh-brand"><strong>folio</strong><span>|</span><span>Plantilla Maestra</span></div>
+    <nav class="mh-pager" id="mhPager" aria-label="Navegación de capítulos">
+      <span class="mh-pager-lbl">Sección</span>
+      <button class="pg-btn active" data-sec="1" title="01 Resumen y Composición">01</button>
+      <button class="pg-btn" data-sec="2" title="02 Temporal y Comparativa">02</button>
+      <button class="pg-btn" data-sec="3" title="03 Simulador Multivariable">03</button>
+      <button class="pg-btn" data-sec="4" title="04 Heatmap y Correlación OLS">04</button>
+      <button class="pg-btn" data-sec="5" title="05 Encuestas y Proporción">05</button>
+      <button class="pg-btn" data-sec="6" title="06 Puente de Valor / Stress">06</button>
+      <button class="pg-btn" data-sec="7" title="07 Índice y Aprobaciones">07</button>
+    </nav>
+  </div>
+
+  <div class="mh-right">
+    <button class="mh-btn" id="btnOpenThemes" title="Cambiar tema editorial (Tecla T)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v18"/></svg>
+      <span>Temas</span>
+    </button>
+    <button class="mh-btn solid" id="btnOpenAi" title="Abrir Folio AI Copilot (Tecla A)">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M12 3l1.9 5.8L20 10.5l-5.1 3.6L16.5 20 12 16.5 7.5 20l1.6-5.9L4 10.5l6.1-1.7z"/></svg>
+      <span>AI Copilot</span>
+      <span class="mh-badge" id="mhPendingBadge">2</span>
+    </button>
+  </div>
+</header>
+
+<div class="folio-doc">
+
+  <!-- ======================================================================
+       CAPÍTULO 01 — RESUMEN EJECUTIVO Y COMPOSICIÓN (FIG. 01)
+       ====================================================================== -->
+  <section class="spread" id="sec-1" data-sec="1" data-folio="001" data-title="Resumen Ejecutivo">
+    <div class="kicker-row">
+      <div class="kicker">01 — Resumen Ejecutivo y Composición · Informe Consolidado Q1</div>
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <span class="tag tag-accent" id="s1FilterTag">Cartera Global · 4 Regiones</span>
+        <button class="ed-btn ed-btn-xs" id="btnClearRegionFilter" style="display:none;">Limpiar filtro</button>
+      </div>
+    </div>
+
+    <div class="grid-12">
+      <div class="col-5">
+        <h1 class="hero-h1">Desempeño corporativo y simulación en tiempo real.</h1>
+        <hr class="hairline">
+        <p class="hero-lead">
+          Esta plantilla maestra reúne el estándar editorial <strong>Folio</strong>: diseño tipográfico limpio sin tarjetas decorativas, <strong>5 temas de alto contraste</strong>, <strong>9 visualizaciones interactivas</strong> para distintos tipos de datos y un asistente contextual capaz de filtrar cifras y simular escenarios sobre el propio informe.
+        </p>
+        <p style="font-size:13.5px;color:var(--ink-muted);margin-top:12px;">
+          Explora los 60 bloques de €80k a la derecha, haz clic en cualquier cuadrado para filtrar el informe por región o pulsa <strong class="mono">J / K</strong> para recorrer los 7 capítulos como una presentación ejecutiva.
+        </p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;">
+          <button class="ed-btn ed-btn-primary" id="btnHeroGoSim">Abrir Simulador (Cap. 03) →</button>
+          <button class="ed-btn" id="btnHeroOpenAi">Preguntar a AI Copilot</button>
+        </div>
+      </div>
+
+      <div class="col-7">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <span style="font-size:12.5px;font-weight:600;">Matriz de unidades de facturación (1 cuadrado = €80k)</span>
+          <div class="seg-group" id="unitGroupSeg">
+            <button class="seg-btn active" data-ug="all">Todas</button>
+            <button class="seg-btn" data-ug="region">Región</button>
+            <button class="seg-btn" data-ug="status">Estado</button>
+          </div>
+        </div>
+        <div class="svg-stage" id="fig01Svg"></div>
+        <div class="fig-foot">
+          <div class="fig-id">FIG. 01 · Composición Discreta</div>
+          <div class="fig-caption" id="fig01Cap">Matriz de 60 unidades de €80k (€4,80M consolidados en 4 regiones). Agrupa arriba por región o estado, o haz clic en un bloque para filtrar el informe.</div>
+          <div class="fig-source">Fuente: ERP Consolidado Q1 · Dirección General, n = 60 unidades</div>
+          <button class="ed-btn ed-btn-sm" data-tbl-toggle="tbl01">Ver tabla de datos ↓</button>
+          <div class="data-drawer" id="tbl01">
+            <table class="ed-table">
+              <thead><tr><th>Región</th><th class="r">Unidades</th><th class="r">Facturación Q1</th><th class="r">Margen %</th><th class="r">Cumplimiento SLA</th></tr></thead>
+              <tbody id="tbl01Body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi-cell">
+        <div class="kpi-giant mono" id="kpiRev">€4,80M</div>
+        <div class="kpi-desc" id="kpiRevDesc">facturación consolidada Q1 (60 bloques de €80k)</div>
+        <span class="kpi-delta c-accent" id="kpiRevDelta">↑ +11,6% interanual</span>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-giant mono" id="kpiMargin">18,4%</div>
+        <div class="kpi-desc">margen operativo neto sobre ingresos totales</div>
+        <span class="kpi-delta c-accent">↑ +1,6 pp vs presupuesto</span>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-giant mono" id="kpiSla">94,2%</div>
+        <div class="kpi-desc">cumplimiento SLA de entregas en plazo comprometido</div>
+        <span class="kpi-delta c-accent2">Objetivo comité: 92,0%</span>
+      </div>
+      <div class="kpi-cell">
+        <div class="kpi-giant mono" id="kpiMaturity">82,6</div>
+        <div class="kpi-desc">índice consolidado de madurez operativa (escala 0–100)</div>
+        <span class="kpi-delta c-accent">↑ +11,4 pts desde 2024</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       CAPÍTULO 02 — EVOLUCIÓN TEMPORAL, HITOS Y COMPARATIVA (FIG. 02 + 03)
+       ====================================================================== -->
+  <section class="spread" id="sec-2" data-sec="2" data-folio="002" data-title="Temporal y Comparativa">
+    <div class="kicker-row">
+      <div class="kicker">02 — Evolución Histórica y Brechas de Desempeño</div>
+      <span class="tag">Series 2021–2026 · 6 Áreas</span>
+    </div>
+    <h2 class="spread-h2">De la consolidación de datos a la aceleración operativa.</h2>
+    <p class="spread-lead">
+      El avance acumulado en cinco años no ha sido homogéneo: mientras cinco áreas consolidan ganancias de doble dígito entre 2024 y 2026, <strong>Cadena Suministro</strong> refleja tensión logística que requiere atención prioritaria.
+    </p>
+
+    <div class="grid-12">
+      <!-- FIG. 02: ECharts Timeline + 4 Clickable Milestones -->
+      <div class="col-7">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <div class="col-h3">Trayectoria 2021–2026 e Hitos Estratégicos</div>
+            <div class="col-sub" style="margin-bottom:0;">Selecciona un indicador y pulsa los hitos inferiores para consultar su efecto.</div>
+          </div>
+          <div class="seg-group" id="tlMetricSeg">
+            <button class="seg-btn active" data-tlm="adopcion">Adopción %</button>
+            <button class="seg-btn" data-tlm="eficiencia">Eficiencia</button>
+            <button class="seg-btn" data-tlm="retencion">Retención</button>
+          </div>
+        </div>
+
+        <div class="chart-echart" id="chartFig02"></div>
+
+        <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px;" id="tlMilestoneBtns"></div>
+        <div class="editorial-note" id="tlMilestoneCard"></div>
+
+        <div class="fig-foot">
+          <div class="fig-id">FIG. 02 · Serie Temporal con Hitos</div>
+          <div class="fig-caption">Evolución anual frente a la línea punteada de objetivo corporativo (Apache ECharts 5 con respaldo SVG automático).</div>
+          <div class="fig-source">Fuente: Cuadro de Mando Histórico Corporativo (2021–2026)</div>
+          <button class="ed-btn ed-btn-sm" data-tbl-toggle="tbl02">Ver tabla de datos ↓</button>
+          <div class="data-drawer" id="tbl02">
+            <table class="ed-table">
+              <thead><tr><th>Año</th><th class="r">Adopción %</th><th class="r">Eficiencia (pts)</th><th class="r">Retención %</th><th>Hito Estratégico</th></tr></thead>
+              <tbody id="tbl02Body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIG. 03: Native SVG Dumbbell 2024 -> 2026 -->
+      <div class="col-5 col-rule-left">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <div class="col-h3">Dumbbell: Madurez 2024 → 2026</div>
+            <div class="col-sub" style="margin-bottom:0;">Anillo hueco = 2024; punto sólido = 2026.</div>
+          </div>
+          <div class="seg-group" id="dbSortSeg">
+            <button class="seg-btn active" data-dbs="y26">Por 2026</button>
+            <button class="seg-btn" data-dbs="delta">Variación</button>
+            <button class="seg-btn" data-dbs="y24">Por 2024</button>
+          </div>
+        </div>
+
+        <div class="svg-stage" id="fig03Svg"></div>
+
+        <div class="editorial-note">
+          <strong>Lectura ejecutiva:</strong> <strong>Comercial (+24 pp)</strong> y <strong>Operaciones (+22 pp)</strong> lideran el salto bienal tras estandarizar cuadros de mando. El retroceso de <strong>Cadena Suministro (-6 pp)</strong> concentra el 62 % de las incidencias SLA.
+        </div>
+
+        <div class="fig-foot">
+          <div class="fig-id">FIG. 03 · Comparativa Antes vs. Después</div>
+          <div class="fig-caption">Diferencial neto en puntos de madurez entre auditoría base 2024 y cierre actual 2026.</div>
+          <div class="fig-source">Fuente: Auditoría Operativa Interna (n = 6 áreas)</div>
+          <button class="ed-btn ed-btn-sm" data-tbl-toggle="tbl03">Ver tabla de datos ↓</button>
+          <div class="data-drawer" id="tbl03">
+            <table class="ed-table">
+              <thead><tr><th>Área</th><th class="r">2024</th><th class="r">2026</th><th class="r">Variación</th></tr></thead>
+              <tbody id="tbl03Body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       CAPÍTULO 03 — SIMULADOR MULTIVARIABLE Y CORREDOR (FIG. 04)
+       ====================================================================== -->
+  <section class="spread" id="sec-3" data-sec="3" data-folio="003" data-title="Simulador Multivariable">
+    <div class="kicker-row">
+      <div class="kicker">03 — Simulador Multivariable · Corredor de Escenarios P10–P50–P90</div>
+      <div class="seg-group" id="simPresetSeg">
+        <button class="seg-btn" data-sp="conservador">Conservador</button>
+        <button class="seg-btn active" data-sp="base">Base</button>
+        <button class="seg-btn" data-sp="crecimiento">Crecimiento</button>
+      </div>
+    </div>
+    <h2 class="spread-h2">Proyección a 12 meses bajo incertidumbre controlada.</h2>
+    <p class="spread-lead">
+      Ajusta las <strong>6 palancas operativas</strong> para recalcular en tiempo real la banda de confianza P10–P90, el EBITDA esperado y la probabilidad de alcanzar la meta anual. Activa o pausa las reglas automáticas inferiores para medir su impacto en el margen.
+    </p>
+
+    <div class="grid-12">
+      <div class="col-4">
+        <div class="col-h3">6 Variables de Control</div>
+        <div class="col-sub">Desliza para simular cambios de demanda, margen y volatilidad.</div>
+        <div id="simSlidersHost"></div>
+        <button class="ed-btn" id="btnSimReseed" style="width:100%;margin-top:6px;">Re-simular trayectoria estocástica</button>
+      </div>
+
+      <div class="col-8 col-rule-left">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+          <strong style="font-size:13.5px;">Corredor de Ingresos Acumulados 12M (P10 · P50 · P90)</strong>
+          <span class="tag tag-accent" id="simStatusTag">En Corredor Objetivo</span>
+        </div>
+        <div class="chart-echart" id="chartFig04"></div>
+
+        <div class="metrics-4">
+          <div class="m4-cell"><div class="m4-label">Ingresos 12M (P50)</div><div class="m4-val c-accent" id="simMetRev">€0</div></div>
+          <div class="m4-cell"><div class="m4-label">EBITDA Esperado</div><div class="m4-val" id="simMetEbitda">€0</div></div>
+          <div class="m4-cell"><div class="m4-label">Suelo Riesgo (P10)</div><div class="m4-val c-warn" id="simMetP10">€0</div></div>
+          <div class="m4-cell"><div class="m4-label">Prob. Cumplir Meta</div><div class="m4-val c-accent" id="simMetProb">0%</div></div>
+        </div>
+
+        <div class="fig-foot">
+          <div class="fig-id">FIG. 04 · Simulador Multivariable (Fan Chart)</div>
+          <div class="fig-caption">Proyección mensual con bandas de probabilidad P10–P90, techo objetivo y suelo de alerta temprana (Apache ECharts 5 + respaldo SVG).</div>
+          <div class="fig-source">Fuente: Motor de Planificación Estratégica · Horizonte 12 meses</div>
+          <button class="ed-btn ed-btn-sm" data-tbl-toggle="tbl04">Ver tabla de datos ↓</button>
+          <div class="data-drawer" id="tbl04">
+            <table class="ed-table">
+              <thead><tr><th>Mes</th><th class="r">Banda P10 (€k)</th><th class="r">Esperado P50 (€k)</th><th class="r">Banda P90 (€k)</th><th class="r">Meta (€k)</th></tr></thead>
+              <tbody id="tbl04Body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reglas Automáticas con Interruptores ON/OFF -->
+    <div class="rules-ledger">
+      <div style="display:flex;justify-content:space-between;align-items:center;padding:14px 0 8px;">
+        <span class="kicker">Reglas Automáticas de Gobernanza (afectan al EBITDA proyectado)</span>
+        <span class="mono c-accent" style="font-size:11.5px;" id="simRulesActiveLbl">3 de 4 reglas activas</span>
+      </div>
+      <div id="simRulesHost"></div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       CAPÍTULO 04 — MAPA DE CALOR 2D Y CORRELACIÓN OLS (FIG. 05 + 06)
+       ====================================================================== -->
+  <section class="spread" id="sec-4" data-sec="4" data-folio="004" data-title="Heatmap y Correlación">
+    <div class="kicker-row">
+      <div class="kicker">04 — Diagnóstico de Intensidad 2D y Evidencia Estadística (OLS)</div>
+      <span class="tag">30 Celdas · Regresión en Cliente</span>
+    </div>
+    <h2 class="spread-h2">Dónde se concentran las brechas y qué palanca explica la mejora.</h2>
+    <p class="spread-lead">
+      Cruzar áreas por trimestre desvela los puntos exactos por debajo del umbral operativo, mientras la dispersión multi-forma confirma con regresión OLS real que la inversión en capacitación explica más del 90 % de la ganancia productiva.
+    </p>
+
+    <div class="grid-12">
+      <!-- FIG. 05: Heatmap 5x6 -->
+      <div class="col-6">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+          <div>
+            <div class="col-h3">Mapa de Calor: Cumplimiento 5 × 6</div>
+            <div class="col-sub" style="margin-bottom:0;">Pasa el cursor para foco en cruz (fila + columna).</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <label class="mono" style="font-size:11px;display:inline-flex;align-items:center;gap:6px;">
+              <span>≥ <strong class="c-accent" id="hmThreshVal">70%</strong></span>
+              <input type="range" class="ed-range" id="hmSlider" min="30" max="95" step="5" value="70" style="width:100px;">
+            </label>
+            <span class="tag" id="hmMatchBadge">0 de 30</span>
+          </div>
+        </div>
+
+        <div class="svg-stage" id="fig05Svg"></div>
+
+        <div class="fig-foot">
+          <div class="fig-id">FIG. 05 · Matriz 2D de Intensidad</div>
+          <div class="fig-caption">Evolución trimestral de cumplimiento (%) por área corporativa (T3 2024 – T4 2025).</div>
+          <div class="fig-source">Fuente: Seguimiento Operativo Trimestral (30 celdas)</div>
+          <button class="ed-btn ed-btn-sm" data-tbl-toggle="tbl05">Ver tabla de datos ↓</button>
+          <div class="data-drawer" id="tbl05">
+            <table class="ed-table">
+              <thead><tr><th>Área</th><th class="r">T3 24</th><th class="r">T4 24</th><th class="r">T1 25</th><th class="r">T2 25</th><th class="r">T3 25</th><th class="r">T4 25</th></tr></thead>
+              <tbody id="tbl05Body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- FIG. 06: Scatter Multi-Forma + Real OLS -->
+      <div class="col-6 col-rule-left">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+          <div>
+            <div class="col-h3">Correlación: Capacitación vs. Productividad</div>
+            <div class="col-sub" style="margin-bottom:0;">4 formas accesibles (● ■ ▲ ◆) y cálculo OLS en vivo.</div>
+          </div>
+          <label class="mono" style="font-size:11px;display:inline-flex;align-items:center;gap:5px;cursor:pointer;">
+            <input type="checkbox" id="scOlsToggle" checked>
+            <span>Mostrar recta OLS</span>
+          </label>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+          <div id="scCatFilters" style="display:flex;gap:5px;flex-wrap:wrap;"></div>
+          <span class="mono c-accent" style="font-size:11px;font-weight:600;" id="scOlsReadout">Calculando OLS...</span>
+        </div>
+
+        <div class="svg-stage" id="fig06Svg"></div>
+
+        <div class="fig-foot">
+          <div class="fig-id">FIG. 06 · Dispersión Multi-Forma y Regresión OLS</div>
+          <div class="fig-caption">Relación empírica entre horas anuales de formación por equipo (X) y mejora productiva verificada (Y).</div>
+          <div class="fig-source">Fuente: Estudio Interno de Productividad (n = 20 equipos)</div>
+          <button class="ed-btn ed-btn-sm" data-tbl-toggle="tbl06">Ver tabla de datos ↓</button>
+          <div class="data-drawer" id="tbl06">
+            <table class="ed-table">
+              <thead><tr><th>Equipo</th><th>Área</th><th class="r">Horas (X)</th><th class="r">Mejora % (Y)</th></tr></thead>
+              <tbody id="tbl06Body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       CAPÍTULO 05 — PROPORCIÓN, ENCUESTAS Y SENTIMIENTO (FIG. 07)
+       ====================================================================== -->
+  <section class="spread" id="sec-5" data-sec="5" data-folio="005" data-title="Encuestas y Proporción">
+    <div class="kicker-row">
+      <div class="kicker">05 — Proporción de Despliegue y Sentimiento Interno</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div class="seg-group" id="wfSegGroup">
+          <button class="seg-btn active" data-wf="global">Global</button>
+          <button class="seg-btn" data-wf="pymes">Pymes</button>
+          <button class="seg-btn" data-wf="mid">Mid-Market</button>
+          <button class="seg-btn" data-wf="ent">Enterprise</button>
+        </div>
+        <div class="seg-group" id="lkSortGroup">
+          <button class="seg-btn active" data-lks="agree">Acuerdo ↓</button>
+          <button class="seg-btn" data-lks="orig">Orden original</button>
+        </div>
+      </div>
+    </div>
+    <h2 class="spread-h2">Adopción real y percepción de valor por segmento.</h2>
+    <p class="spread-lead">
+      El Waffle 10×10 sustituye el clásico gráfico de tarta mediante codificación redundante accesible (sólido, trama diagonal y contorno), acompañado por barras divergentes Likert centradas sobre el eje neutral.
+    </p>
+
+    <div class="grid-12">
+      <div class="col-5">
+        <div class="col-h3">Waffle 10×10 · Estado de Implantación</div>
+        <div class="col-sub">100 celdas exactas = 100 % del segmento seleccionado.</div>
+        <div class="svg-stage" id="fig07aSvg"></div>
+        <div class="editorial-note" id="wfReadingNote"></div>
+      </div>
+
+      <div class="col-7 col-rule-left">
+        <div class="col-h3">Escala Likert Divergente (5 Niveles)</div>
+        <div class="col-sub">Desacuerdo a la izquierda del eje 0 % · Acuerdo consolidado a la derecha.</div>
+        <div class="svg-stage" id="fig07bSvg"></div>
+
+        <div class="fig-foot">
+          <div class="fig-id">FIG. 07 · Proporción Waffle y Encuesta Likert</div>
+          <div class="fig-caption">Distribución porcentual de madurez de despliegue y percepción cualitativa en 5 dimensiones clave.</div>
+          <div class="fig-source">Fuente: Encuesta Anual de Adopción Corporativa (n = 420 respuestas)</div>
+          <button class="ed-btn ed-btn-sm" data-tbl-toggle="tbl07">Ver tabla de datos ↓</button>
+          <div class="data-drawer" id="tbl07">
+            <table class="ed-table">
+              <thead><tr><th>Dimensión Evaluada</th><th class="r">Muy Des.</th><th class="r">Desac.</th><th class="r">Neutral</th><th class="r">De Acu.</th><th class="r">Muy Acu.</th><th class="r">Acuerdo Total</th></tr></thead>
+              <tbody id="tbl07Body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       CAPÍTULO 06 — PUENTE DE VALOR / STRESS-TEST (FIG. 08)
+       ====================================================================== -->
+  <section class="spread" id="sec-6" data-sec="6" data-folio="006" data-title="Puente de Valor">
+    <div class="kicker-row">
+      <div class="kicker">06 — Puente de Valor y Análisis de Sensibilidad (Waterfall)</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div class="seg-group" id="wfPresetSeg">
+          <button class="seg-btn active" data-wfp="real">Real</button>
+          <button class="seg-btn" data-wfp="presupuesto">Presupuesto</button>
+          <button class="seg-btn" data-wfp="stress">Stress Adverso</button>
+          <button class="seg-btn" data-wfp="optimista">Optimista</button>
+        </div>
+        <button class="ed-btn ed-btn-sm" id="btnWfReset">Restablecer</button>
+      </div>
+    </div>
+    <h2 class="spread-h2">Descomposición exacta del salto de ingresos Q1.</h2>
+    <p class="spread-lead">
+      Comprueba cómo se construye el resultado final desde la base de €3.800k. Mueve cualquiera de los <strong>4 sliders de sensibilidad</strong> para someter el puente de valor a un test de estrés en vivo.
+    </p>
+
+    <div class="grid-12">
+      <div class="col-4">
+        <div class="col-h3">4 Palancas de Sensibilidad (€k)</div>
+        <div class="col-sub">Modifica contribuciones positivas o impactos negativos en vivo.</div>
+        <div id="wfSlidersHost"></div>
+        <div class="editorial-note" id="wfSummaryNote"></div>
+      </div>
+
+      <div class="col-8 col-rule-left">
+        <div class="metrics-4" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:0;margin-bottom:14px;">
+          <div class="m4-cell"><div class="m4-label">Base Inicial</div><div class="m4-val" id="wfKpiBase">€3.800k</div></div>
+          <div class="m4-cell"><div class="m4-label">Variación Neta</div><div class="m4-val c-accent" id="wfKpiDelta">+€1.000k</div></div>
+          <div class="m4-cell"><div class="m4-label">Resultado Final</div><div class="m4-val" id="wfKpiFinal">€4.800k</div></div>
+        </div>
+
+        <div class="chart-echart" id="chartFig08"></div>
+
+        <div class="fig-foot">
+          <div class="fig-id">FIG. 08 · Gráfico Waterfall (Cascada)</div>
+          <div class="fig-caption">Puente aritmético exacto entre base inicial y resultado neto consolidado (Apache ECharts 5 + respaldo SVG automático).</div>
+          <div class="fig-source" id="fig08Source">Fuente: Control de Gestión · Escenario Real</div>
+          <button class="ed-btn ed-btn-sm" data-tbl-toggle="tbl08">Ver tabla de datos ↓</button>
+          <div class="data-drawer" id="tbl08">
+            <table class="ed-table">
+              <thead><tr><th>Componente</th><th>Naturaleza</th><th class="r">Importe (€k)</th><th class="r">Acumulado (€k)</th></tr></thead>
+              <tbody id="tbl08Body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================
+       CAPÍTULO 07 — ÍNDICE OPERATIVO, SPARKLINES Y APROBACIÓN (FIG. 09)
+       ====================================================================== -->
+  <section class="spread" id="sec-7" data-sec="7" data-folio="007" data-title="Índice y Aprobaciones">
+    <div class="kicker-row">
+      <div class="kicker">07 — Índice Operativo Auditable, Sparklines y Flujo de Aprobación</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <span class="tag tag-accent" id="s7FilterBadge" style="display:none;"></span>
+        <button class="ed-btn ed-btn-primary ed-btn-sm" id="btnExportCsv">Descargar CSV ↓</button>
+      </div>
+    </div>
+    <h2 class="spread-h2">Detalle por unidad, tendencia histórica y gobierno de decisiones.</h2>
+    <p class="spread-lead">
+      Filtra, ordena y descarga exactamente las filas visibles. Haz clic en cualquier unidad para abrir el <strong>expediente lateral de detalle y aprobación</strong> y validar las iniciativas pendientes.
+    </p>
+
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px;">
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+        <input type="text" class="ed-input" id="idxSearch" placeholder="Buscar unidad, responsable o región..." style="width:240px;">
+        <select class="ed-select" id="idxRegionSel">
+          <option value="ALL">Todas las regiones</option>
+          <option value="Norte / EMEA">Norte / EMEA</option>
+          <option value="Centro / Iberia">Centro / Iberia</option>
+          <option value="América">América</option>
+          <option value="APAC">APAC</option>
+        </select>
+        <div class="seg-group" id="idxStatusSeg">
+          <button class="seg-btn active" data-ist="ALL">Todas</button>
+          <button class="seg-btn" data-ist="PENDING">Pendientes</button>
+          <button class="seg-btn" data-ist="APPROVED">Aprobadas</button>
+          <button class="seg-btn" data-ist="REJECTED">Rechazadas</button>
+        </div>
+      </div>
+      <span class="mono c-muted" style="font-size:11.5px;" id="idxRowCount">Mostrando 10 de 10 unidades</span>
+    </div>
+
+    <div class="table-scroll">
+      <table class="ed-table">
+        <thead>
+          <tr>
+            <th class="sortable" data-sort="name">Unidad / Responsable ↕</th>
+            <th class="sortable" data-sort="region">Región ↕</th>
+            <th class="r sortable" data-sort="rev">Facturación ↕</th>
+            <th class="r sortable" data-sort="score">Índice (Medidor) ↕</th>
+            <th class="r sortable" data-sort="delta">Var. YoY ↕</th>
+            <th class="r">Tendencia 21–26</th>
+            <th>Estado</th>
+          </tr>
+        </thead>
+        <tbody id="idxTableBody"></tbody>
+      </table>
+    </div>
+
+    <div class="fig-foot">
+      <div class="fig-id">FIG. 09 · Tabla Operativa Sec. 10</div>
+      <div class="fig-caption">Haz clic sobre cualquier fila para inspeccionar su expediente completo y ejecutar la aprobación o rechazo en vivo.</div>
+      <div class="fig-source" id="fig09Source">Fuente: Registro Consolidado de Unidades · Exportación CSV UTF-8 BOM</div>
+    </div>
+  </section>
+</div>
+
+<!-- ======================= DRAWER 1: PANEL DE TEMAS ======================= -->
+<div class="drawer-mask" id="themesMask" role="dialog" aria-modal="true" aria-label="Panel de Temas">
+  <div class="ed-drawer">
+    <div class="drawer-head">
+      <div>
+        <div style="font-size:13.5px;font-weight:600;">Panel de Temas Editoriales</div>
+        <div class="mono c-muted" style="font-size:10.5px;">5 Paletas WCAG 2.2 AA en vivo</div>
+      </div>
+      <button class="ed-btn ed-btn-xs" id="btnCloseThemes">Cerrar ✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="kicker" style="margin-bottom:8px;">Selecciona una paleta</div>
+      <div class="theme-list" id="themeListHost"></div>
+      <hr class="hairline">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;">
+        <div>
+          <div style="font-size:12.5px;font-weight:600;">Densidad Compacta</div>
+          <div class="c-muted" style="font-size:11px;">Reduce márgenes verticales y altura de filas</div>
+        </div>
+        <button class="ed-switch" id="swCompact" role="switch" aria-checked="false"></button>
+      </div>
+      <hr class="hairline">
+      <div class="kicker" style="margin-bottom:8px;">Atajos de Teclado</div>
+      <div class="kv-row"><span>Siguiente / anterior capítulo</span><span class="mono">J / K</span></div>
+      <div class="kv-row"><span>Saltar al capítulo 01–07</span><span class="mono">1 – 7</span></div>
+      <div class="kv-row"><span>Panel de Temas</span><span class="mono">T</span></div>
+      <div class="kv-row"><span>Folio AI Copilot</span><span class="mono">A</span></div>
+      <div class="kv-row"><span>Cerrar paneles</span><span class="mono">ESC</span></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= DRAWER 2: FOLIO AI COPILOT ======================= -->
+<div class="drawer-mask" id="aiMask" role="dialog" aria-modal="true" aria-label="Folio AI Copilot">
+  <div class="ed-drawer" style="width:430px;">
+    <div class="drawer-head">
+      <div>
+        <div style="font-size:13.5px;font-weight:600;">Folio AI Copilot</div>
+        <div class="mono c-accent" style="font-size:10.5px;" id="aiContextPill">Sincronizado · Cap. 01 · Newsprint</div>
+      </div>
+      <button class="ed-btn ed-btn-xs" id="btnCloseAi">Cerrar ✕</button>
+    </div>
+    <div class="drawer-body">
+      <div class="ai-live-box">
+        <div class="kicker" style="color:var(--accent);margin-bottom:4px;">Detección Proactiva en el Informe</div>
+        <div style="font-size:12px;line-height:1.48;margin-bottom:8px;" id="aiProactiveMsg">Analizando indicadores...</div>
+        <div style="display:flex;gap:6px;">
+          <button class="ed-btn ed-btn-primary ed-btn-xs" id="btnAiQuickGo">Ejecutar acción</button>
+          <button class="ed-btn ed-btn-xs" id="btnAiQuickSum">Resumen ejecutivo</button>
+        </div>
+      </div>
+      <div class="ai-feed" id="aiFeed"></div>
+    </div>
+    <div class="drawer-foot">
+      <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px;" id="aiQuickChips">
+        <button class="ed-btn ed-btn-xs" data-aip="Dame un resumen ejecutivo hoy">Resumen ejecutivo</button>
+        <button class="ed-btn ed-btn-xs" data-aip="Aplica escenario Stress Adverso">Escenario Stress</button>
+        <button class="ed-btn ed-btn-xs" data-aip="Activa modo Crecimiento en simulador">Modo Crecimiento</button>
+        <button class="ed-btn ed-btn-xs" data-aip="Filtra región Norte / EMEA">Filtrar Norte</button>
+        <button class="ed-btn ed-btn-xs" data-aip="Revisa aprobaciones pendientes">Ver pendientes</button>
+        <button class="ed-btn ed-btn-xs" data-aip="Cambia al tema Night Edition">Tema Night</button>
+      </div>
+      <form id="aiForm" style="display:flex;gap:6px;">
+        <input type="text" class="ed-input" id="aiInput" placeholder="Ej: Tema Lavender, stress adverso, filtrar APAC..." autocomplete="off" style="flex:1;">
+        <button type="submit" class="ed-btn ed-btn-primary">Enviar</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= DRAWER 3: DETALLE Y APROBACIÓN ======================= -->
+<div class="drawer-mask" id="detailMask" role="dialog" aria-modal="true" aria-label="Detalle y Aprobación">
+  <div class="ed-drawer" style="width:430px;">
+    <div class="drawer-head">
+      <div>
+        <div class="kicker" style="margin-bottom:1px;">Expediente Operativo y Gobierno</div>
+        <div class="mono" style="font-size:13.5px;font-weight:700;" id="detTitle">UN-001</div>
+      </div>
+      <button class="ed-btn ed-btn-xs" id="btnCloseDetail">Cerrar ✕</button>
+    </div>
+    <div class="drawer-body" id="detBody"></div>
+    <div class="drawer-foot" id="detFoot" style="display:flex;gap:8px;"></div>
+  </div>
+</div>
+
+<div class="floating-tip" id="floatingTip"></div>
+<div class="toast-bar" id="toastBar" aria-live="polite"></div>
+<script>
+(function () {
+  'use strict';
+
+  /* ==========================================================================
+     DATOS MAESTROS Y ESTADO REACTIVO (FUENTE ÚNICA DE VERDAD)
+     ========================================================================== */
+  const THEMES = [
+    { id: 'newsprint', name: 'Newsprint', desc: 'Papel editorial · Tinta obsidiana', swatches: ['#f0eadb', '#1a1714', '#0f6b53', '#b45309'] },
+    { id: 'lavender',  name: 'Lavender Press', desc: 'Folio clásico · Violeta prensa', swatches: ['#e8e6ef', '#6c50f6', '#171622', '#0d7a5f'] },
+    { id: 'night',     name: 'Night Edition', desc: 'Edición nocturna · Oro bullion', swatches: ['#121318', '#0a0b0f', '#f2b84b', '#34d399'] },
+    { id: 'swiss',     name: 'Swiss Poster', desc: 'Zúrich modernista · Rojo y cobalto', swatches: ['#f3f1ec', '#d7141a', '#1e4fd6', '#111111'] },
+    { id: 'forest',    name: 'Forest & Ochre', desc: 'Clásico ejecutivo · Bosque y ocre', swatches: ['#eae6d6', '#24432e', '#b8761c', '#18251c'] }
+  ];
+
+  const REGIONS = [
+    { name: 'Norte / EMEA', units: 22, onTrack: 19, margin: 19.8, sla: 97.0, maturity: 87.2 },
+    { name: 'Centro / Iberia', units: 18, onTrack: 15, margin: 18.1, sla: 95.5, maturity: 83.4 },
+    { name: 'América', units: 12, onTrack: 9, margin: 17.4, sla: 91.2, maturity: 78.6 },
+    { name: 'APAC', units: 8, onTrack: 6, margin: 16.9, sla: 89.4, maturity: 75.1 }
+  ];
+
+  const UNITS = [];
+  REGIONS.forEach((reg, ri) => {
+    for (let i = 0; i < reg.units; i++) {
+      UNITS.push({ region: reg.name, rIdx: ri, status: i < reg.onTrack ? 'En objetivo' : 'En seguimiento' });
+    }
+  });
+
+  const TIMELINE_DATA = [
+    { year: 2021, adopcion: 28, eficiencia: 54, retencion: 81, hito: null },
+    { year: 2022, adopcion: 41, eficiencia: 62, retencion: 84, hito: 'Unificación ERP', note: 'Hito 2022 · Unificación ERP: consolidar las fuentes operativas en un modelo único recortó el cierre mensual un 35 % e impulsó la adopción +13 pp.' },
+    { year: 2023, adopcion: 55, eficiencia: 70, retencion: 87, hito: 'Estandarización', note: 'Hito 2023 · Estandarización de procesos: la homologación de indicadores en 4 regiones llevó la eficiencia a 70 puntos y elevó la retención al 87 %.' },
+    { year: 2024, adopcion: 68, eficiencia: 77, retencion: 90, hito: 'Copilotos de Área', note: 'Hito 2024 · Copilotos por equipo: la automatización asistida aceleró la adopción al 68 % y situó la retención en el umbral objetivo del 90 %.' },
+    { year: 2025, adopcion: 79, eficiencia: 84, retencion: 92, hito: null },
+    { year: 2026, adopcion: 86, eficiencia: 89, retencion: 94, hito: 'Estándar Folio', note: 'Hito 2026 · Sistema Editorial Folio: toda la dirección opera sobre cuadros de mando auditables con trazabilidad de datos, superando metas en los 3 ejes.' }
+  ];
+  const TL_META = {
+    adopcion: { label: 'Adopción %', target: 75, unit: '%' },
+    eficiencia: { label: 'Eficiencia (pts)', target: 80, unit: ' pts' },
+    retencion: { label: 'Retención %', target: 90, unit: '%' }
+  };
+
+  const DUMBBELL_DATA = [
+    { area: 'Operaciones', y24: 64, y26: 86 },
+    { area: 'Comercial', y24: 58, y26: 82 },
+    { area: 'Atención Cliente', y24: 61, y26: 79 },
+    { area: 'Finanzas', y24: 70, y26: 84 },
+    { area: 'Producto', y24: 55, y26: 74 },
+    { area: 'Cadena Suministro', y24: 68, y26: 62 }
+  ];
+
+  const HM_COLS = ['T3 24', 'T4 24', 'T1 25', 'T2 25', 'T3 25', 'T4 25'];
+  const HM_ROWS = [
+    { area: 'Operaciones', vals: [62, 68, 74, 79, 84, 88] },
+    { area: 'Comercial',   vals: [58, 65, 71, 76, 81, 85] },
+    { area: 'Producto',    vals: [49, 54, 63, 72, 76, 82] },
+    { area: 'Soporte',     vals: [66, 70, 73, 78, 82, 86] },
+    { area: 'Finanzas',    vals: [72, 75, 77, 80, 83, 91] }
+  ];
+
+  const SC_CATS = ['Comercial', 'Operaciones', 'Producto', 'Soporte'];
+  const SC_DATA = [
+    { team: 'EQ-01', cat: 'Comercial', x: 12, y: 11 }, { team: 'EQ-02', cat: 'Comercial', x: 22, y: 18 }, { team: 'EQ-03', cat: 'Comercial', x: 31, y: 27 }, { team: 'EQ-04', cat: 'Comercial', x: 42, y: 34 }, { team: 'EQ-05', cat: 'Comercial', x: 52, y: 43 },
+    { team: 'EQ-06', cat: 'Operaciones', x: 16, y: 13 }, { team: 'EQ-07', cat: 'Operaciones', x: 26, y: 22 }, { team: 'EQ-08', cat: 'Operaciones', x: 36, y: 29 }, { team: 'EQ-09', cat: 'Operaciones', x: 46, y: 37 }, { team: 'EQ-10', cat: 'Operaciones', x: 56, y: 45 },
+    { team: 'EQ-11', cat: 'Producto', x: 14, y: 15 }, { team: 'EQ-12', cat: 'Producto', x: 24, y: 24 }, { team: 'EQ-13', cat: 'Producto', x: 35, y: 33 }, { team: 'EQ-14', cat: 'Producto', x: 44, y: 41 }, { team: 'EQ-15', cat: 'Producto', x: 54, y: 47 },
+    { team: 'EQ-16', cat: 'Soporte', x: 10, y: 9 }, { team: 'EQ-17', cat: 'Soporte', x: 20, y: 15 }, { team: 'EQ-18', cat: 'Soporte', x: 29, y: 21 }, { team: 'EQ-19', cat: 'Soporte', x: 39, y: 30 }, { team: 'EQ-20', cat: 'Soporte', x: 48, y: 35 }
+  ];
+
+  const WAFFLE_SEGS = {
+    global: { label: 'Global',     cons: 56, desp: 28, plan: 16, note: 'El 84 % de la organización ya opera en fase consolidada o en despliegue activo; solo un 16 % sigue en planificación inicial.' },
+    pymes:  { label: 'Pymes',      cons: 42, desp: 36, plan: 22, note: 'En Pymes se concentra el mayor volumen en despliegue (36 %); priorizar plantillas guiadas acelerará el paso a fase consolidada.' },
+    mid:    { label: 'Mid-Market', cons: 61, desp: 26, plan: 13, note: 'Mid-Market supera el 60 % de consolidación con fuerte estabilidad en adopción de estándares y reporting mensual.' },
+    ent:    { label: 'Enterprise', cons: 74, desp: 18, plan: 8,  note: 'Enterprise lidera con un 74 % consolidado y el menor porcentaje pendiente (8 %), generando la mayor tasa de acuerdo interno.' }
+  };
+
+  const LIKERT_BASE = [
+    { item: 'Claridad en decisiones', v: [4, 7, 11, 38, 40] },
+    { item: 'Ahorro semanal real',    v: [5, 9, 14, 36, 36] },
+    { item: 'Confianza en datos',     v: [6, 11, 15, 34, 34] },
+    { item: 'Facilidad de adopción',  v: [8, 13, 18, 33, 28] },
+    { item: 'Integración con flujos', v: [10, 16, 20, 30, 24] }
+  ];
+
+  const WFALL_PRESETS = {
+    real:        { label: 'Real',           vol: 920,  precio: 340, costes: -180, bajas: -80 },
+    presupuesto: { label: 'Presupuesto',    vol: 750,  precio: 220, costes: -210, bajas: -110 },
+    stress:      { label: 'Stress Adverso', vol: 260,  precio: -90, costes: -360, bajas: -290 },
+    optimista:   { label: 'Optimista',      vol: 1240, precio: 460, costes: -140, bajas: -60 }
+  };
+
+  const STATE = {
+    theme: 'newsprint',
+    activeSec: 1,
+    compact: false,
+    filterRegion: 'ALL',
+    unitGroup: 'all',
+    tlMetric: 'adopcion',
+    tlMilestone: 2024,
+    dbSort: 'y26',
+    simPreset: 'base',
+    simSeed: 1,
+    sim: { vol: 8, margin: 18.5, growth: 12, eff: 82, ret: 92, sigma: 10 },
+    simRules: [
+      { id: 'RG-01', name: 'Alerta Desviación Margen (< 16 %)', trigger: 'Margen neto < 16 %', impact: '+0,6 pp margen', active: true, bonus: 0.6 },
+      { id: 'RG-02', name: 'Reasignación Presupuestaria Dinámica', trigger: 'Desviación > ±8 %', impact: '+0,5 pp margen', active: true, bonus: 0.5 },
+      { id: 'RG-03', name: 'Escalado Automático SLA (< 90 %)', trigger: 'SLA semanal < 90 %', impact: '+0,4 pp margen', active: true, bonus: 0.4 },
+      { id: 'RG-04', name: 'Revisión Trimestral Mix de Precios', trigger: 'Inflación costes > 3 %', impact: '+0,7 pp margen', active: false, bonus: 0.7 }
+    ],
+    hmThresh: 70,
+    scCats: { Comercial: true, Operaciones: true, Producto: true, Soporte: true },
+    scShowOls: true,
+    wfSeg: 'global',
+    lkSort: 'agree',
+    wfallPreset: 'real',
+    wfallBase: 3800,
+    wfall: { vol: 920, precio: 340, costes: -180, bajas: -80 },
+    idxSearch: '',
+    idxRegion: 'ALL',
+    idxStatus: 'ALL',
+    idxSort: { key: 'score', dir: -1 },
+    detailId: null,
+    units: [
+      { id: 'UN-101', name: 'Unidad Norte Industrial', owner: 'Marta Soler', region: 'Norte / EMEA', rev: 940, score: 92, delta: 14, trend: [62, 68, 74, 81, 87, 92], status: 'APPROVED', proposal: 'Ampliación capacidad logística Q2 (€180k)', checker: 'Comité Dirección' },
+      { id: 'UN-102', name: 'Unidad Iberia Directa', owner: 'Carlos Vidal', region: 'Centro / Iberia', rev: 820, score: 88, delta: 11, trend: [60, 65, 70, 77, 83, 88], status: 'PENDING', proposal: 'Plan expansión cuentas Enterprise (+€240k inversión)', checker: null },
+      { id: 'UN-103', name: 'Unidad DACH Enterprise', owner: 'Laura Navarro', region: 'Norte / EMEA', rev: 820, score: 86, delta: 9, trend: [66, 69, 73, 78, 82, 86], status: 'APPROVED', proposal: 'Renovación acuerdos marco plurianuales', checker: 'Comité Dirección' },
+      { id: 'UN-104', name: 'Unidad Cono Norte', owner: 'Diego Paredes', region: 'América', rev: 560, score: 81, delta: 8, trend: [58, 62, 67, 72, 77, 81], status: 'APPROVED', proposal: 'Despliegue canal partners regionales', checker: 'Dirección Comercial' },
+      { id: 'UN-105', name: 'Unidad Levante & Sur', owner: 'Ana Beltrán', region: 'Centro / Iberia', rev: 620, score: 79, delta: 6, trend: [61, 64, 68, 72, 76, 79], status: 'APPROVED', proposal: 'Optimización mix de catálogo Q2', checker: 'Dirección Comercial' },
+      { id: 'UN-106', name: 'Unidad Benelux', owner: 'Javier Roldán', region: 'Norte / EMEA', rev: 410, score: 77, delta: 7, trend: [55, 59, 63, 68, 73, 77], status: 'APPROVED', proposal: 'Consolidación cartera clientes recurrentes', checker: 'Comité Dirección' },
+      { id: 'UN-107', name: 'Unidad Cono Sur', owner: 'Sofía Méndez', region: 'América', rev: 400, score: 72, delta: 4, trend: [54, 57, 61, 65, 69, 72], status: 'APPROVED', proposal: 'Programa retención cuentas clave', checker: 'Dirección Comercial' },
+      { id: 'UN-108', name: 'Unidad Pacífico Este', owner: 'Raúl Cuesta', region: 'APAC', rev: 360, score: 70, delta: 5, trend: [49, 53, 58, 62, 66, 70], status: 'APPROVED', proposal: 'Automatización soporte postventa', checker: 'Dirección Operaciones' },
+      { id: 'UN-109', name: 'Unidad Sudeste Asiático', owner: 'Elena Campos', region: 'APAC', rev: 280, score: 65, delta: -2, trend: [69, 68, 67, 66, 67, 65], status: 'PENDING', proposal: 'Plan choque mejora SLA y proveedores (€145k)', checker: null },
+      { id: 'UN-110', name: 'Unidad Distribución', owner: 'Pablo Herrera', region: 'Centro / Iberia', rev: 290, score: 61, delta: -4, trend: [68, 67, 65, 64, 63, 61], status: 'REJECTED', proposal: 'Solicitud incremento stock sin reducción plazos', checker: 'Dirección Operaciones' }
+    ]
+  };
+
+  /* ==========================================================================
+     UTILIDADES, PALETA CSS & GESTOR ECHARTS + FALLBACKS SVG
+     ========================================================================== */
+  const $ = id => document.getElementById(id);
+  const cssVar = k => getComputedStyle(document.documentElement).getPropertyValue(k).trim();
+  const fmtEurK = (v, signed) => {
+    const abs = Math.abs(Math.round(v)).toLocaleString('es-ES');
+    if (v < 0) return '-€' + abs + 'k';
+    if (signed && v > 0) return '+€' + abs + 'k';
+    return '€' + abs + 'k';
+  };
+  const fmtEurM = v => '€' + (v / 1000).toFixed(2).replace('.', ',') + 'M';
+
+  function toast(msg) {
+    const bar = $('toastBar');
+    const el = document.createElement('div');
+    el.className = 'toast-item';
+    el.textContent = msg;
+    bar.appendChild(el);
+    setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity 180ms'; setTimeout(() => el.remove(), 200); }, 2800);
+  }
+  function showTip(evt, html) {
+    const t = $('floatingTip');
+    t.innerHTML = html;
+    t.style.display = 'block';
+    t.style.left = Math.min(window.innerWidth - 270, evt.clientX + 14) + 'px';
+    t.style.top = Math.min(window.innerHeight - 100, evt.clientY + 14) + 'px';
+  }
+  function hideTip() { $('floatingTip').style.display = 'none'; }
+
+  const hasEcharts = typeof window.echarts !== 'undefined';
+  const Charts = {
+    map: {},
+    pal() {
+      return {
+        paper: cssVar('--paper'), alt: cssVar('--paper-alt'), surface: cssVar('--surface'),
+        band: cssVar('--band'), bandInk: cssVar('--band-ink'), ink: cssVar('--ink'),
+        ink2: cssVar('--ink-2'), muted: cssVar('--ink-muted'), rule: cssVar('--rule'),
+        accent: cssVar('--accent'), accent2: cssVar('--accent-2'), danger: cssVar('--danger'),
+        warn: cssVar('--warn'), c1: cssVar('--c1'), c2: cssVar('--c2'), c3: cssVar('--c3'), c4: cssVar('--c4'),
+        unit: cssVar('--unit-base')
+      };
+    },
+    get(id) {
+      if (!hasEcharts) return null;
+      const el = $(id);
+      if (!el || el.clientWidth === 0) return null;
+      if (!this.map[id]) this.map[id] = window.echarts.init(el, null, { renderer: 'canvas' });
+      return this.map[id];
+    },
+    resizeAll() {
+      Object.values(this.map).forEach(ch => { try { if (ch && !ch.isDisposed()) ch.resize(); } catch (e) {} });
+    }
+  };
+  window.addEventListener('resize', () => Charts.resizeAll());
+  if (typeof ResizeObserver !== 'undefined') {
+    const ro = new ResizeObserver(() => Charts.resizeAll());
+    ['chartFig02', 'chartFig04', 'chartFig08'].forEach(id => { const el = $(id); if (el) ro.observe(el); });
+  }
+
+  /* Fallbacks SVG nativos automáticos si ECharts CDN no carga */
+  function fallbackSvgLine(hostId, labels, vals, targetVal, unit) {
+    const el = $(hostId); if (!el) return;
+    const p = Charts.pal(), W = 620, H = 280, L = 46, R = 20, T = 22, B = 32;
+    const min = 20, max = 100;
+    const xAt = i => L + (i / (labels.length - 1)) * (W - L - R);
+    const yAt = v => T + (1 - (v - min) / (max - min)) * (H - T - B);
+    const pts = vals.map((v, i) => xAt(i).toFixed(1) + ',' + yAt(v).toFixed(1)).join(' ');
+    const yT = yAt(targetVal).toFixed(1);
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:100%;display:block;">' +
+      '<line x1="' + L + '" y1="' + yT + '" x2="' + (W - R) + '" y2="' + yT + '" stroke="' + p.accent2 + '" stroke-dasharray="4 3" stroke-width="1.5"/>' +
+      '<text x="' + (W - R) + '" y="' + (Number(yT) - 5) + '" text-anchor="end" fill="' + p.accent2 + '" font-family="Geist Mono" font-size="10">Objetivo ' + targetVal + unit + '</text>' +
+      '<polyline fill="none" stroke="' + p.accent + '" stroke-width="2.5" points="' + pts + '"/>' +
+      labels.map((lb, i) => '<text x="' + xAt(i) + '" y="' + (H - 10) + '" text-anchor="middle" fill="' + p.muted + '" font-family="Geist Mono" font-size="10">' + lb + '</text>').join('') +
+      '</svg>';
+  }
+
+  function fallbackSvgFan(hostId, labels, p10, p50, p90, targetVal) {
+    const el = $(hostId); if (!el) return;
+    const p = Charts.pal(), W = 640, H = 280, L = 58, R = 20, T = 20, B = 30;
+    const all = p10.concat(p90, [targetVal]);
+    const min = Math.min.apply(null, all) * 0.92, max = Math.max.apply(null, all) * 1.06;
+    const xAt = i => L + (i / (labels.length - 1)) * (W - L - R);
+    const yAt = v => T + (1 - (v - min) / (max - min || 1)) * (H - T - B);
+    const poly = p90.map((v, i) => xAt(i).toFixed(1) + ',' + yAt(v).toFixed(1)).concat(p10.slice().reverse().map((v, i) => xAt(p10.length - 1 - i).toFixed(1) + ',' + yAt(v).toFixed(1))).join(' ');
+    const line = p50.map((v, i) => xAt(i).toFixed(1) + ',' + yAt(v).toFixed(1)).join(' ');
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:100%;display:block;">' +
+      '<polygon points="' + poly + '" fill="' + p.c2 + '" fill-opacity="0.16"/>' +
+      '<line x1="' + L + '" y1="' + yAt(targetVal).toFixed(1) + '" x2="' + (W - R) + '" y2="' + yAt(targetVal).toFixed(1) + '" stroke="' + p.accent2 + '" stroke-dasharray="4 3" stroke-width="1.5"/>' +
+      '<polyline fill="none" stroke="' + p.accent + '" stroke-width="2.4" points="' + line + '"/>' +
+      '</svg>';
+  }
+
+  function fallbackSvgWaterfall(hostId, bars) {
+    const el = $(hostId); if (!el) return;
+    const p = Charts.pal(), W = 640, H = 280, L = 62, R = 18, T = 26, B = 36;
+    const maxV = Math.max.apply(null, bars.map(b => b.y1)) * 1.12;
+    const yAt = v => T + (1 - v / maxV) * (H - T - B);
+    const slot = (W - L - R) / bars.length, bw = Math.min(54, slot * 0.56);
+    let inner = '';
+    bars.forEach((b, i) => {
+      const cx = L + i * slot + slot / 2, x = cx - bw / 2, yt = yAt(b.y1), yb = yAt(b.y0);
+      const col = b.t === 'base' ? p.unit : (b.t === 'final' ? p.ink : (b.t === 'pos' ? p.accent : p.danger));
+      inner += '<rect x="' + x + '" y="' + yt + '" width="' + bw + '" height="' + Math.max(3, yb - yt) + '" fill="' + col + '"/>';
+      inner += '<text x="' + cx + '" y="' + (yt - 6) + '" text-anchor="middle" fill="' + (b.t === 'neg' ? p.danger : p.ink) + '" font-family="Geist Mono" font-size="10.5" font-weight="700">' + fmtEurK(b.v, b.t === 'pos' || b.t === 'neg') + '</text>';
+      inner += '<text x="' + cx + '" y="' + (H - 12) + '" text-anchor="middle" fill="' + p.ink + '" font-family="Geist Mono" font-size="10">' + b.k + '</text>';
+      if (i < bars.length - 1) {
+        const yc = yAt(b.end), nx = L + (i + 1) * slot + slot / 2 - bw / 2;
+        inner += '<line x1="' + (x + bw) + '" y1="' + yc + '" x2="' + nx + '" y2="' + yc + '" stroke="' + p.muted + '" stroke-dasharray="3 2"/>';
+      }
+    });
+    el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="width:100%;height:100%;display:block;">' + inner + '</svg>';
+  }
+
+  /* ==========================================================================
+     CAPÍTULO 01 — MATRIZ DE UNIDADES SVG & BANDA KPI
+     ========================================================================== */
+  function renderCap01() {
+    const p = Charts.pal();
+    const f = STATE.filterRegion;
+    const activeRegs = f === 'ALL' ? REGIONS : REGIONS.filter(r => r.name === f);
+    const totalUnits = activeRegs.reduce((s, r) => s + r.units, 0);
+    const totalRevK = totalUnits * 80;
+    const avgMargin = activeRegs.reduce((s, r) => s + r.margin * r.units, 0) / totalUnits;
+    const avgSla = activeRegs.reduce((s, r) => s + r.sla * r.units, 0) / totalUnits;
+    const avgMat = activeRegs.reduce((s, r) => s + r.maturity * r.units, 0) / totalUnits;
+
+    $('s1FilterTag').textContent = f === 'ALL' ? 'Cartera Global · 4 Regiones' : 'Filtro Activo: ' + f;
+    $('btnClearRegionFilter').style.display = f === 'ALL' ? 'none' : 'inline-flex';
+
+    $('kpiRev').textContent = fmtEurM(totalRevK);
+    $('kpiRevDesc').textContent = 'facturación Q1 (' + totalUnits + ' bloques de €80k)';
+    $('kpiMargin').textContent = avgMargin.toFixed(1).replace('.', ',') + '%';
+    $('kpiSla').textContent = avgSla.toFixed(1).replace('.', ',') + '%';
+    $('kpiMaturity').textContent = avgMat.toFixed(1).replace('.', ',');
+
+    $('mhTickRev').textContent = fmtEurM(totalRevK);
+    $('mhTickMgn').textContent = avgMargin.toFixed(1).replace('.', ',') + '%';
+    $('mhTickSla').textContent = avgSla.toFixed(1).replace('.', ',') + '%';
+
+    $('fig01Cap').textContent = f === 'ALL'
+      ? 'Matriz de 60 unidades de €80k (' + fmtEurM(totalRevK) + ' consolidados en 4 regiones). Agrupa arriba por región o estado, o haz clic en un bloque para filtrar el informe.'
+      : 'Vista filtrada en ' + f + ': ' + fmtEurM(totalRevK) + ' (' + totalUnits + ' unidades · margen ' + avgMargin.toFixed(1).replace('.', ',') + '%). Haz clic de nuevo o limpia el filtro para volver a global.';
+
+    // Unit Matrix SVG
+    const sq = 13.5, gap = 3.5, step = sq + gap, cols = 20;
+    const colors = [p.c1, p.c2, p.c3, p.c4];
+    let svg = '', H = 100;
+    if (STATE.unitGroup === 'all') {
+      H = Math.ceil(UNITS.length / cols) * step + 6;
+      UNITS.forEach((u, i) => {
+        const fill = f === 'ALL' ? p.unit : (u.region === f ? colors[u.rIdx] : p.unit);
+        const op = (f === 'ALL' || u.region === f) ? '0.92' : '0.20';
+        svg += '<rect class="unit-sq" x="' + ((i % cols) * step) + '" y="' + (Math.floor(i / cols) * step) + '" width="' + sq + '" height="' + sq + '" rx="1" fill="' + fill + '" opacity="' + op + '" data-ui="' + i + '"/>';
+      });
+    } else {
+      const keys = STATE.unitGroup === 'region' ? REGIONS.map(r => r.name) : ['En objetivo', 'En seguimiento'];
+      let curY = 15;
+      keys.forEach((k, ki) => {
+        const sub = UNITS.map((u, idx) => ({ u, idx })).filter(o => (STATE.unitGroup === 'region' ? o.u.region === k : o.u.status === k));
+        const fill = STATE.unitGroup === 'region' ? colors[ki % colors.length] : (k === 'En objetivo' ? p.accent : p.danger);
+        svg += '<text x="0" y="' + (curY - 3) + '" fill="' + p.ink + '" font-family="Geist Mono" font-size="10" font-weight="600">' + k.toUpperCase() + ' · ' + fmtEurK(sub.length * 80) + ' (' + sub.length + ' u.)</text>';
+        sub.forEach((o, j) => {
+          const op = (f === 'ALL' || o.u.region === f) ? '0.94' : '0.20';
+          svg += '<rect class="unit-sq" x="' + ((j % cols) * step) + '" y="' + (curY + 3 + Math.floor(j / cols) * step) + '" width="' + sq + '" height="' + sq + '" rx="1" fill="' + fill + '" opacity="' + op + '" data-ui="' + o.idx + '"/>';
+        });
+        curY += Math.ceil(sub.length / cols) * step + 23;
+      });
+      H = curY;
+    }
+
+    $('fig01Svg').innerHTML = '<svg viewBox="0 0 ' + (cols * step) + ' ' + H + '" role="img" aria-label="FIG 01 Matriz de unidades">' + svg + '</svg>';
+    $('fig01Svg').querySelectorAll('[data-ui]').forEach(el => {
+      el.addEventListener('mousemove', evt => {
+        const u = UNITS[Number(el.getAttribute('data-ui'))];
+        showTip(evt, '<strong>€80k · ' + u.region + '</strong><br>Estado: ' + u.status + '<br><span style="opacity:.75">Clic para filtrar por región</span>');
+      });
+      el.addEventListener('mouseleave', hideTip);
+      el.addEventListener('click', () => {
+        const reg = UNITS[Number(el.getAttribute('data-ui'))].region;
+        STATE.filterRegion = STATE.filterRegion === reg ? 'ALL' : reg;
+        renderCap01();
+        renderCap07();
+        updateAiContext();
+        toast(STATE.filterRegion === 'ALL' ? 'Filtro global restaurado' : 'Informe filtrado por ' + reg);
+      });
+    });
+
+    $('tbl01Body').innerHTML = activeRegs.map(r =>
+      '<tr><td><strong>' + r.name + '</strong></td><td class="r mono">' + r.units + '</td><td class="r mono">' + fmtEurK(r.units * 80) + '</td><td class="r mono">' + r.margin.toFixed(1).replace('.', ',') + '%</td><td class="r mono">' + r.sla.toFixed(1).replace('.', ',') + '%</td></tr>'
+    ).join('');
+  }
+
+  /* ==========================================================================
+     CAPÍTULO 02 — SERIE TEMPORAL ECHARTS + HITOS (FIG. 02) & DUMBBELL (FIG. 03)
+     ========================================================================== */
+  function renderCap02() {
+    const p = Charts.pal();
+    const meta = TL_META[STATE.tlMetric];
+    const labels = TIMELINE_DATA.map(d => String(d.year));
+    const vals = TIMELINE_DATA.map(d => d[STATE.tlMetric]);
+
+    const ch = Charts.get('chartFig02');
+    if (!ch) {
+      if (!hasEcharts) fallbackSvgLine('chartFig02', labels, vals, meta.target, meta.unit);
+    } else {
+      const selIdx = TIMELINE_DATA.findIndex(d => d.year === STATE.tlMilestone);
+      ch.setOption({
+        animationDuration: 360,
+        tooltip: {
+          trigger: 'axis',
+          backgroundColor: p.band, borderColor: p.ink, borderWidth: 1,
+          textStyle: { color: p.bandInk, fontFamily: 'Geist Mono', fontSize: 11 },
+          formatter: params => {
+            const idx = params[0].dataIndex;
+            const d = TIMELINE_DATA[idx];
+            return '<strong>' + d.year + ' · ' + meta.label + '</strong><br>Valor: <strong>' + d[STATE.tlMetric] + meta.unit + '</strong>' + (d.hito ? '<br>Hito: ' + d.hito : '');
+          }
+        },
+        grid: { left: 16, right: 18, top: 24, bottom: 26, containLabel: true },
+        xAxis: { type: 'category', boundaryGap: false, data: labels, axisLine: { lineStyle: { color: p.rule } }, axisLabel: { color: p.muted, fontFamily: 'Geist Mono', fontSize: 10.5 } },
+        yAxis: { type: 'value', min: 20, max: 100, axisLabel: { color: p.muted, fontFamily: 'Geist Mono', fontSize: 10.5, formatter: '{value}' + (meta.unit === '%' ? '%' : '') }, splitLine: { lineStyle: { color: p.rule } } },
+        series: [{
+          name: meta.label,
+          type: 'line',
+          smooth: 0.25,
+          symbol: 'circle',
+          symbolSize: (v, params) => (params.dataIndex === selIdx ? 11 : 7),
+          lineStyle: { width: 2.6, color: p.accent },
+          itemStyle: { color: p.accent, borderColor: p.paper, borderWidth: 2 },
+          areaStyle: { color: p.accent, opacity: 0.12 },
+          markLine: {
+            silent: true, symbol: 'none',
+            data: [{ yAxis: meta.target, lineStyle: { color: p.accent2, type: 'dashed', width: 1.5 }, label: { formatter: 'Objetivo ' + meta.target + meta.unit, color: p.accent2, fontFamily: 'Geist Mono', fontSize: 10, position: 'insideEndTop' } }]
+          },
+          data: vals
+        }]
+      }, true);
+    }
+
+    // 4 Clickable Milestone Buttons
+    const milestones = TIMELINE_DATA.filter(d => d.hito);
+    $('tlMilestoneBtns').innerHTML = milestones.map(m =>
+      '<button class="ed-btn ed-btn-xs mono' + (m.year === STATE.tlMilestone ? ' ed-btn-primary' : '') + '" data-mly="' + m.year + '">Hito ' + m.year + ' · ' + m.hito + '</button>'
+    ).join('');
+    $('tlMilestoneBtns').querySelectorAll('[data-mly]').forEach(btn => {
+      btn.addEventListener('click', () => { STATE.tlMilestone = Number(btn.getAttribute('data-mly')); renderCap02(); });
+    });
+    const curM = TIMELINE_DATA.find(d => d.year === STATE.tlMilestone) || milestones[2];
+    $('tlMilestoneCard').innerHTML = '<strong>Nota contextual (' + curM.year + '):</strong> ' + curM.note;
+
+    $('tbl02Body').innerHTML = TIMELINE_DATA.map(d =>
+      '<tr><td class="mono"><strong>' + d.year + '</strong></td><td class="r mono">' + d.adopcion + '%</td><td class="r mono">' + d.eficiencia + '</td><td class="r mono">' + d.retencion + '%</td><td>' + (d.hito || '—') + '</td></tr>'
+    ).join('');
+
+    // FIG. 03 Dumbbell SVG (Zero clipping)
+    const rows = DUMBBELL_DATA.map(d => ({ area: d.area, y24: d.y24, y26: d.y26, delta: d.y26 - d.y24 }));
+    if (STATE.dbSort === 'y26') rows.sort((a, b) => b.y26 - a.y26);
+    else if (STATE.dbSort === 'delta') rows.sort((a, b) => b.delta - a.delta);
+    else rows.sort((a, b) => b.y24 - a.y24);
+
+    const W = 540, H = 276, L = 140, R = 76, T = 28, rH = 36;
+    const xMap = v => L + ((v - 40) / 60) * (W - L - R);
+    let db = '';
+    [40, 55, 70, 85, 100].forEach(tk => {
+      const x = xMap(tk);
+      db += '<line x1="' + x + '" y1="' + (T - 6) + '" x2="' + x + '" y2="' + (T + rows.length * rH - 8) + '" stroke="' + p.rule + '"/>';
+      db += '<text x="' + x + '" y="15" text-anchor="middle" fill="' + p.muted + '" font-family="Geist Mono" font-size="10">' + tk + '</text>';
+    });
+    rows.forEach((r, i) => {
+      const y = T + i * rH + 14, x1 = xMap(r.y24), x2 = xMap(r.y26), col = r.delta >= 0 ? p.accent : p.danger;
+      db += '<text x="0" y="' + (y + 4) + '" fill="' + p.ink + '" font-family="Geist, sans-serif" font-size="11.5" font-weight="600">' + r.area + '</text>';
+      db += '<line x1="' + x1 + '" y1="' + y + '" x2="' + x2 + '" y2="' + y + '" stroke="' + col + '" stroke-width="2.5"/>';
+      db += '<circle cx="' + x1 + '" cy="' + y + '" r="5" fill="' + p.paper + '" stroke="' + p.ink + '" stroke-width="2" data-dbi="' + i + '" style="cursor:pointer;"/>';
+      db += '<circle cx="' + x2 + '" cy="' + y + '" r="5.6" fill="' + col + '" stroke="' + p.paper + '" stroke-width="1.4" data-dbi="' + i + '" style="cursor:pointer;"/>';
+      db += '<text x="' + (W - 4) + '" y="' + (y + 4) + '" text-anchor="end" fill="' + col + '" font-family="Geist Mono" font-size="11" font-weight="700">' + (r.delta >= 0 ? '+' : '') + r.delta + ' pp</text>';
+    });
+    const ly = H - 10;
+    db += '<circle cx="' + L + '" cy="' + ly + '" r="4.5" fill="' + p.paper + '" stroke="' + p.ink + '" stroke-width="1.8"/><text x="' + (L + 9) + '" y="' + (ly + 3.5) + '" fill="' + p.muted + '" font-size="10.5">2024</text>' +
+      '<circle cx="' + (L + 64) + '" cy="' + ly + '" r="4.8" fill="' + p.accent + '"/><text x="' + (L + 73) + '" y="' + (ly + 3.5) + '" fill="' + p.muted + '" font-size="10.5">2026</text>';
+
+    $('fig03Svg').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="FIG 03 Dumbbell 2024 a 2026">' + db + '</svg>';
+    $('fig03Svg').querySelectorAll('[data-dbi]').forEach(el => {
+      el.addEventListener('mousemove', evt => {
+        const r = rows[Number(el.getAttribute('data-dbi'))];
+        showTip(evt, '<strong>' + r.area + '</strong><br>2024: ' + r.y24 + ' · 2026: ' + r.y26 + '<br>Variación: <strong>' + (r.delta >= 0 ? '+' : '') + r.delta + ' pp</strong>');
+      });
+      el.addEventListener('mouseleave', hideTip);
+    });
+    $('tbl03Body').innerHTML = rows.map(r =>
+      '<tr><td>' + r.area + '</td><td class="r mono">' + r.y24 + '</td><td class="r mono"><strong>' + r.y26 + '</strong></td><td class="r mono ' + (r.delta >= 0 ? 'c-accent' : 'c-danger') + '" style="font-weight:700;">' + (r.delta >= 0 ? '+' : '') + r.delta + ' pp</td></tr>'
+    ).join('');
+  }
+
+  /* ==========================================================================
+     CAPÍTULO 03 — SIMULADOR 6 VARIABLES + FAN CHART ECHARTS (FIG. 04) + REGLAS
+     ========================================================================== */
+  const SIM_SLIDERS = [
+    { key: 'vol',    label: '1. Volumen Comercial', min: -15, max: 25, step: 1, unit: '%', signed: true },
+    { key: 'margin', label: '2. Margen Objetivo',   min: 12,  max: 28, step: 0.5, unit: '%' },
+    { key: 'growth', label: '3. Crecimiento Anual', min: 0,   max: 30, step: 1, unit: '%' },
+    { key: 'eff',    label: '4. Eficiencia Operativa', min: 60, max: 98, step: 1, unit: '%' },
+    { key: 'ret',    label: '5. Retención Clientes', min: 75, max: 99, step: 1, unit: '%' },
+    { key: 'sigma',  label: '6. Volatilidad Mercado (σ)', min: 4, max: 24, step: 1, unit: '%' }
+  ];
+
+  function renderCap03() {
+    const p = Charts.pal();
+    const s = STATE.sim;
+
+    // Build 6 sliders once in-place so dragging never loses pointer capture
+    const host = $('simSlidersHost');
+    if (!host.dataset.built) {
+      host.innerHTML = SIM_SLIDERS.map(sl =>
+        '<div class="slider-block">' +
+          '<div class="slider-head"><span>' + sl.label + '</span><strong class="mono c-accent" id="simVal_' + sl.key + '"></strong></div>' +
+          '<input type="range" class="ed-range" id="simIn_' + sl.key + '" data-simk="' + sl.key + '" min="' + sl.min + '" max="' + sl.max + '" step="' + sl.step + '">' +
+        '</div>'
+      ).join('');
+      host.querySelectorAll('[data-simk]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          STATE.sim[inp.getAttribute('data-simk')] = Number(inp.value);
+          STATE.simPreset = 'custom';
+          $('simPresetSeg').querySelectorAll('[data-sp]').forEach(b => b.classList.remove('active'));
+          renderCap03();
+        });
+      });
+      host.dataset.built = '1';
+    }
+    SIM_SLIDERS.forEach(sl => {
+      const v = s[sl.key];
+      const fmt = (sl.signed && v > 0 ? '+' : '') + (sl.step < 1 ? v.toFixed(1).replace('.', ',') : v) + sl.unit;
+      $('simVal_' + sl.key).textContent = fmt;
+      const inp = $('simIn_' + sl.key);
+      if (document.activeElement !== inp) inp.value = String(v);
+    });
+
+    // Compute 12-month P10 / P50 / P90 fan trajectories
+    const rulesBonus = STATE.simRules.filter(r => r.active).reduce((sum, r) => sum + r.bonus, 0);
+    const months = ['M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'M7', 'M8', 'M9', 'M10', 'M11', 'M12'];
+    const baseMonthly = 1600; // €1.6M/month baseline -> €19.2M/yr
+    const driftFactor = 1 + (s.vol / 100) * 0.55 + (s.growth / 100) * 0.65 + ((s.ret - 90) / 100) * 0.8 + ((s.eff - 80) / 100) * 0.35;
+    const p10 = [], p50 = [], p90 = [], band = [], metaArr = [];
+    let cum = 0;
+    for (let i = 0; i < 12; i++) {
+      const wave = 1 + Math.sin((i + 1) * 0.6 + STATE.simSeed * 1.4) * (s.sigma / 100) * 0.18;
+      cum += baseMonthly * (driftFactor / 1) * wave * (1 + i * 0.008);
+      const spread = cum * (s.sigma / 100) * Math.sqrt((i + 1) / 12) * 1.28;
+      const low = Math.round(cum - spread);
+      const mid = Math.round(cum);
+      const high = Math.round(cum + spread);
+      p10.push(low); p50.push(mid); p90.push(high); band.push(high - low);
+      metaArr.push(Math.round((i + 1) * 1750));
+    }
+
+    const finalRevK = p50[11];
+    const effMarginPct = Math.min(34, s.margin + rulesBonus + (s.eff - 80) * 0.08);
+    const ebitdaK = Math.round(finalRevK * (effMarginPct / 100));
+    const targetRevK = metaArr[11];
+    const probGoal = Math.max(12, Math.min(97, Math.round(50 + ((finalRevK - targetRevK) / (p90[11] - p50[11] || 1)) * 38)));
+
+    $('simMetRev').textContent = fmtEurM(finalRevK);
+    $('simMetEbitda').textContent = fmtEurM(ebitdaK);
+    $('simMetP10').textContent = fmtEurM(p10[11]);
+    $('simMetProb').textContent = probGoal + '%';
+    $('simStatusTag').textContent = probGoal >= 65 ? 'Alta Probabilidad Meta' : (probGoal >= 45 ? 'En Corredor Objetivo' : 'Alerta: Bajo Meta');
+    $('simStatusTag').className = 'tag ' + (probGoal >= 65 ? 'tag-accent' : (probGoal >= 45 ? 'tag-warn' : 'tag-danger'));
+
+    const ch = Charts.get('chartFig04');
+    if (!ch) {
+      if (!hasEcharts) fallbackSvgFan('chartFig04', months, p10, p50, p90, targetRevK);
+    } else {
+      ch.setOption({
+        animationDuration: 340,
+        tooltip: {
+          trigger: 'axis',
+          backgroundColor: p.band, borderColor: p.ink, borderWidth: 1,
+          textStyle: { color: p.bandInk, fontFamily: 'Geist Mono', fontSize: 11 },
+          formatter: params => {
+            const i = params[0].dataIndex;
+            return '<div style="font-weight:700;margin-bottom:4px;">Proyección ' + months[i] + '</div>' +
+              '<div style="display:grid;grid-template-columns:auto auto;gap:2px 14px;">' +
+              '<span style="opacity:.75">Banda P90:</span><strong>' + fmtEurK(p90[i]) + '</strong>' +
+              '<span style="opacity:.75">Esperado P50:</span><strong>' + fmtEurK(p50[i]) + '</strong>' +
+              '<span style="opacity:.75">Suelo P10:</span><strong>' + fmtEurK(p10[i]) + '</strong>' +
+              '<span style="opacity:.75">Meta acum.:</span><strong>' + fmtEurK(metaArr[i]) + '</strong>' +
+              '</div>';
+          }
+        },
+        grid: { left: 16, right: 18, top: 24, bottom: 26, containLabel: true },
+        xAxis: { type: 'category', boundaryGap: false, data: months, axisLine: { lineStyle: { color: p.rule } }, axisLabel: { color: p.muted, fontFamily: 'Geist Mono', fontSize: 10.5 } },
+        yAxis: { type: 'value', axisLabel: { color: p.muted, fontFamily: 'Geist Mono', fontSize: 10.5, formatter: v => fmtEurM(v) }, splitLine: { lineStyle: { color: p.rule } } },
+        series: [
+          { name: 'Base P10', type: 'line', stack: 'fan', symbol: 'none', lineStyle: { opacity: 0 }, areaStyle: { opacity: 0 }, data: p10 },
+          { name: 'Banda P10–P90', type: 'line', stack: 'fan', symbol: 'none', lineStyle: { width: 1, color: p.c2, opacity: 0.35 }, areaStyle: { color: p.c2, opacity: 0.14 }, data: band },
+          { name: 'Meta Acumulada', type: 'line', symbol: 'none', lineStyle: { width: 1.5, type: 'dashed', color: p.accent2 }, data: metaArr },
+          { name: 'Esperado P50', type: 'line', smooth: 0.28, symbol: 'none', lineStyle: { width: 2.6, color: p.accent }, data: p50 }
+        ]
+      }, true);
+    }
+
+    $('tbl04Body').innerHTML = [2, 5, 8, 11].map(i =>
+      '<tr><td class="mono"><strong>' + months[i] + '</strong></td><td class="r mono">' + fmtEurK(p10[i]) + '</td><td class="r mono c-accent"><strong>' + fmtEurK(p50[i]) + '</strong></td><td class="r mono">' + fmtEurK(p90[i]) + '</td><td class="r mono">' + fmtEurK(metaArr[i]) + '</td></tr>'
+    ).join('');
+
+    // Governance Rules Ledger
+    const actN = STATE.simRules.filter(r => r.active).length;
+    $('simRulesActiveLbl').textContent = actN + ' de ' + STATE.simRules.length + ' reglas activas (+' + rulesBonus.toFixed(1).replace('.', ',') + ' pp margen)';
+    $('simRulesHost').innerHTML = STATE.simRules.map(r =>
+      '<div class="rule-row' + (r.active ? '' : ' off') + '">' +
+        '<div><strong>' + r.name + '</strong><div class="mono c-muted" style="font-size:10.5px;">' + r.id + '</div></div>' +
+        '<div class="mono c-muted" style="font-size:11.5px;">' + r.trigger + '</div>' +
+        '<div class="mono c-accent" style="font-weight:600;">' + r.impact + '</div>' +
+        '<div>' + (r.active ? '<span class="tag tag-accent">Activa</span>' : '<span class="tag">Pausada</span>') + '</div>' +
+        '<button class="ed-switch' + (r.active ? ' on' : '') + '" data-rtog="' + r.id + '" role="switch" aria-checked="' + r.active + '" aria-label="Activar ' + r.name + '"></button>' +
+      '</div>'
+    ).join('');
+    $('simRulesHost').querySelectorAll('[data-rtog]').forEach(sw => {
+      sw.addEventListener('click', () => {
+        const rl = STATE.simRules.find(x => x.id === sw.getAttribute('data-rtog'));
+        if (!rl) return;
+        rl.active = !rl.active;
+        renderCap03();
+        toast('Regla ' + rl.id + (rl.active ? ' activada' : ' pausada'));
+      });
+    });
+  }
+
+  /* ==========================================================================
+     CAPÍTULO 04 — HEATMAP 5×6 (FIG. 05) & SCATTER MULTI-FORMA + OLS (FIG. 06)
+     ========================================================================== */
+  function computeOls(pts) {
+    const n = pts.length; if (n < 2) return null;
+    const mx = pts.reduce((s, p) => s + p.x, 0) / n;
+    const my = pts.reduce((s, p) => s + p.y, 0) / n;
+    let ssxx = 0, ssyy = 0, ssxy = 0;
+    pts.forEach(pt => { const dx = pt.x - mx, dy = pt.y - my; ssxx += dx * dx; ssyy += dy * dy; ssxy += dx * dy; });
+    if (ssxx === 0) return null;
+    const slope = ssxy / ssxx, intercept = my - slope * mx, r2 = ssyy === 0 ? 1 : (ssxy * ssxy) / (ssxx * ssyy);
+    return { n, slope, intercept, r2 };
+  }
+
+  function renderCap04() {
+    const p = Charts.pal();
+    const tr = STATE.hmThresh;
+    $('hmThreshVal').textContent = tr + '%';
+
+    // FIG. 05 Heatmap 5x6
+    let matches = 0;
+    const L = 98, T = 26, cW = 72, rH = 38;
+    const W = L + HM_COLS.length * cW + 10, H = T + HM_ROWS.length * rH + 30;
+    let hm = '';
+    HM_COLS.forEach((c, ci) => { hm += '<text x="' + (L + ci * cW + cW / 2) + '" y="15" text-anchor="middle" fill="' + p.muted + '" font-family="Geist Mono" font-size="10" font-weight="600">' + c + '</text>'; });
+    HM_ROWS.forEach((row, ri) => {
+      const y = T + ri * rH;
+      hm += '<text x="0" y="' + (y + rH / 2 + 4) + '" fill="' + p.ink + '" font-family="Geist, sans-serif" font-size="11" font-weight="600">' + row.area + '</text>';
+      row.vals.forEach((v, ci) => {
+        const x = L + ci * cW, ok = v >= tr; if (ok) matches++;
+        const col = v >= 75 ? p.accent : (v >= 55 ? p.accent2 : p.danger);
+        const op = (0.16 + ((v - 40) / 60) * 0.56).toFixed(2);
+        hm += '<g class="hm-cell' + (ok ? '' : ' dim') + '" data-hr="' + ri + '" data-hc="' + ci + '" data-hv="' + v + '">' +
+          '<rect x="' + (x + 2) + '" y="' + (y + 2) + '" width="' + (cW - 4) + '" height="' + (rH - 4) + '" fill="' + col + '" fill-opacity="' + op + '" stroke="' + (ok ? col : p.rule) + '" stroke-width="' + (ok ? '1.3' : '0.8') + '"/>' +
+          '<text x="' + (x + cW / 2) + '" y="' + (y + rH / 2 + 4) + '" text-anchor="middle" fill="' + p.ink + '" font-family="Geist Mono" font-size="10.5" font-weight="700">' + v + '%</text>' +
+        '</g>';
+      });
+    });
+    const ly = H - 10;
+    hm += '<rect x="' + L + '" y="' + (ly - 8) + '" width="10" height="10" fill="' + p.danger + '" fill-opacity="0.55"/><text x="' + (L + 14) + '" y="' + ly + '" fill="' + p.muted + '" font-family="Geist Mono" font-size="9.5">&lt;55% Alerta</text>' +
+      '<rect x="' + (L + 104) + '" y="' + (ly - 8) + '" width="10" height="10" fill="' + p.accent2 + '" fill-opacity="0.55"/><text x="' + (L + 118) + '" y="' + ly + '" fill="' + p.muted + '" font-family="Geist Mono" font-size="9.5">55–74% Medio</text>' +
+      '<rect x="' + (L + 216) + '" y="' + (ly - 8) + '" width="10" height="10" fill="' + p.accent + '" fill-opacity="0.62"/><text x="' + (L + 230) + '" y="' + ly + '" fill="' + p.muted + '" font-family="Geist Mono" font-size="9.5">≥75% Óptimo</text>';
+
+    $('hmMatchBadge').textContent = matches + ' de 30 celdas';
+    $('fig05Svg').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="FIG 05 Heatmap 5 por 6">' + hm + '</svg>';
+    const cells = $('fig05Svg').querySelectorAll('.hm-cell');
+    cells.forEach(g => {
+      g.addEventListener('mousemove', evt => {
+        const ri = Number(g.getAttribute('data-hr')), ci = Number(g.getAttribute('data-hc')), v = Number(g.getAttribute('data-hv'));
+        cells.forEach(o => o.classList.toggle('dim', Number(o.getAttribute('data-hr')) !== ri && Number(o.getAttribute('data-hc')) !== ci));
+        showTip(evt, '<strong>' + HM_ROWS[ri].area + ' · ' + HM_COLS[ci] + '</strong><br>Cumplimiento: <strong>' + v + '%</strong>');
+      });
+      g.addEventListener('mouseleave', () => {
+        hideTip();
+        cells.forEach(o => o.classList.toggle('dim', Number(o.getAttribute('data-hv')) < STATE.hmThresh));
+      });
+    });
+    $('tbl05Body').innerHTML = HM_ROWS.map(r => '<tr><td>' + r.area + '</td>' + r.vals.map(v => '<td class="r mono">' + v + '%</td>').join('') + '</tr>').join('');
+
+    // FIG. 06 Scatter Multi-Forma + Real OLS
+    const syms = ['●', '■', '▲', '◆'];
+    const cols = [p.c1, p.c2, p.c3, p.c4];
+    $('scCatFilters').innerHTML = SC_CATS.map((c, i) =>
+      '<button class="ed-btn ed-btn-xs mono' + (STATE.scCats[c] ? ' ed-btn-primary' : '') + '" data-sc="' + c + '">' + syms[i] + ' ' + c + '</button>'
+    ).join('');
+    $('scCatFilters').querySelectorAll('[data-sc]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const cat = btn.getAttribute('data-sc');
+        if (STATE.scCats[cat] && SC_CATS.filter(k => STATE.scCats[k]).length <= 1) return;
+        STATE.scCats[cat] = !STATE.scCats[cat];
+        renderCap04();
+      });
+    });
+
+    const activePts = SC_DATA.filter(pt => STATE.scCats[pt.cat]);
+    const ols = computeOls(activePts);
+    $('scOlsReadout').textContent = ols
+      ? 'n=' + ols.n + ' · y=' + ols.slope.toFixed(2).replace('.', ',') + 'x+' + ols.intercept.toFixed(2).replace('.', ',') + ' · R²=' + ols.r2.toFixed(3).replace('.', ',')
+      : 'Selecciona ≥ 2 puntos';
+
+    const SW = 540, SH = 282, SL = 46, SR = 20, ST = 18, SB = 42;
+    const xM = x => SL + ((x - 5) / 55) * (SW - SL - SR);
+    const yM = y => ST + (1 - y / 55) * (SH - ST - SB);
+    let sc = '';
+    [0, 15, 30, 45].forEach(yv => {
+      const y = yM(yv);
+      sc += '<line x1="' + SL + '" y1="' + y + '" x2="' + (SW - SR) + '" y2="' + y + '" stroke="' + p.rule + '"/>';
+      sc += '<text x="' + (SL - 7) + '" y="' + (y + 3.5) + '" text-anchor="end" fill="' + p.muted + '" font-family="Geist Mono" font-size="9.5">' + yv + '%</text>';
+    });
+    [10, 20, 30, 40, 50, 60].forEach(xv => {
+      const x = xM(xv);
+      sc += '<line x1="' + x + '" y1="' + ST + '" x2="' + x + '" y2="' + (SH - SB) + '" stroke="' + p.rule + '"/>';
+      sc += '<text x="' + x + '" y="' + (SH - SB + 15) + '" text-anchor="middle" fill="' + p.muted + '" font-family="Geist Mono" font-size="9.5">' + xv + 'h</text>';
+    });
+    sc += '<text x="' + ((SL + SW - SR) / 2) + '" y="' + (SH - 6) + '" text-anchor="middle" fill="' + p.muted + '" font-family="Geist Mono" font-size="9.5">Horas formación anual (X) vs. Mejora productiva % (Y)</text>';
+
+    if (ols && STATE.scShowOls) {
+      const y1 = Math.max(0, Math.min(54, ols.slope * 8 + ols.intercept));
+      const y2 = Math.max(0, Math.min(54, ols.slope * 58 + ols.intercept));
+      sc += '<line x1="' + xM(8) + '" y1="' + yM(y1) + '" x2="' + xM(58) + '" y2="' + yM(y2) + '" stroke="' + p.ink + '" stroke-dasharray="5 3" stroke-width="1.8"/>';
+    }
+    activePts.forEach((pt, idx) => {
+      const ci = SC_CATS.indexOf(pt.cat), cx = xM(pt.x), cy = yM(pt.y), col = cols[ci];
+      if (ci === 0) sc += '<circle cx="' + cx + '" cy="' + cy + '" r="5.4" fill="' + col + '" data-spi="' + idx + '" style="cursor:pointer;"/>';
+      else if (ci === 1) sc += '<rect x="' + (cx - 5) + '" y="' + (cy - 5) + '" width="10" height="10" fill="' + col + '" data-spi="' + idx + '" style="cursor:pointer;"/>';
+      else if (ci === 2) sc += '<polygon points="' + cx + ',' + (cy - 6) + ' ' + (cx + 6) + ',' + (cy + 5) + ' ' + (cx - 6) + ',' + (cy + 5) + '" fill="' + col + '" data-spi="' + idx + '" style="cursor:pointer;"/>';
+      else sc += '<polygon points="' + cx + ',' + (cy - 6) + ' ' + (cx + 6) + ',' + cy + ' ' + cx + ',' + (cy + 6) + ' ' + (cx - 6) + ',' + cy + '" fill="' + col + '" data-spi="' + idx + '" style="cursor:pointer;"/>';
+    });
+
+    $('fig06Svg').innerHTML = '<svg viewBox="0 0 ' + SW + ' ' + SH + '" role="img" aria-label="FIG 06 Dispersión OLS">' + sc + '</svg>';
+    $('fig06Svg').querySelectorAll('[data-spi]').forEach(el => {
+      el.addEventListener('mousemove', evt => {
+        const pt = activePts[Number(el.getAttribute('data-spi'))];
+        showTip(evt, '<strong>' + pt.team + ' · ' + pt.cat + '</strong><br>Formación: ' + pt.x + ' h<br>Mejora: <strong>+' + pt.y + '%</strong>');
+      });
+      el.addEventListener('mouseleave', hideTip);
+    });
+    $('tbl06Body').innerHTML = activePts.map(pt => '<tr><td class="mono">' + pt.team + '</td><td>' + pt.cat + '</td><td class="r mono">' + pt.x + ' h</td><td class="r mono">+' + pt.y + '%</td></tr>').join('');
+  }
+
+  /* ==========================================================================
+     CAPÍTULO 05 — WAFFLE 10×10 (FIG. 07A) + LIKERT DIVERGENTE (FIG. 07B)
+     ========================================================================== */
+  function renderCap05() {
+    const p = Charts.pal();
+    const seg = WAFFLE_SEGS[STATE.wfSeg];
+
+    // Waffle 10x10 SVG (zero clipping W=248)
+    const cell = 18, gap = 3, step = cell + gap, pad = 16;
+    const W = 248, H = 10 * step + 50;
+    let wf = '<defs><pattern id="folioHatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="6" stroke="' + p.accent2 + '" stroke-width="2.2"/></pattern></defs>';
+    for (let i = 0; i < 100; i++) {
+      const col = i % 10, row = 9 - Math.floor(i / 10);
+      const x = pad + col * step, y = 4 + row * step;
+      let fill = 'none', stroke = p.ink, sw = '1.2';
+      if (i < seg.cons) { fill = p.accent; stroke = p.accent; sw = '0.8'; }
+      else if (i < seg.cons + seg.desp) { fill = 'url(#folioHatch)'; stroke = p.accent2; sw = '1.1'; }
+      wf += '<rect x="' + x + '" y="' + y + '" width="' + cell + '" height="' + cell + '" rx="1" fill="' + fill + '" stroke="' + stroke + '" stroke-width="' + sw + '"/>';
+    }
+    const ly = 10 * step + 20;
+    wf += '<rect x="2" y="' + ly + '" width="11" height="11" fill="' + p.accent + '"/><text x="16" y="' + (ly + 9.5) + '" fill="' + p.ink + '" font-family="Geist Mono" font-size="9.5">' + seg.cons + '% Cons.</text>' +
+      '<rect x="84" y="' + ly + '" width="11" height="11" fill="url(#folioHatch)" stroke="' + p.accent2 + '"/><text x="98" y="' + (ly + 9.5) + '" fill="' + p.ink + '" font-family="Geist Mono" font-size="9.5">' + seg.desp + '% Desp.</text>' +
+      '<rect x="166" y="' + ly + '" width="11" height="11" fill="none" stroke="' + p.ink + '"/><text x="180" y="' + (ly + 9.5) + '" fill="' + p.ink + '" font-family="Geist Mono" font-size="9.5">' + seg.plan + '% Plan.</text>';
+    $('fig07aSvg').innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" style="max-width:280px;" role="img" aria-label="FIG 07A Waffle 10 por 10">' + wf + '</svg>';
+    $('wfReadingNote').innerHTML = '<strong>Lectura ' + seg.label + ':</strong> ' + seg.note;
+
+    // Diverging 5-Level Likert SVG (wide breathing room RPad=52)
+    const shift = STATE.wfSeg === 'ent' ? 5 : (STATE.wfSeg === 'pymes' ? -5 : 0);
+    const rows = LIKERT_BASE.map((r, idx) => {
+      const d1 = Math.max(2, r.v[0] - Math.round(shift / 2));
+      const d2 = Math.max(4, r.v[1] - Math.round(shift / 2));
+      const a2 = Math.min(48, r.v[4] + shift);
+      const a1 = r.v[3];
+      const neu = 100 - d1 - d2 - a1 - a2;
+      return { orig: idx, item: r.item, v: [d1, d2, neu, a1, a2], agree: a1 + a2 };
+    });
+    if (STATE.lkSort === 'agree') rows.sort((a, b) => b.agree - a.agree);
+
+    const LW = 480, LH = 244, LPad = 154, RPad = 52;
+    const centerX = LPad + (LW - LPad - RPad) * 0.34;
+    const scale = (LW - LPad - RPad) / 145;
+    let lk = '<line x1="' + centerX + '" y1="18" x2="' + centerX + '" y2="' + (LH - 28) + '" stroke="' + p.ink + '" stroke-dasharray="3 2" stroke-width="1"/>';
+    lk += '<text x="' + centerX + '" y="12" text-anchor="middle" fill="' + p.muted + '" font-family="Geist Mono" font-size="9.5">0% Neutral</text>';
+    rows.forEach((r, i) => {
+      const y = 26 + i * 37;
+      const [d1, d2, neu, a1, a2] = r.v;
+      const hN = (neu / 2) * scale, wD2 = d2 * scale, wD1 = d1 * scale, wA1 = a1 * scale, wA2 = a2 * scale;
+      lk += '<text x="0" y="' + (y + 13) + '" fill="' + p.ink + '" font-family="Geist, sans-serif" font-size="11.5" font-weight="500">' + r.item + '</text>';
+      lk += '<rect x="' + (centerX - hN - wD2 - wD1) + '" y="' + y + '" width="' + wD1 + '" height="18" fill="' + p.danger + '"/>';
+      lk += '<rect x="' + (centerX - hN - wD2) + '" y="' + y + '" width="' + wD2 + '" height="18" fill="' + p.danger + '" fill-opacity="0.45"/>';
+      lk += '<rect x="' + (centerX - hN) + '" y="' + y + '" width="' + (hN * 2) + '" height="18" fill="' + p.rule + '"/>';
+      lk += '<rect x="' + (centerX + hN) + '" y="' + y + '" width="' + wA1 + '" height="18" fill="' + p.accent + '" fill-opacity="0.48"/>';
+      lk += '<rect x="' + (centerX + hN + wA1) + '" y="' + y + '" width="' + wA2 + '" height="18" fill="' + p.accent + '"/>';
+      lk += '<text x="' + (LW - 2) + '" y="' + (y + 13) + '" text-anchor="end" fill="' + p.accent + '" font-family="Geist Mono" font-size="11" font-weight="700">' + r.agree + '%</text>';
+    });
+    const lky = LH - 8;
+    lk += '<rect x="' + LPad + '" y="' + (lky - 8) + '" width="9" height="9" fill="' + p.danger + '"/><text x="' + (LPad + 13) + '" y="' + lky + '" fill="' + p.muted + '" font-family="Geist Mono" font-size="9.5">Desacuerdo</text>' +
+      '<rect x="' + (LPad + 90) + '" y="' + (lky - 8) + '" width="9" height="9" fill="' + p.rule + '"/><text x="' + (LPad + 103) + '" y="' + lky + '" fill="' + p.muted + '" font-family="Geist Mono" font-size="9.5">Neutral</text>' +
+      '<rect x="' + (LPad + 162) + '" y="' + (lky - 8) + '" width="9" height="9" fill="' + p.accent + '"/><text x="' + (LPad + 175) + '" y="' + lky + '" fill="' + p.muted + '" font-family="Geist Mono" font-size="9.5">De acuerdo</text>';
+
+    $('fig07bSvg').innerHTML = '<svg viewBox="0 0 ' + LW + ' ' + LH + '" role="img" aria-label="FIG 07B Barras divergentes Likert">' + lk + '</svg>';
+    $('tbl07Body').innerHTML = rows.map(r =>
+      '<tr><td>' + r.item + '</td><td class="r mono">' + r.v[0] + '%</td><td class="r mono">' + r.v[1] + '%</td><td class="r mono">' + r.v[2] + '%</td><td class="r mono">' + r.v[3] + '%</td><td class="r mono">' + r.v[4] + '%</td><td class="r mono c-accent" style="font-weight:700;">' + r.agree + '%</td></tr>'
+    ).join('');
+  }
+
+  /* ==========================================================================
+     CAPÍTULO 06 — WATERFALL ECHARTS + 4 SLIDERS DE SENSIBILIDAD (FIG. 08)
+     ========================================================================== */
+  const WF_SLIDERS = [
+    { key: 'vol',    label: '1. Contribución Volumen', min: -400, max: 1600, step: 20 },
+    { key: 'precio', label: '2. Efecto Precio / Mix',  min: -400, max: 800,  step: 20 },
+    { key: 'costes', label: '3. Impacto Costes',       min: -700, max: 300,  step: 20 },
+    { key: 'bajas',  label: '4. Rotación / Bajas',     min: -600, max: 100,  step: 20 }
+  ];
+
+  function renderCap06() {
+    const p = Charts.pal();
+    const w = STATE.wfall;
+    const base = STATE.wfallBase;
+
+    const host = $('wfSlidersHost');
+    if (!host.dataset.built) {
+      host.innerHTML = WF_SLIDERS.map(sl =>
+        '<div class="slider-block">' +
+          '<div class="slider-head"><span>' + sl.label + '</span><strong class="mono" id="wfSlVal_' + sl.key + '"></strong></div>' +
+          '<input type="range" class="ed-range" id="wfSlIn_' + sl.key + '" data-wfk="' + sl.key + '" min="' + sl.min + '" max="' + sl.max + '" step="' + sl.step + '">' +
+        '</div>'
+      ).join('');
+      host.querySelectorAll('[data-wfk]').forEach(inp => {
+        inp.addEventListener('input', () => {
+          STATE.wfall[inp.getAttribute('data-wfk')] = Number(inp.value);
+          STATE.wfallPreset = 'custom';
+          $('wfPresetSeg').querySelectorAll('[data-wfp]').forEach(b => b.classList.remove('active'));
+          renderCap06();
+        });
+      });
+      host.dataset.built = '1';
+    }
+    WF_SLIDERS.forEach(sl => {
+      const v = w[sl.key];
+      const vEl = $('wfSlVal_' + sl.key);
+      vEl.textContent = fmtEurK(v, true);
+      vEl.className = 'mono ' + (v < 0 ? 'c-danger' : 'c-accent');
+      const inp = $('wfSlIn_' + sl.key);
+      if (document.activeElement !== inp) inp.value = String(v);
+    });
+
+    const rawSteps = [
+      { k: 'Base', t: 'base', v: base },
+      { k: 'Volumen', t: 'delta', v: w.vol },
+      { k: 'Precio', t: 'delta', v: w.precio },
+      { k: 'Costes', t: 'delta', v: w.costes },
+      { k: 'Bajas', t: 'delta', v: w.bajas }
+    ];
+    let run = 0;
+    const bars = rawSteps.map(st => {
+      if (st.t === 'base') { run = st.v; return { k: st.k, t: 'base', v: st.v, y0: 0, y1: st.v, end: run }; }
+      const start = run; run += st.v;
+      return { k: st.k, t: st.v >= 0 ? 'pos' : 'neg', v: st.v, y0: Math.min(start, run), y1: Math.max(start, run), end: run };
+    });
+    bars.push({ k: 'Neto Final', t: 'final', v: run, y0: 0, y1: run, end: run });
+
+    const netDelta = run - base;
+    $('wfKpiBase').textContent = fmtEurK(base);
+    $('wfKpiDelta').textContent = fmtEurK(netDelta, true);
+    $('wfKpiDelta').className = 'm4-val ' + (netDelta >= 0 ? 'c-accent' : 'c-danger');
+    $('wfKpiFinal').textContent = fmtEurK(run);
+
+    const prName = WFALL_PRESETS[STATE.wfallPreset] ? WFALL_PRESETS[STATE.wfallPreset].label : 'Personalizado';
+    $('fig08Source').textContent = 'Fuente: Control de Gestión · Escenario ' + prName + ' (Neto Final: ' + fmtEurK(run) + ')';
+    $('wfSummaryNote').innerHTML = '<strong>Diagnóstico ' + prName + ':</strong> el saldo neto de <strong class="mono">' + fmtEurK(netDelta, true) + '</strong> sitúa el trimestre en <strong class="mono">' + fmtEurK(run) + '</strong> (' + ((netDelta / base) * 100 >= 0 ? '+' : '') + ((netDelta / base) * 100).toFixed(1).replace('.', ',') + '% sobre base).';
+
+    const ch = Charts.get('chartFig08');
+    if (!ch) {
+      if (!hasEcharts) fallbackSvgWaterfall('chartFig08', bars);
+    } else {
+      const cats = bars.map(b => b.k);
+      const assist = bars.map(b => b.y0);
+      const heights = bars.map(b => ({
+        value: Math.max(0, b.y1 - b.y0),
+        rawVal: b.v,
+        endVal: b.end,
+        kind: b.t,
+        itemStyle: { color: b.t === 'base' ? p.unit : (b.t === 'final' ? p.ink : (b.t === 'pos' ? p.accent : p.danger)) }
+      }));
+
+      ch.setOption({
+        animationDuration: 300,
+        tooltip: {
+          trigger: 'axis',
+          axisPointer: { type: 'shadow' },
+          backgroundColor: p.band, borderColor: p.ink, borderWidth: 1,
+          textStyle: { color: p.bandInk, fontFamily: 'Geist Mono', fontSize: 11 },
+          formatter: params => {
+            const b = bars[params[0].dataIndex];
+            return '<strong>' + b.k + '</strong><br>Importe: <strong>' + fmtEurK(b.v, b.t === 'pos' || b.t === 'neg') + '</strong><br>Acumulado: ' + fmtEurK(b.end);
+          }
+        },
+        grid: { left: 16, right: 16, top: 28, bottom: 26, containLabel: true },
+        xAxis: { type: 'category', data: cats, axisLine: { lineStyle: { color: p.rule } }, axisLabel: { color: p.ink, fontFamily: 'Geist Mono', fontSize: 11, fontWeight: 600 } },
+        yAxis: { type: 'value', axisLabel: { color: p.muted, fontFamily: 'Geist Mono', fontSize: 10.5, formatter: v => fmtEurK(v) }, splitLine: { lineStyle: { color: p.rule } } },
+        series: [
+          { name: 'Base Invisible', type: 'bar', stack: 'wf', silent: true, itemStyle: { color: 'transparent' }, data: assist },
+          {
+            name: 'Puente €k',
+            type: 'bar',
+            stack: 'wf',
+            barMaxWidth: 44,
+            label: { show: true, position: 'top', fontFamily: 'Geist Mono', fontSize: 10.5, fontWeight: 700, color: p.ink, formatter: prm => fmtEurK(prm.data.rawVal, prm.data.kind === 'pos' || prm.data.kind === 'neg') },
+            data: heights
+          }
+        ]
+      }, true);
+    }
+
+    $('tbl08Body').innerHTML = bars.map(b =>
+      '<tr><td><strong>' + b.k + '</strong></td><td>' + (b.t === 'base' || b.t === 'final' ? 'Total' : (b.t === 'pos' ? 'Contribución +' : 'Impacto −')) + '</td><td class="r mono ' + (b.t === 'neg' ? 'c-danger' : '') + '">' + fmtEurK(b.v, b.t === 'pos' || b.t === 'neg') + '</td><td class="r mono"><strong>' + fmtEurK(b.end) + '</strong></td></tr>'
+    ).join('');
+  }
+
+  /* ==========================================================================
+     CAPÍTULO 07 — ÍNDICE OPERATIVO, SPARKLINES, CSV & DRAWER DE APROBACIÓN
+     ========================================================================== */
+  function statusTag(st) {
+    if (st === 'PENDING') return '<span class="tag tag-warn">Pendiente</span>';
+    if (st === 'APPROVED') return '<span class="tag tag-accent">Aprobada</span>';
+    return '<span class="tag tag-danger">Rechazada</span>';
+  }
+
+  function sparkSvg(vals, col) {
+    const min = Math.min.apply(null, vals), max = Math.max.apply(null, vals), sp = max - min || 1;
+    const pts = vals.map((v, i) => ((i / (vals.length - 1)) * 54).toFixed(1) + ',' + (16 - ((v - min) / sp) * 12).toFixed(1)).join(' ');
+    return '<svg width="56" height="18" viewBox="0 0 56 18" style="vertical-align:middle;"><polyline fill="none" stroke="' + col + '" stroke-width="1.6" points="' + pts + '"/></svg>';
+  }
+
+  function getFilteredUnits() {
+    const q = STATE.idxSearch.trim().toLowerCase();
+    const regFilter = STATE.idxRegion !== 'ALL' ? STATE.idxRegion : STATE.filterRegion;
+    const arr = STATE.units.filter(u => {
+      if (regFilter !== 'ALL' && u.region !== regFilter) return false;
+      if (STATE.idxStatus !== 'ALL' && u.status !== STATE.idxStatus) return false;
+      if (q && !(u.name.toLowerCase().includes(q) || u.owner.toLowerCase().includes(q) || u.region.toLowerCase().includes(q) || u.id.toLowerCase().includes(q))) return false;
+      return true;
+    });
+    const k = STATE.idxSort.key, d = STATE.idxSort.dir;
+    arr.sort((a, b) => (a[k] < b[k] ? -1 * d : (a[k] > b[k] ? 1 * d : 0)));
+    return arr;
+  }
+
+  function renderCap07() {
+    const p = Charts.pal();
+    const rows = getFilteredUnits();
+    const pend = STATE.units.filter(u => u.status === 'PENDING').length;
+    $('mhPendingBadge').textContent = String(pend);
+    $('mhPendingBadge').style.display = pend > 0 ? 'inline-block' : 'none';
+
+    const fb = $('s7FilterBadge');
+    fb.style.display = STATE.filterRegion === 'ALL' ? 'none' : 'inline-flex';
+    fb.textContent = 'Filtro Cap. 01: ' + STATE.filterRegion;
+    $('idxRowCount').textContent = 'Mostrando ' + rows.length + ' de ' + STATE.units.length + ' unidades';
+    $('fig09Source').textContent = 'Fuente: Registro Consolidado de Unidades · ' + rows.length + ' registros visibles (CSV exporta la vista filtrada)';
+
+    if (!rows.length) {
+      $('idxTableBody').innerHTML = '<tr><td colspan="7" style="text-align:center;padding:22px;color:var(--ink-muted);">Sin unidades para los criterios seleccionados.</td></tr>';
+      return;
+    }
+    $('idxTableBody').innerHTML = rows.map(u =>
+      '<tr class="clickable" data-uid="' + u.id + '">' +
+        '<td><strong>' + u.name + '</strong><div class="mono c-muted" style="font-size:10.5px;">' + u.id + ' · ' + u.owner + '</div></td>' +
+        '<td>' + u.region + '</td>' +
+        '<td class="r mono">' + fmtEurK(u.rev) + '</td>' +
+        '<td class="r"><div class="inline-meter"><div class="meter-track"><div class="meter-fill" style="width:' + u.score + '%"></div></div><strong class="mono">' + u.score + '</strong></div></td>' +
+        '<td class="r mono ' + (u.delta >= 0 ? 'c-accent' : 'c-danger') + '" style="font-weight:700;">' + (u.delta >= 0 ? '+' : '') + u.delta + ' pp</td>' +
+        '<td class="r">' + sparkSvg(u.trend, u.delta >= 0 ? p.accent : p.danger) + '</td>' +
+        '<td>' + statusTag(u.status) + '</td>' +
+      '</tr>'
+    ).join('');
+    $('idxTableBody').querySelectorAll('[data-uid]').forEach(tr => {
+      tr.addEventListener('click', () => openDetailDrawer(tr.getAttribute('data-uid')));
+    });
+  }
+
+  function openDetailDrawer(id) {
+    const u = STATE.units.find(x => x.id === id);
+    if (!u) return;
+    STATE.detailId = id;
+    $('detTitle').textContent = u.id + ' · ' + u.name;
+    $('detBody').innerHTML =
+      '<div style="margin-bottom:14px;">' + statusTag(u.status) + ' <span class="tag">' + u.region + '</span></div>' +
+      '<div style="border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);padding:10px 0;margin-bottom:16px;">' +
+        '<div class="kv-row"><span class="c-muted">Responsable</span><strong>' + u.owner + '</strong></div>' +
+        '<div class="kv-row"><span class="c-muted">Facturación Q1</span><strong class="mono">' + fmtEurK(u.rev) + '</strong></div>' +
+        '<div class="kv-row"><span class="c-muted">Índice Operativo</span><strong class="mono c-accent">' + u.score + ' / 100</strong></div>' +
+        '<div class="kv-row"><span class="c-muted">Variación YoY</span><strong class="mono ' + (u.delta >= 0 ? 'c-accent' : 'c-danger') + '">' + (u.delta >= 0 ? '+' : '') + u.delta + ' pp</strong></div>' +
+        '<div class="kv-row"><span class="c-muted">Iniciativa en curso</span><span style="text-align:right;max-width:62%;">' + u.proposal + '</span></div>' +
+      '</div>' +
+      '<div class="kicker" style="margin-bottom:8px;">Trazabilidad de Aprobación</div>' +
+      '<div style="border-left:2px solid var(--rule-strong);padding-left:12px;display:flex;flex-direction:column;gap:9px;font-size:12px;">' +
+        '<div><strong>1. Solicitud registrada</strong><div class="c-muted">Enviada por ' + u.owner + ' con soporte analítico Q1.</div></div>' +
+        '<div><strong>2. Revisión presupuestaria</strong><div class="c-muted">Verificación de encaje en objetivo anual completada.</div></div>' +
+        '<div><strong>3. Resolución Dirección</strong><div class="' + (u.status === 'PENDING' ? 'c-warn' : (u.status === 'REJECTED' ? 'c-danger' : 'c-accent')) + '">' +
+          (u.status === 'PENDING' ? 'Esperando decisión en este panel.' : (u.status === 'REJECTED' ? 'Rechazada (' + (u.checker || 'Dirección') + ')' : 'Aprobada (' + (u.checker || 'Dirección') + ')')) +
+        '</div></div>' +
+      '</div>';
+
+    if (u.status === 'PENDING') {
+      $('detFoot').innerHTML =
+        '<button class="ed-btn ed-btn-danger" id="btnDetReject" style="flex:1;">Rechazar</button>' +
+        '<button class="ed-btn ed-btn-accent" id="btnDetApprove" style="flex:1.6;">Aprobar Iniciativa</button>';
+      $('btnDetApprove').addEventListener('click', () => decideUnit(u.id, 'APPROVED'));
+      $('btnDetReject').addEventListener('click', () => decideUnit(u.id, 'REJECTED'));
+    } else {
+      $('detFoot').innerHTML = '<button class="ed-btn" id="btnDetClose" style="width:100%;">Cerrar Expediente</button>';
+      $('btnDetClose').addEventListener('click', () => $('detailMask').classList.remove('open'));
+    }
+    $('detailMask').classList.add('open');
+  }
+
+  function decideUnit(id, newSt) {
+    const u = STATE.units.find(x => x.id === id);
+    if (!u) return;
+    u.status = newSt;
+    u.checker = 'Dirección General · ' + new Date().toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+    renderCap07();
+    openDetailDrawer(id);
+    updateAiContext();
+    toast(newSt === 'APPROVED' ? 'Iniciativa ' + id + ' aprobada' : 'Iniciativa ' + id + ' rechazada');
+  }
+
+  function exportCsv() {
+    const rows = getFilteredUnits();
+    const lines = ['ID;Unidad;Responsable;Region;Facturacion_EURk;Indice;Var_YoY_pp;Estado'];
+    rows.forEach(u => lines.push([u.id, '"' + u.name + '"', '"' + u.owner + '"', '"' + u.region + '"', u.rev, u.score, u.delta, u.status].join(';')));
+    const blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'folio-indice-operativo.csv';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a); URL.revokeObjectURL(url);
+    toast('CSV descargado (' + rows.length + ' unidades filtradas)');
+  }
+
+  /* ==========================================================================
+     FOLIO AI COPILOT DRAWER (ACCIONES REALES EN ESPAÑOL + TRAZABILIDAD)
+     ========================================================================== */
+  let aiQuickAction = null;
+
+  function updateAiContext() {
+    const th = THEMES.find(x => x.id === STATE.theme);
+    $('aiContextPill').textContent = 'Sincronizado · Cap. 0' + STATE.activeSec + ' · ' + (th ? th.name : STATE.theme);
+    const pend = STATE.units.filter(u => u.status === 'PENDING');
+    if (pend.length) {
+      $('aiProactiveMsg').innerHTML = 'Tienes <strong>' + pend.length + ' iniciativas pendientes</strong> de aprobación en Cap. 07 (destaca <strong>' + pend[0].name + '</strong>).';
+      $('btnAiQuickGo').textContent = 'Revisar pendientes';
+      aiQuickAction = () => runAi('Revisa aprobaciones pendientes');
+    } else {
+      $('aiProactiveMsg').innerHTML = 'Todas las aprobaciones están resueltas. Puedes simular un <strong>Stress Adverso</strong> en Cap. 06 o explorar el <strong>Modo Crecimiento</strong>.';
+      $('btnAiQuickGo').textContent = 'Aplicar Stress Adverso';
+      aiQuickAction = () => runAi('Aplica escenario Stress Adverso');
+    }
+  }
+
+  function addAiMsg(role, html, chips, ctas, trace) {
+    const feed = $('aiFeed');
+    const div = document.createElement('div');
+    div.className = 'ai-msg ' + role;
+    let body = '<div class="ai-bubble">' + html;
+    if (chips && chips.length) body += '<div class="ai-chips">' + chips.map(c => '<span class="tag tag-accent">✓ ' + c + '</span>').join('') + '</div>';
+    if (ctas && ctas.length) body += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">' + ctas.map((c, i) => '<button class="ed-btn ed-btn-xs ed-btn-primary" data-aicta="' + i + '">' + c.label + '</button>').join('') + '</div>';
+    if (trace) body += '<details style="margin-top:7px;font-size:10.5px;color:var(--ink-muted);"><summary class="mono" style="cursor:pointer;color:var(--accent);">Trazabilidad del cálculo</summary><div class="mono" style="margin-top:4px;padding:6px;border:1px solid var(--rule);background:var(--paper);">' + trace + '</div></details>';
+    body += '</div>';
+    div.innerHTML = body;
+    if (ctas && ctas.length) div.querySelectorAll('[data-aicta]').forEach(b => b.addEventListener('click', () => ctas[Number(b.getAttribute('data-aicta'))].fn()));
+    feed.appendChild(div);
+    feed.parentElement.scrollTop = feed.parentElement.scrollHeight;
+  }
+
+  function flashSec(n) {
+    const el = $('sec-' + n); if (!el) return;
+    el.classList.remove('ai-flash'); void el.offsetWidth; el.classList.add('ai-flash');
+  }
+
+  function runAi(raw) {
+    const text = raw.trim(); if (!text) return;
+    $('aiMask').classList.add('open');
+    addAiMsg('user', text);
+    const q = text.toLowerCase();
+
+    if (q.includes('tema') || q.includes('lavender') || q.includes('night') || q.includes('swiss') || q.includes('forest') || q.includes('newsprint')) {
+      const tid = q.includes('lavender') ? 'lavender' : (q.includes('night') || q.includes('oscuro') ? 'night' : (q.includes('swiss') ? 'swiss' : (q.includes('forest') ? 'forest' : 'newsprint')));
+      setTheme(tid);
+      const th = THEMES.find(x => x.id === tid);
+      addAiMsg('ai', 'Tema cambiado a <strong>' + th.name + '</strong>. Todos los gráficos ECharts y SVG han actualizado su paleta WCAG AA en vivo.', ['Tema: ' + th.name]);
+      return;
+    }
+
+    if (q.includes('stress') || q.includes('adverso') || q.includes('cascada') || q.includes('waterfall') || q.includes('puente')) {
+      applyWfallPreset('stress');
+      scrollToSec(6); flashSec(6);
+      const net = STATE.wfallBase + STATE.wfall.vol + STATE.wfall.precio + STATE.wfall.costes + STATE.wfall.bajas;
+      addAiMsg('ai', 'He aplicado el escenario <strong>Stress Adverso</strong> en Cap. 06 (Puente de Valor):<br><br>• Base Q1: <strong>€3.800k</strong><br>• Variación neta: <strong class="c-danger">' + fmtEurK(net - STATE.wfallBase, true) + '</strong><br>• Resultado final: <strong>' + fmtEurK(net) + '</strong>.', ['Cap. 06 Stress Adverso'], [{ label: 'Restaurar Real', fn: () => { applyWfallPreset('real'); toast('Escenario Real restaurado'); } }], 'Base 3800 + Vol(260) + Precio(-90) + Costes(-360) + Bajas(-290) = ' + net);
+      return;
+    }
+
+    if (q.includes('crecimiento') || q.includes('simulador') || q.includes('conservador')) {
+      const pr = q.includes('conservador') ? 'conservador' : 'crecimiento';
+      applySimPreset(pr);
+      scrollToSec(3); flashSec(3);
+      addAiMsg('ai', 'He activado el escenario <strong>' + (pr === 'conservador' ? 'Conservador' : 'Crecimiento') + '</strong> en el Simulador Multivariable (Cap. 03):<br><br>• Ingresos proyectados 12M (P50): <strong>' + $('simMetRev').textContent + '</strong><br>• EBITDA esperado: <strong>' + $('simMetEbitda').textContent + '</strong> · Probabilidad meta: <strong>' + $('simMetProb').textContent + '</strong>.', ['Cap. 03 Simulador: ' + pr]);
+      return;
+    }
+
+    if (q.includes('pendiente') || q.includes('aproba') || q.includes('expediente')) {
+      STATE.idxStatus = 'PENDING';
+      $('idxStatusSeg').querySelectorAll('[data-ist]').forEach(b => b.classList.toggle('active', b.getAttribute('data-ist') === 'PENDING'));
+      renderCap07(); scrollToSec(7); flashSec(7);
+      const pend = STATE.units.filter(u => u.status === 'PENDING');
+      addAiMsg('ai', pend.length ? 'He filtrado el Cap. 07 por <strong>Pendientes de Aprobación</strong> (' + pend.length + '):<br><br>' + pend.map(u => '• <strong>' + u.id + '</strong>: ' + u.name + ' (' + fmtEurK(u.rev) + ')').join('<br>') : 'No quedan iniciativas pendientes de aprobación.', ['Cap. 07 Filtro Pendientes'], pend.length ? [{ label: 'Abrir ' + pend[0].id, fn: () => { $('aiMask').classList.remove('open'); openDetailDrawer(pend[0].id); } }] : []);
+      return;
+    }
+
+    const regHit = REGIONS.find(r => q.includes(r.name.split(' ')[0].toLowerCase()) || (r.name === 'Centro / Iberia' && q.includes('iberia')));
+    if (regHit || q.includes('filtra')) {
+      const target = regHit ? regHit.name : 'Norte / EMEA';
+      STATE.filterRegion = target;
+      STATE.unitGroup = 'region';
+      $('unitGroupSeg').querySelectorAll('[data-ug]').forEach(b => b.classList.toggle('active', b.getAttribute('data-ug') === 'region'));
+      renderCap01(); renderCap07(); updateAiContext(); scrollToSec(1); flashSec(1);
+      const rObj = REGIONS.find(r => r.name === target);
+      addAiMsg('ai', 'Informe filtrado por <strong>' + target + '</strong> en Cap. 01 y Cap. 07:<br><br>• Facturación Q1: <strong>' + fmtEurK(rObj.units * 80) + '</strong> (' + rObj.units + ' bloques)<br>• Margen: <strong>' + rObj.margin.toFixed(1).replace('.', ',') + '%</strong> · SLA: <strong>' + rObj.sla.toFixed(1).replace('.', ',') + '%</strong>.', ['Filtro región: ' + target], [{ label: 'Ver Global', fn: () => { STATE.filterRegion = 'ALL'; renderCap01(); renderCap07(); } }]);
+      return;
+    }
+
+    // Resumen ejecutivo por defecto
+    const pend = STATE.units.filter(u => u.status === 'PENDING').length;
+    addAiMsg('ai', '<strong>Resumen Ejecutivo del Informe:</strong><br><br>• Facturación Q1 consolidada: <strong>€4,80M</strong> (margen 18,4 %, SLA 94,2 %).<br>• Mayor alerta en Cap. 02: <strong>Cadena Suministro (-6 pp)</strong> respecto a 2024.<br>• Evidencia OLS (Cap. 04): la formación explica el <strong>95,8 % (R²)</strong> de la mejora productiva.<br>• Gobierno (Cap. 07): <strong>' + pend + '</strong> iniciativas pendientes de aprobación.', ['Diagnóstico integral'], [{ label: 'Ir a Pendientes', fn: () => runAi('Revisa aprobaciones pendientes') }, { label: 'Probar Stress Adverso', fn: () => runAi('Aplica escenario Stress Adverso') }], 'Fuente única STATE: 60 bloques × €80k = €4.800k | 6 áreas Dumbbell | 20 equipos OLS.');
+  }
+
+  /* ==========================================================================
+     NAVEGACIÓN, TEMAS, PRESETS & ARRANQUE
+     ========================================================================== */
+  function scrollToSec(n) {
+    const s = $('sec-' + n); if (!s) return;
+    s.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    updateMasthead(n);
+  }
+  function updateMasthead(n) {
+    STATE.activeSec = n;
+    const s = $('sec-' + n);
+    if (s) { $('mhFolio').textContent = s.getAttribute('data-folio'); $('mhSecTitle').textContent = s.getAttribute('data-title'); }
+    $('mhPager').querySelectorAll('.pg-btn').forEach(b => b.classList.toggle('active', Number(b.getAttribute('data-sec')) === n));
+    updateAiContext();
+  }
+  function setTheme(tid) {
+    STATE.theme = tid;
+    document.documentElement.setAttribute('data-theme', tid);
+    renderThemesDrawer();
+    requestAnimationFrame(() => renderAll());
+  }
+  function renderThemesDrawer() {
+    $('themeListHost').innerHTML = THEMES.map(t =>
+      '<button class="theme-item' + (STATE.theme === t.id ? ' active' : '') + '" data-tp="' + t.id + '">' +
+        '<div><div style="font-weight:600;font-size:12.5px;">' + t.name + '</div><div class="c-muted" style="font-size:11px;">' + t.desc + '</div></div>' +
+        '<div class="swatches">' + t.swatches.map(c => '<span class="sw" style="background:' + c + '"></span>').join('') + '</div>' +
+      '</button>'
+    ).join('');
+    $('themeListHost').querySelectorAll('[data-tp]').forEach(b => b.addEventListener('click', () => { setTheme(b.getAttribute('data-tp')); toast('Tema: ' + b.querySelector('div div').textContent); }));
+  }
+
+  function applySimPreset(pr) {
+    STATE.simPreset = pr;
+    $('simPresetSeg').querySelectorAll('[data-sp]').forEach(b => b.classList.toggle('active', b.getAttribute('data-sp') === pr));
+    if (pr === 'conservador') STATE.sim = { vol: 2, margin: 17.0, growth: 6, eff: 78, ret: 89, sigma: 14 };
+    else if (pr === 'crecimiento') STATE.sim = { vol: 16, margin: 21.5, growth: 20, eff: 88, ret: 95, sigma: 9 };
+    else STATE.sim = { vol: 8, margin: 18.5, growth: 12, eff: 82, ret: 92, sigma: 10 };
+    renderCap03();
+  }
+
+  function applyWfallPreset(pr) {
+    const d = WFALL_PRESETS[pr]; if (!d) return;
+    STATE.wfallPreset = pr;
+    STATE.wfall = { vol: d.vol, precio: d.precio, costes: d.costes, bajas: d.bajas };
+    $('wfPresetSeg').querySelectorAll('[data-wfp]').forEach(b => b.classList.toggle('active', b.getAttribute('data-wfp') === pr));
+    renderCap06();
+  }
+
+  function renderAll() {
+    renderCap01(); renderCap02(); renderCap03(); renderCap04(); renderCap05(); renderCap06(); renderCap07(); updateAiContext();
+  }
+
+  function bindEvents() {
+    $('mhPager').querySelectorAll('.pg-btn').forEach(b => b.addEventListener('click', () => scrollToSec(Number(b.getAttribute('data-sec')))));
+    $('btnOpenThemes').addEventListener('click', () => $('themesMask').classList.add('open'));
+    $('btnCloseThemes').addEventListener('click', () => $('themesMask').classList.remove('open'));
+    $('themesMask').addEventListener('click', e => { if (e.target === $('themesMask')) $('themesMask').classList.remove('open'); });
+    $('btnOpenAi').addEventListener('click', () => $('aiMask').classList.add('open'));
+    $('btnCloseAi').addEventListener('click', () => $('aiMask').classList.remove('open'));
+    $('aiMask').addEventListener('click', e => { if (e.target === $('aiMask')) $('aiMask').classList.remove('open'); });
+    $('btnCloseDetail').addEventListener('click', () => $('detailMask').classList.remove('open'));
+    $('detailMask').addEventListener('click', e => { if (e.target === $('detailMask')) $('detailMask').classList.remove('open'); });
+
+    $('swCompact').addEventListener('click', () => {
+      STATE.compact = !STATE.compact;
+      document.body.classList.toggle('density-compact', STATE.compact);
+      $('swCompact').classList.toggle('on', STATE.compact);
+      $('swCompact').setAttribute('aria-checked', String(STATE.compact));
+      requestAnimationFrame(() => Charts.resizeAll());
+    });
+
+    document.querySelectorAll('[data-tbl-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const el = $(btn.getAttribute('data-tbl-toggle')); if (!el) return;
+        const open = el.classList.toggle('open');
+        btn.textContent = open ? 'Ocultar tabla de datos ↑' : 'Ver tabla de datos ↓';
+      });
+    });
+
+    $('btnHeroGoSim').addEventListener('click', () => scrollToSec(3));
+    $('btnHeroOpenAi').addEventListener('click', () => $('aiMask').classList.add('open'));
+    $('btnClearRegionFilter').addEventListener('click', () => { STATE.filterRegion = 'ALL'; renderCap01(); renderCap07(); updateAiContext(); });
+    $('unitGroupSeg').querySelectorAll('[data-ug]').forEach(b => b.addEventListener('click', () => {
+      STATE.unitGroup = b.getAttribute('data-ug');
+      $('unitGroupSeg').querySelectorAll('[data-ug]').forEach(x => x.classList.toggle('active', x === b));
+      renderCap01();
+    }));
+
+    $('tlMetricSeg').querySelectorAll('[data-tlm]').forEach(b => b.addEventListener('click', () => {
+      STATE.tlMetric = b.getAttribute('data-tlm');
+      $('tlMetricSeg').querySelectorAll('[data-tlm]').forEach(x => x.classList.toggle('active', x === b));
+      renderCap02();
+    }));
+    $('dbSortSeg').querySelectorAll('[data-dbs]').forEach(b => b.addEventListener('click', () => {
+      STATE.dbSort = b.getAttribute('data-dbs');
+      $('dbSortSeg').querySelectorAll('[data-dbs]').forEach(x => x.classList.toggle('active', x === b));
+      renderCap02();
+    }));
+
+    $('simPresetSeg').querySelectorAll('[data-sp]').forEach(b => b.addEventListener('click', () => applySimPreset(b.getAttribute('data-sp'))));
+    $('btnSimReseed').addEventListener('click', () => { STATE.simSeed += 1; renderCap03(); });
+
+    $('hmSlider').addEventListener('input', e => { STATE.hmThresh = Number(e.target.value); renderCap04(); });
+    $('scOlsToggle').addEventListener('change', e => { STATE.scShowOls = e.target.checked; renderCap04(); });
+
+    $('wfSegGroup').querySelectorAll('[data-wf]').forEach(b => b.addEventListener('click', () => {
+      STATE.wfSeg = b.getAttribute('data-wf');
+      $('wfSegGroup').querySelectorAll('[data-wf]').forEach(x => x.classList.toggle('active', x === b));
+      renderCap05();
+    }));
+    $('lkSortGroup').querySelectorAll('[data-lks]').forEach(b => b.addEventListener('click', () => {
+      STATE.lkSort = b.getAttribute('data-lks');
+      $('lkSortGroup').querySelectorAll('[data-lks]').forEach(x => x.classList.toggle('active', x === b));
+      renderCap05();
+    }));
+
+    $('wfPresetSeg').querySelectorAll('[data-wfp]').forEach(b => b.addEventListener('click', () => applyWfallPreset(b.getAttribute('data-wfp'))));
+    $('btnWfReset').addEventListener('click', () => applyWfallPreset('real'));
+
+    $('btnExportCsv').addEventListener('click', exportCsv);
+    $('idxSearch').addEventListener('input', e => { STATE.idxSearch = e.target.value; renderCap07(); });
+    $('idxRegionSel').addEventListener('change', e => { STATE.idxRegion = e.target.value; renderCap07(); });
+    $('idxStatusSeg').querySelectorAll('[data-ist]').forEach(b => b.addEventListener('click', () => {
+      STATE.idxStatus = b.getAttribute('data-ist');
+      $('idxStatusSeg').querySelectorAll('[data-ist]').forEach(x => x.classList.toggle('active', x === b));
+      renderCap07();
+    }));
+    document.querySelectorAll('th.sortable').forEach(th => th.addEventListener('click', () => {
+      const k = th.getAttribute('data-sort');
+      if (STATE.idxSort.key === k) STATE.idxSort.dir *= -1;
+      else { STATE.idxSort.key = k; STATE.idxSort.dir = -1; }
+      renderCap07();
+    }));
+
+    $('aiForm').addEventListener('submit', e => { e.preventDefault(); const v = $('aiInput').value; $('aiInput').value = ''; runAi(v); });
+    $('aiQuickChips').querySelectorAll('[data-aip]').forEach(b => b.addEventListener('click', () => runAi(b.getAttribute('data-aip'))));
+    $('btnAiQuickGo').addEventListener('click', () => { if (aiQuickAction) aiQuickAction(); });
+    $('btnAiQuickSum').addEventListener('click', () => runAi('Dame un resumen ejecutivo hoy'));
+
+    document.addEventListener('keydown', e => {
+      const tag = (e.target && e.target.tagName) || '';
+      if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') { if (e.key === 'Escape') e.target.blur(); return; }
+      if (e.key === 'j' || e.key === 'J') scrollToSec(Math.min(7, STATE.activeSec + 1));
+      else if (e.key === 'k' || e.key === 'K') scrollToSec(Math.max(1, STATE.activeSec - 1));
+      else if (e.key >= '1' && e.key <= '7') scrollToSec(Number(e.key));
+      else if (e.key === 't' || e.key === 'T') $('themesMask').classList.toggle('open');
+      else if (e.key === 'a' || e.key === 'A') $('aiMask').classList.toggle('open');
+      else if (e.key === 'Escape') ['themesMask', 'aiMask', 'detailMask'].forEach(id => $(id).classList.remove('open'));
+    });
+
+    if (typeof IntersectionObserver !== 'undefined') {
+      const io = new IntersectionObserver(entries => {
+        entries.forEach(en => { if (en.isIntersecting) { const n = Number(en.target.getAttribute('data-sec')); if (n && n !== STATE.activeSec) updateMasthead(n); } });
+      }, { rootMargin: '-28% 0px -55% 0px', threshold: 0.01 });
+      document.querySelectorAll('.spread').forEach(s => io.observe(s));
+    }
+  }
+
+  renderThemesDrawer();
+  bindEvents();
+  addAiMsg('ai', 'Bienvenido a <strong>Folio · Plantilla Maestra</strong>. Pídeme un resumen ejecutivo, aplicar un <strong>Stress Adverso</strong>, activar <strong>Modo Crecimiento</strong>, filtrar por región, cambiar entre los <strong>5 temas editoriales</strong> o revisar aprobaciones pendientes.', ['9 visualizaciones activas', '5 temas WCAG AA']);
+  requestAnimationFrame(() => renderAll());
+})();
+</script>
+</body>
+</html>
