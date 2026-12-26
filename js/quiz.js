@@ -789,6 +789,49 @@
         correct: 0,
         explanation: "check.py falla un deck completo si falta decision_audit o si alguna fórmula calc no recomputa su valor; además, xlsx_render.py traduce cada calc a fórmulas Excel auditables con grados de confianza A/B/C/E."
       }
+    ],
+
+    "17-sistema-editorial-folio-anti-slop": [
+      {
+        question: "¿Qué define la estética editorial «print-first» del sistema Folio frente al «AI Design Slop» habitual en prototipos generados por IA?",
+        options: [
+          "Elimina la sopa de tarjetas redondeadas, las sombras difusas y los degradados violeta-cian; estructura la interfaz sobre una retícula de 12 columnas con líneas hairline de 1px (--rule), esquinas afiladas (0px–2px), tipografía Geist + Geist Mono con tabular-nums, pies FIG. XX y botón «Ver tabla de datos ↓» bajo cada visualización.",
+          "Aplica glassmorphism intenso con desenfoque extremo, emojis en todos los títulos y bordes de 24px en cada métrica.",
+          "Sustituye todas las cifras y gráficos por párrafos de texto plano sin interactividad."
+        ],
+        correct: 0,
+        explanation: "El estándar editorial Folio aplica el principio Data-Ink de Edward Tufte (Border Audit): sustituye cajas decorativas por jerarquía tipográfica, espacio negativo, reglas hairline de 1px y trazabilidad directa hacia los datos subyacentes."
+      },
+      {
+        question: "¿Cómo garantiza el sistema Folio la calidad cromática y accesibilidad en cualquier dominio corporativo?",
+        options: [
+          "Mediante 5 temas editoriales WCAG 2.2 AA (Newsprint, Lavender Press, Night Edition, Swiss Poster y Forest & Ochre) definidos en tokens.css con disciplina cromática 90/8/2 y re-tematización viva de HTML, SVG y gráficos Apache ECharts al cambiar data-theme.",
+          "Usando negro puro #000000 con texto degradado multicolor para resaltar los KPIs.",
+          "Hardcodeando códigos hexadecimales distintos dentro de cada componente HTML para evitar variables CSS."
+        ],
+        correct: 0,
+        explanation: "Al centralizar los 5 temas en variables CSS (tokens.css) y leerlos dinámicamente desde getComputedStyle(), toda la interfaz —incluidos los gráficos interactivos y sus respaldos SVG offline— mantiene contraste WCAG 2.2 AA."
+      },
+      {
+        question: "¿Cuál es la diferencia operativa principal entre aplicar el sistema Folio en Microsoft Copilot 365 frente a VS Code + GitHub Copilot?",
+        options: [
+          "En Copilot 365 se anula el slop mediante un Agente Declarativo (≤8.000 caracteres), datos JSON verificados previamente con Analyst/Python y flujo iterativo en Copilot Pages; en VS Code se codifica la disciplina en 5 capas persistentes (DESIGN.md, tokens.css, .github/copilot-instructions.md, *.instructions.md, *.prompt.md, *.agent.md) más Figma MCP y auditoría real con Playwright MCP.",
+          "En Copilot 365 es obligatorio instalar Node.js y Playwright localmente para abrir una página HTML.",
+          "En VS Code no se pueden usar capturas de Figma ni personalizar instrucciones por ruta."
+        ],
+        correct: 0,
+        explanation: "Ambas plataformas comparten el mismo contrato visual Folio y el Scorecard de 25 puntos, pero aprovechan mecanismos distintos: agentes declarativos + Pages en M365 frente a archivos versionados, Agent Mode y servidores MCP en VS Code."
+      },
+      {
+        question: "¿Qué condición debe cumplir una maqueta Folio en la 2.ª pasada del Scorecard Anti-Slop de 25 puntos antes de presentarse a Dirección?",
+        options: [
+          "Alcanzar al menos 22/25 puntos con cero fallos en los criterios críticos [C] (cero slop visual/emojis, coherencia aritmética exacta entre KPIs y tablas, tabular-nums, cross-filtering operativo y cero errores en consola o gráficos vacíos).",
+          "Incluir al menos 12 tarjetas animadas con scale(0) aunque las sumas de las tablas no cuadren con los KPIs.",
+          "Omitir la validación en navegador siempre que el código HTML compile sin advertencias."
+        ],
+        correct: 0,
+        explanation: "Una maqueta solo está lista para dirección cuando supera ≥22/25 sin ningún fallo crítico [C], garantizando rigor aritmético, contraste accesible, respaldo SVG offline y calidad visual editorial."
+      }
     ]
   };
 

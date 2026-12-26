@@ -87,6 +87,7 @@ const requiredFiles = [
   'cuadernos/14-presentaciones-cinematograficas-scrolltide.html',
   'cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html',
   'cuadernos/16-consultoria-decks-hire-your-mck-vscode.html',
+  'cuadernos/17-sistema-editorial-folio-anti-slop.html',
   'assets/m365-agents/M365_Agent_Frontend_Design_UI.zip',
   'assets/m365-agents/M365_Agent_PPTX_Executive.zip',
   'assets/m365-agents/M365_Agent_XLSX_Architect.zip',
@@ -119,7 +120,8 @@ const htmlFiles = [
   'cuadernos/13-autoresearch-ratchet-pyspark-databricks.html',
   'cuadernos/14-presentaciones-cinematograficas-scrolltide.html',
   'cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html',
-  'cuadernos/16-consultoria-decks-hire-your-mck-vscode.html'
+  'cuadernos/16-consultoria-decks-hire-your-mck-vscode.html',
+  'cuadernos/17-sistema-editorial-folio-anti-slop.html'
 ];
 
 htmlFiles.forEach(file => {
@@ -156,7 +158,8 @@ const cuadernoFiles = [
   'cuadernos/13-autoresearch-ratchet-pyspark-databricks.html',
   'cuadernos/14-presentaciones-cinematograficas-scrolltide.html',
   'cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html',
-  'cuadernos/16-consultoria-decks-hire-your-mck-vscode.html'
+  'cuadernos/16-consultoria-decks-hire-your-mck-vscode.html',
+  'cuadernos/17-sistema-editorial-folio-anti-slop.html'
 ];
 
 cuadernoFiles.forEach(file => {

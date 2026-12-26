@@ -1,0 +1,435 @@
+/* ==========================================================================
+   tokens.css — Sistema Editorial «Folio» Universal (5 Temas WCAG 2.2 AA)
+   Estética Print-First Anti-AI-Slop · 0px-2px radius · Hairlines 1px · 12 cols
+   ========================================================================== */
+
+/* --- 1. Tema por defecto: Newsprint (Prensa Económica Cálida) --- */
+:root,
+[data-theme="newsprint"] {
+  color-scheme: light;
+
+  --paper: #f0eadb;
+  --paper-elev: #f6f1e4;
+  --band: #e6deca;
+  --ink: #1a1714;
+  --ink-2: #4c463d;
+  --ink-3: #686054;
+  --rule: rgba(26, 23, 20, 0.18);
+  --rule-strong: rgba(26, 23, 20, 0.42);
+
+  --accent: #b83b24;
+  --accent-ink: #ffffff;
+  --accent-2: #1f4e5f;
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, var(--paper));
+  --accent-2-soft: color-mix(in srgb, var(--accent-2) 11%, var(--paper));
+
+  --pos: #1c6b42;
+  --pos-soft: color-mix(in srgb, var(--pos) 12%, var(--paper));
+  --neg: #b82924;
+  --neg-soft: color-mix(in srgb, var(--neg) 12%, var(--paper));
+  --warn: #9a5d08;
+  --warn-soft: color-mix(in srgb, var(--warn) 14%, var(--paper));
+
+  --chart-1: #b83b24;
+  --chart-2: #1f4e5f;
+  --chart-3: #8c6220;
+  --chart-4: #4c463d;
+  --chart-5: #7d7466;
+  --chart-grid: rgba(26, 23, 20, 0.10);
+
+  /* --- Tipografía Editorial --- */
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Monaco,
+    Consolas, 'Liberation Mono', monospace;
+
+  /* --- Escala Fluida --- */
+  --text-2xs: 0.6875rem;                      /* 11px - Folios, FIG. XX, headers tabla */
+  --text-xs: 0.75rem;                         /* 12px - Metadatos y fuentes */
+  --text-sm: 0.8125rem;                       /* 13px - Celdas y controles */
+  --text-base: 0.9375rem;                     /* 15px - Cuerpo editorial */
+  --text-lead: clamp(1rem, 1.3vw, 1.1875rem); /* Entradilla */
+  --text-h2: clamp(1.5rem, 2.4vw, 2.25rem);   /* Título de capítulo */
+  --text-h1: clamp(2.25rem, 4.4vw, 4.25rem);  /* Titular monumental */
+  --text-kpi: clamp(1.85rem, 3vw, 2.75rem);   /* KPI sin tarjetas */
+
+  /* --- Geometría Print-First (Cero sombras, esquinas afiladas) --- */
+  --radius-panel: 0px;
+  --radius-control: 2px;
+  --shadow-none: none;
+  --masthead-h: 44px;
+  --container-max: 1440px;
+  --grid-gutter: 24px;
+
+  /* --- Escala Espacial (Base 4px) --- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* --- Densidad Operativa Dual --- */
+  --row-h: 40px;
+  --cell-py: 10px;
+  --cell-px: 12px;
+
+  /* --- Movimiento Contenido --- */
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+
+  /* --- Capas Z-Index --- */
+  --z-masthead: 40;
+  --z-drawer: 60;
+  --z-modal: 80;
+  --z-toast: 90;
+}
+
+/* --- 2. Tema: Lavender Press (Editorial Contemporáneo) --- */
+[data-theme="lavender"] {
+  color-scheme: light;
+
+  --paper: #e8e6ef;
+  --paper-elev: #f1eff6;
+  --band: #dcd9e8;
+  --ink: #191726;
+  --ink-2: #46415e;
+  --ink-3: #605a7a;
+  --rule: rgba(25, 23, 38, 0.16);
+  --rule-strong: rgba(25, 23, 38, 0.40);
+
+  --accent: #5538db;
+  --accent-ink: #ffffff;
+  --accent-2: #0f6669;
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, var(--paper));
+  --accent-2-soft: color-mix(in srgb, var(--accent-2) 11%, var(--paper));
+
+  --pos: #156b48;
+  --pos-soft: color-mix(in srgb, var(--pos) 12%, var(--paper));
+  --neg: #bd253c;
+  --neg-soft: color-mix(in srgb, var(--neg) 12%, var(--paper));
+  --warn: #945907;
+  --warn-soft: color-mix(in srgb, var(--warn) 14%, var(--paper));
+
+  --chart-1: #5538db;
+  --chart-2: #0f6669;
+  --chart-3: #9e5c10;
+  --chart-4: #46415e;
+  --chart-5: #7c7696;
+  --chart-grid: rgba(25, 23, 38, 0.09);
+}
+
+/* --- 3. Tema: Night Edition (Edición Nocturna Institucional) --- */
+[data-theme="night"] {
+  color-scheme: dark;
+
+  --paper: #121318;
+  --paper-elev: #181a21;
+  --band: #1b1d25;
+  --ink: #eceae4;
+  --ink-2: #b5b1a6;
+  --ink-3: #8c887e;
+  --rule: rgba(236, 234, 228, 0.15);
+  --rule-strong: rgba(236, 234, 228, 0.36);
+
+  --accent: #f2b84b;
+  --accent-ink: #121318;
+  --accent-2: #68b8d6;
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, var(--paper));
+  --accent-2-soft: color-mix(in srgb, var(--accent-2) 14%, var(--paper));
+
+  --pos: #4fd18b;
+  --pos-soft: color-mix(in srgb, var(--pos) 14%, var(--paper));
+  --neg: #f06a65;
+  --neg-soft: color-mix(in srgb, var(--neg) 14%, var(--paper));
+  --warn: #f2b84b;
+  --warn-soft: color-mix(in srgb, var(--warn) 15%, var(--paper));
+
+  --chart-1: #f2b84b;
+  --chart-2: #68b8d6;
+  --chart-3: #4fd18b;
+  --chart-4: #b5b1a6;
+  --chart-5: #7b7870;
+  --chart-grid: rgba(236, 234, 228, 0.09);
+}
+
+/* --- 4. Tema: Swiss Poster (Cartel Suizo Alto Contraste) --- */
+[data-theme="swiss"] {
+  color-scheme: light;
+
+  --paper: #f3f1ec;
+  --paper-elev: #faf9f6;
+  --band: #e8e4dc;
+  --ink: #111111;
+  --ink-2: #3d3d3d;
+  --ink-3: #616161;
+  --rule: rgba(17, 17, 17, 0.18);
+  --rule-strong: rgba(17, 17, 17, 0.48);
+
+  --accent: #c81016;
+  --accent-ink: #ffffff;
+  --accent-2: #1b49c4;
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, var(--paper));
+  --accent-2-soft: color-mix(in srgb, var(--accent-2) 10%, var(--paper));
+
+  --pos: #15693d;
+  --pos-soft: color-mix(in srgb, var(--pos) 11%, var(--paper));
+  --neg: #c81016;
+  --neg-soft: color-mix(in srgb, var(--neg) 11%, var(--paper));
+  --warn: #9b5a04;
+  --warn-soft: color-mix(in srgb, var(--warn) 13%, var(--paper));
+
+  --chart-1: #c81016;
+  --chart-2: #1b49c4;
+  --chart-3: #111111;
+  --chart-4: #5a5a5a;
+  --chart-5: #8a8a8a;
+  --chart-grid: rgba(17, 17, 17, 0.09);
+}
+
+/* --- 5. Tema: Forest & Ochre (Institucional Bosque y Ocre) --- */
+[data-theme="forest"] {
+  color-scheme: light;
+
+  --paper: #eae6d6;
+  --paper-elev: #f3f0e4;
+  --band: #dfd9c3;
+  --ink: #18291e;
+  --ink-2: #395041;
+  --ink-3: #52685a;
+  --rule: rgba(24, 41, 30, 0.18);
+  --rule-strong: rgba(24, 41, 30, 0.42);
+
+  --accent: #24432e;
+  --accent-ink: #f3f0e4;
+  --accent-2: #9c5b10;
+  --accent-soft: color-mix(in srgb, var(--accent) 11%, var(--paper));
+  --accent-2-soft: color-mix(in srgb, var(--accent-2) 12%, var(--paper));
+
+  --pos: #1d633b;
+  --pos-soft: color-mix(in srgb, var(--pos) 12%, var(--paper));
+  --neg: #a82b24;
+  --neg-soft: color-mix(in srgb, var(--neg) 12%, var(--paper));
+  --warn: #9c5b10;
+  --warn-soft: color-mix(in srgb, var(--warn) 14%, var(--paper));
+
+  --chart-1: #24432e;
+  --chart-2: #9c5b10;
+  --chart-3: #3e6b52;
+  --chart-4: #52685a;
+  --chart-5: #859285;
+  --chart-grid: rgba(24, 41, 30, 0.10);
+}
+
+/* --- Modo de Densidad Compacta --- */
+[data-density="compact"] {
+  --row-h: 30px;
+  --cell-py: 6px;
+  --cell-px: 10px;
+}
+
+/* ==========================================================================
+   Reset Editorial, Retícula 12 Columnas y Primitivas Folio
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--masthead-h) + 20px);
+}
+
+body {
+  margin: 0;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Cifras tabulares obligatorias */
+.num,
+.kpi-value,
+td[data-type="number"],
+th[data-type="number"] {
+  font-family: var(--font-mono);
+  font-variant-numeric: lining-nums tabular-nums;
+  font-feature-settings: "tnum" 1, "lnum" 1;
+}
+
+td[data-type="number"],
+th[data-type="number"] {
+  text-align: right;
+}
+
+/* Etiquetas editoriales (Folios, FIG. XX, eyebrows) */
+.folio-label,
+.fig-caption-code {
+  font-family: var(--font-mono);
+  font-size: var(--text-2xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--ink-3);
+}
+
+/* Barra Masthead fija (44px) */
+.folio-masthead {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-masthead);
+  height: var(--masthead-h);
+  background-color: var(--band);
+  border-bottom: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: var(--space-4);
+  padding: 0 var(--space-5);
+}
+
+/* Contenedor editorial y retícula 12 columnas */
+.folio-wrap {
+  width: 100%;
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.folio-grid-12 {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: var(--grid-gutter);
+}
+
+.folio-grid-12 > * {
+  min-width: 0;
+}
+
+/* Reglas divisorias Hairline (Cero card soup) */
+.folio-rule-top {
+  border-top: 1px solid var(--rule);
+}
+
+.folio-rule-bottom {
+  border-bottom: 1px solid var(--rule);
+}
+
+.folio-spread {
+  padding: var(--space-10) 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Tira KPI sin cajas pesadas */
+.folio-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rule-strong);
+  border-bottom: 1px solid var(--rule);
+}
+
+.folio-kpi-cell {
+  padding: var(--space-5) var(--space-5) var(--space-5) 0;
+  border-right: 1px solid var(--rule);
+}
+
+.folio-kpi-cell:not(:first-child) {
+  padding-left: var(--space-5);
+}
+
+.folio-kpi-cell:last-child {
+  border-right: none;
+  padding-right: 0;
+}
+
+/* Controles afilados 0px-2px */
+.folio-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--text-xs);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) var(--ease-editorial),
+    border-color var(--dur-fast) var(--ease-editorial),
+    color var(--dur-fast) var(--ease-editorial);
+}
+
+.folio-btn:hover {
+  background-color: var(--band);
+}
+
+.folio-btn--primary {
+  background-color: var(--accent);
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+
+.folio-btn--primary:hover {
+  filter: brightness(0.94);
+  background-color: var(--accent);
+}
+
+/* Foco accesible WCAG */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Responsive base */
+@media (max-width: 1024px) {
+  .folio-kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .folio-kpi-cell:nth-child(2n) {
+    border-right: none;
+  }
+  .folio-kpi-cell:nth-child(n + 3) {
+    border-top: 1px solid var(--rule);
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .folio-wrap {
+    padding: 0 var(--space-4);
+  }
+  .folio-kpi-strip {
+    grid-template-columns: 1fr;
+  }
+  .folio-kpi-cell {
+    border-right: none;
+    border-top: 1px solid var(--rule);
+    padding: var(--space-4) 0 !important;
+  }
+  .folio-kpi-cell:first-child {
+    border-top: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

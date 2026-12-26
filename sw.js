@@ -1,4 +1,4 @@
-const CACHE_NAME = 'curso-ia-v21';
+const CACHE_NAME = 'curso-ia-v22';
 const ASSETS = [
   './',
   './index.html',
@@ -42,6 +42,7 @@ const ASSETS = [
   './cuadernos/14-presentaciones-cinematograficas-scrolltide.html',
   './cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html',
   './cuadernos/16-consultoria-decks-hire-your-mck-vscode.html',
+  './cuadernos/17-sistema-editorial-folio-anti-slop.html',
   './css/styles.css',
   './js/main.js',
   './js/exam-data.js',

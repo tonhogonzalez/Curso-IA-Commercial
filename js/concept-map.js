@@ -321,6 +321,7 @@
             --cmap-c14: #ec4899;
             --cmap-c15: #f97316;
             --cmap-c16: #38bdf8;
+            --cmap-c17: #f59e0b;
             --cmap-text: var(--text-primary, #f8fafc);
             --cmap-bg: var(--bg-surface, #111827);
             --cmap-edge: var(--border-medium, #334155);
@@ -335,7 +336,7 @@
         }
     `;
 
-    // Los 16 Cuadernos del Curso ordenados por bloques temáticos (C01-C16)
+    // Los 17 Cuadernos del Curso ordenados por bloques temáticos (C01-C17)
     const CUADERNOS = [
         { id: 1, short: "C1", name: "Cuaderno 01 · Pep Martorell", colorVar: "--cmap-c1", colorHex: "#8b5cf6", cx: -360, cy: -220 },
         { id: 2, short: "C2", name: "Cuaderno 02 · Javier Ideami", colorVar: "--cmap-c2", colorHex: "#3b82f6", cx: -120, cy: -240 },
@@ -352,7 +353,8 @@
         { id: 13, short: "C13", name: "Cuaderno 13 · Autoresearch PySpark", colorVar: "--cmap-c13", colorHex: "#06b6d4", cx: -220, cy: 270 },
         { id: 14, short: "C14", name: "Cuaderno 14 · Scrolltide 2.5D/3D", colorVar: "--cmap-c14", colorHex: "#ec4899", cx: 40, cy: 280 },
         { id: 15, short: "C15", name: "Cuaderno 15 · Chatbot RAG + A2A", colorVar: "--cmap-c15", colorHex: "#f97316", cx: 290, cy: 280 },
-        { id: 16, short: "C16", name: "Cuaderno 16 · Decks hire-your-mck (ES/€)", colorVar: "--cmap-c16", colorHex: "#38bdf8", cx: -80, cy: 380 }
+        { id: 16, short: "C16", name: "Cuaderno 16 · Decks hire-your-mck (ES/€)", colorVar: "--cmap-c16", colorHex: "#38bdf8", cx: -120, cy: 380 },
+        { id: 17, short: "C17", name: "Cuaderno 17 · Sistema Editorial Folio", colorVar: "--cmap-c17", colorHex: "#f59e0b", cx: 170, cy: 380 }
     ];
 
     const CUADERNO_LINKS = {
@@ -371,10 +373,11 @@
         13: 'cuadernos/13-autoresearch-ratchet-pyspark-databricks.html',
         14: 'cuadernos/14-presentaciones-cinematograficas-scrolltide.html',
         15: 'cuadernos/15-arquitectura-chatbot-agentes-a2a-commercial.html',
-        16: 'cuadernos/16-consultoria-decks-hire-your-mck-vscode.html'
+        16: 'cuadernos/16-consultoria-decks-hire-your-mck-vscode.html',
+        17: 'cuadernos/17-sistema-editorial-folio-anti-slop.html'
     };
 
-    // 72 Conceptos Clave distribuidos en los 16 Cuadernos con enlace directo a la sección exacta
+    // 76 Conceptos Clave distribuidos en los 17 Cuadernos con enlace directo a la sección exacta
     const NODES = [
         // Cuaderno 01
         { id: "superinterpolador", label: "Superinterpolador Estadístico", c: 1, url: "cuadernos/01-pep-martorell.html#interpolador", desc: "Los LLMs como interpoladores de alta dimensión que navegan el espacio latente sin deducir leyes físicas fuera de su distribución." },
@@ -478,7 +481,13 @@
         { id: "hire_your_mck_skill", label: "Skill hire-your-mck (ES/€)", c: 16, url: "cuadernos/16-consultoria-decks-hire-your-mck-vscode.html#arquitectura", desc: "Agent Skill y Prompt Files (/deck-ejecutivo, /deck-compilar, /deck-auditar) en VS Code para generar decks consultivos en español y euros sin salir del entorno local." },
         { id: "storyline_spec_json", label: "Storyline Spec JSON & B>A>G", c: 16, url: "cuadernos/16-consultoria-decks-hire-your-mck-vscode.html#flujo-consultor", desc: "Contrato JSON único validado por Schema 2020-12 donde toda cifra enlaza a un data_point con extracto literal y prioridad de principios B > A > G." },
         { id: "qa_render_pptx_xlsx", label: "QA check.py & Render PPTX/XLSX", c: 16, url: "cuadernos/16-consultoria-decks-hire-your-mck-vscode.html#personalizacion-es", desc: "Pipeline determinista que verifica reglas con check.py, mide fuentes reales con Pillow y renderiza gráficos OOXML nativos + libro -sources.xlsx con fórmulas vivas." },
-        { id: "decision_audit_gates", label: "Decision Audit & Gates (2b)", c: 16, url: "cuadernos/16-consultoria-decks-hire-your-mck-vscode.html#simulador", desc: "Auditoría adversarial obligatoria antes de maquetar: restricciones, alternativa más fuerte, umbral de fallo, caso base vs estrés y puertas de decisión." }
+        { id: "decision_audit_gates", label: "Decision Audit & Gates (2b)", c: 16, url: "cuadernos/16-consultoria-decks-hire-your-mck-vscode.html#simulador", desc: "Auditoría adversarial obligatoria antes de maquetar: restricciones, alternativa más fuerte, umbral de fallo, caso base vs estrés y puertas de decisión." },
+
+        // Cuaderno 17 (Sistema Editorial Folio Anti-AI-Slop)
+        { id: "folio_print_first", label: "Editorial «Folio» Print-First", c: 17, url: "cuadernos/17-sistema-editorial-folio-anti-slop.html#diagnostico-folio", desc: "Sistema universal Anti-AI-Slop: cero card soup, esquinas 0px–2px, hairlines 1px (--rule), Geist + Geist Mono con tabular-nums, pies FIG. XX y «Ver tabla de datos ↓»." },
+        { id: "folio_5_themes", label: "5 Temas WCAG 2.2 AA & Lab", c: 17, url: "cuadernos/17-sistema-editorial-folio-anti-slop.html#laboratorio-folio", desc: "Laboratorio vivo en tokens.css con Newsprint, Lavender Press, Night Edition, Swiss Poster y Forest & Ochre re-tematizando HTML, SVG y ECharts." },
+        { id: "folio_vscode_mcp", label: "VS Code 5 Capas + Figma MCP", c: 17, url: "cuadernos/17-sistema-editorial-folio-anti-slop.html#flujo-vscode", desc: "Contrato DESIGN.md, instrucciones applyTo, prompts reutilizables (/build-folio-from-data, /figma-to-folio, /visual-audit-folio), agente crítico y flujo en 4 pasadas." },
+        { id: "folio_scorecard_25", label: "Scorecard Anti-Slop (25 pts)", c: 17, url: "cuadernos/17-sistema-editorial-folio-anti-slop.html#auditor-scorecard", desc: "Auditoría determinista de 2.ª pasada sobre 25 criterios con ítems críticos [C] (umbral ≥22/25) y kit universal reutilizable para M365 Copilot y VS Code." }
     ];
 
     const EDGES = [
@@ -560,7 +569,15 @@
         { source: "storyline_spec_json", target: "qa_render_pptx_xlsx", label: "check.py → render.py" },
         { source: "qa_render_pptx_xlsx", target: "pptx_executive_agent", label: "OOXML editable 16:9" },
         { source: "qa_render_pptx_xlsx", target: "openpyxl_ooxml_qa", label: "-sources.xlsx fórmulas" },
-        { source: "copilot_studio", target: "hire_your_mck_skill", label: "flujo híbrido M365→VS Code" }
+        { source: "copilot_studio", target: "hire_your_mck_skill", label: "flujo híbrido M365→VS Code" },
+        // Conexiones C17 (Sistema Editorial Folio Anti-AI-Slop)
+        { source: "alive_ui", target: "folio_print_first", label: "evolución editorial anti-slop" },
+        { source: "folio_print_first", target: "folio_5_themes", label: "tokens.css WCAG AA" },
+        { source: "echarts_morph", target: "folio_5_themes", label: "ECharts + fallback SVG" },
+        { source: "vscode_skills", target: "folio_vscode_mcp", label: "5 capas + Figma/Playwright MCP" },
+        { source: "frontend_ui_agent", target: "folio_print_first", label: "Agente Editorial M365" },
+        { source: "folio_vscode_mcp", target: "folio_scorecard_25", label: "2.ª pasada /visual-audit-folio" },
+        { source: "eval", target: "folio_scorecard_25", label: "auditoría determinista 25 pts" }
     ];
 
     class ConceptMap {
@@ -584,7 +601,7 @@
             this.selectedNode = null; // Foco bloqueado al hacer clic
             this.hoveredEdge = null;
             
-            this.activeFilters = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]);
+            this.activeFilters = new Set([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17]);
             this.searchQuery = "";
             this.isFullscreen = false;
 
@@ -614,7 +631,7 @@
                 <div class="cmap-toolbar">
                     <div class="cmap-filters">
                         <button type="button" class="cmap-filter-btn active cmap-filter-all" style="color: var(--accent-cyan, #06b6d4)">
-                            Todos (16)
+                            Todos (17)
                         </button>
                         ${CUADERNOS.map(c => `
                             <button type="button" class="cmap-filter-btn active" data-c="${c.id}" title="${c.name}" style="color: var(${c.colorVar})">

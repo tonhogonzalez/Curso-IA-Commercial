@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sistema Editorial «Folio» Anti-AI-Slop universal para crear maquetas HTML interactivas, cuadros de mando y paneles multivariables de nivel directivo en Microsoft Copilot 365 y VS Code + GitHub Copilot con tus propias instrucciones, capturas de Figma y datos.">
+  <meta name="keywords" content="Folio, Anti-AI-Slop, Diseño Editorial, Copilot 365, VS Code, GitHub Copilot, Figma MCP, ECharts, SVG, OKLCH, WCAG AA, Dashboards Interactivos">
+  <title>Cuaderno 17 — Sistema Editorial «Folio» Anti-AI-Slop | Curso IA Commercial</title>
+  <link rel="manifest" href="../manifest.json">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600;700&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================================
+       CUADERNO 17 · SISTEMA EDITORIAL «FOLIO» ANTI-AI-SLOP (prefijo fl-)
+       100% Agnóstico de Dominio · Compatible con el portal del curso
+       ========================================================================== */
+    .content-wrapper { max-width: 1180px; }
+    .fl-mono { font-family: 'Geist Mono', var(--font-mono), monospace; font-variant-numeric: lining-nums tabular-nums; }
+
+    /* Grids y bloques informativos */
+    .fl-grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+    .fl-grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; margin: 1.25rem 0; }
+    .fl-card { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 1.1rem 1.25rem; }
+    .fl-card h4 { margin: 0 0 .5rem; font-size: .96rem; color: var(--text-primary); display: flex; align-items: center; gap: .45rem; }
+    .fl-card p, .fl-card li { font-size: .85rem; line-height: 1.62; color: var(--text-secondary); }
+    .fl-card ul, .fl-card ol { margin: .4rem 0 0 1.15rem; }
+    .fl-card.bad { border-left: 3px solid #ef4444; }
+    .fl-card.good { border-left: 3px solid #10b981; }
+    .fl-card.accent { border-left: 3px solid #38bdf8; }
+    .fl-card.amber { border-left: 3px solid #f59e0b; }
+
+    .fl-callout { border-radius: 10px; padding: 1rem 1.25rem; margin: 1.2rem 0; border: 1px solid var(--border-subtle); background: var(--bg-card); }
+    .fl-callout.emerald { border-left: 4px solid #10b981; background: rgba(16,185,129,.07); }
+    .fl-callout.amber { border-left: 4px solid #f59e0b; background: rgba(245,158,11,.07); }
+    .fl-callout.blue { border-left: 4px solid #38bdf8; background: rgba(56,189,248,.07); }
+    .fl-callout h4 { margin: 0 0 .35rem; font-size: .94rem; color: var(--text-primary); }
+    .fl-callout p { margin: 0; font-size: .85rem; line-height: 1.6; color: var(--text-secondary); }
+
+    /* Tablas técnicas del cuaderno */
+    .fl-table-wrap { overflow-x: auto; margin: 1.2rem 0; border: 1px solid var(--border-subtle); border-radius: 10px; }
+    .fl-table { width: 100%; border-collapse: collapse; font-size: .83rem; }
+    .fl-table th { text-align: left; padding: .7rem .85rem; background: rgba(56,189,248,.11); color: var(--text-primary); font-weight: 700; border-bottom: 1px solid var(--border-medium); white-space: nowrap; }
+    .fl-table td { padding: .66rem .85rem; border-bottom: 1px solid var(--border-subtle); color: var(--text-secondary); vertical-align: top; line-height: 1.55; }
+    .fl-table tr:last-child td { border-bottom: none; }
+    .fl-table td:first-child { color: var(--text-primary); font-weight: 600; }
+
+    /* Flujo horizontal por pasos */
+    .fl-flow { display: flex; flex-wrap: wrap; align-items: stretch; gap: .45rem; margin: 1.2rem 0; }
+    .fl-flow-step { flex: 1 1 135px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 9px; padding: .7rem .8rem; }
+    .fl-flow-step b { display: block; font-family: 'Geist Mono', monospace; font-size: .72rem; color: #38bdf8; margin-bottom: .25rem; }
+    .fl-flow-step span { display: block; font-size: .76rem; color: var(--text-secondary); line-height: 1.42; }
+    .fl-flow-step.hi { border-color: rgba(16,185,129,.55); }
+    .fl-flow-step.hi b { color: #10b981; }
+    .fl-flow-arrow { align-self: center; color: var(--text-muted, #64748b); font-size: .95rem; }
+
+    /* Botones y badges */
+    .fl-btn { display: inline-flex; align-items: center; gap: .38rem; font-size: .77rem; font-weight: 700; padding: .44rem .82rem; border-radius: 7px; border: 1px solid rgba(56,189,248,.45); background: rgba(56,189,248,.13); color: #38bdf8; cursor: pointer; transition: all 150ms ease; white-space: nowrap; }
+    .fl-btn:hover { background: rgba(56,189,248,.26); color: #fff; }
+    .fl-btn.primary { background: #0f766e; border-color: #0f766e; color: #fff; }
+    .fl-btn.primary:hover { background: #14b8a6; border-color: #14b8a6; color: #04110b; }
+    .fl-btn.copied { background: #10b981 !important; border-color: #10b981 !important; color: #04110b !important; }
+    .fl-badge { display: inline-block; font-family: 'Geist Mono', monospace; font-size: .68rem; font-weight: 700; padding: .16rem .5rem; border-radius: 4px; border: 1px solid var(--border-medium); background: rgba(127,127,127,.08); color: var(--text-primary); }
+
+    /* Bloques de código y Bóveda Universal */
+    .fl-codebox { margin: 1.1rem 0; border: 1px solid rgba(255,255,255,.11); border-radius: 10px; overflow: hidden; }
+    .fl-codehead { display: flex; justify-content: space-between; align-items: center; gap: .6rem; flex-wrap: wrap; background: #0d1322; padding: .55rem .9rem; border-bottom: 1px solid rgba(255,255,255,.08); }
+    .fl-codehead .path { font-family: 'Geist Mono', monospace; font-size: .76rem; color: #7dd3fc; font-weight: 600; }
+    .fl-pre { background: #070b14; color: #e2e8f0; padding: 1rem 1.15rem; font-family: 'Geist Mono', monospace; font-size: .76rem; line-height: 1.62; overflow: auto; white-space: pre; max-height: 460px; margin: 0; }
+
+    .fl-vault { display: grid; grid-template-columns: 290px minmax(0, 1fr); gap: 1rem; margin: 1.25rem 0; }
+    @media (max-width: 900px) { .fl-vault { grid-template-columns: 1fr; } }
+    .fl-vault-nav { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 10px; padding: .6rem; display: flex; flex-direction: column; gap: .25rem; }
+    .fl-vault-group { font-family: 'Geist Mono', monospace; font-size: .65rem; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted, #94a3b8); padding: .55rem .5rem .25rem; }
+    .fl-vault-item { width: 100%; text-align: left; font-family: 'Geist Mono', monospace; font-size: .74rem; padding: .48rem .65rem; border-radius: 6px; border: 1px solid transparent; background: transparent; color: var(--text-secondary); cursor: pointer; transition: all 140ms ease; }
+    .fl-vault-item:hover { background: rgba(127,127,127,.08); color: var(--text-primary); }
+    .fl-vault-item.active { border-color: rgba(56,189,248,.55); background: rgba(56,189,248,.13); color: var(--text-primary); font-weight: 700; }
+
+    /* ==========================================================================
+       SECCIÓN 01 · LABORATORIO INTERACTIVO «FOLIO» EMBEBIDO (5 TEMAS WCAG AA)
+       ========================================================================== */
+    .fl-lab-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; justify-content: space-between; margin: 1rem 0 .85rem; }
+    .fl-theme-pills { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .fl-theme-btn { display: inline-flex; align-items: center; gap: .45rem; padding: .42rem .75rem; border-radius: 6px; border: 1px solid var(--border-medium); background: var(--bg-card); color: var(--text-secondary); font-size: .78rem; font-weight: 600; cursor: pointer; transition: all 150ms ease; }
+    .fl-theme-btn:hover { color: var(--text-primary); border-color: #38bdf8; }
+    .fl-theme-btn.active { border-color: #38bdf8; background: rgba(56,189,248,.15); color: var(--text-primary); }
+    .fl-sw-dot { width: 11px; height: 11px; border-radius: 2px; border: 1px solid rgba(0,0,0,.25); display: inline-block; }
+
+    .fl-sandbox {
+      --sb-paper: #f0eadb;
+      --sb-alt: #e6dec8;
+      --sb-band: #1a1714;
+      --sb-band-ink: #f5f0e3;
+      --sb-ink: #1a1714;
+      --sb-ink2: #464037;
+      --sb-muted: #6e6559;
+      --sb-rule: rgba(26, 23, 20, 0.18);
+      --sb-rule-strong: #1a1714;
+      --sb-accent: #0f6b53;
+      --sb-accent2: #b45309;
+      --sb-danger: #b91c1c;
+      --sb-unit: #5b544b;
+      font-family: 'Geist', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--sb-paper);
+      color: var(--sb-ink);
+      border: 1.5px solid var(--sb-rule-strong);
+      border-radius: 2px;
+      overflow: hidden;
+      font-variant-numeric: lining-nums tabular-nums;
+      transition: background 220ms ease, color 220ms ease;
+    }
+    .fl-sandbox[data-sb-theme="lavender"] {
+      --sb-paper: #e8e6ef; --sb-alt: #dcd9e8; --sb-band: #6c50f6; --sb-band-ink: #ffffff;
+      --sb-ink: #171622; --sb-ink2: #3b3950; --sb-muted: #615e78; --sb-rule: rgba(23,22,34,.18);
+      --sb-rule-strong: #171622; --sb-accent: #5538e0; --sb-accent2: #0d7a5f; --sb-danger: #c81e42; --sb-unit: #5d5b6a;
+    }
+    .fl-sandbox[data-sb-theme="night"] {
+      --sb-paper: #121318; --sb-alt: #1b1e27; --sb-band: #0a0b0f; --sb-band-ink: #f3f1ea;
+      --sb-ink: #f3f1ea; --sb-ink2: #c5c2b8; --sb-muted: #8b8880; --sb-rule: rgba(243,241,234,.16);
+      --sb-rule-strong: rgba(243,241,234,.75); --sb-accent: #f2b84b; --sb-accent2: #34d399; --sb-danger: #fb7185; --sb-unit: #6e7285;
+    }
+    .fl-sandbox[data-sb-theme="swiss"] {
+      --sb-paper: #f3f1ec; --sb-alt: #e7e4dc; --sb-band: #d7141a; --sb-band-ink: #ffffff;
+      --sb-ink: #111111; --sb-ink2: #333333; --sb-muted: #626262; --sb-rule: rgba(17,17,17,.18);
+      --sb-rule-strong: #111111; --sb-accent: #1e4fd6; --sb-accent2: #d7141a; --sb-danger: #d7141a; --sb-unit: #4c4c4c;
+    }
+    .fl-sandbox[data-sb-theme="forest"] {
+      --sb-paper: #eae6d6; --sb-alt: #dfd9c4; --sb-band: #24432e; --sb-band-ink: #f4f1e6;
+      --sb-ink: #18251c; --sb-ink2: #36473b; --sb-muted: #5d6e61; --sb-rule: rgba(24,37,28,.18);
+      --sb-rule-strong: #18251c; --sb-accent: #24432e; --sb-accent2: #b8761c; --sb-danger: #a82820; --sb-unit: #59695e;
+    }
+
+    .sb-masthead {
+      height: 40px;
+      background: var(--sb-band);
+      color: var(--sb-band-ink);
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+    }
+    .sb-pager { display: flex; align-items: center; gap: 6px; font-family: 'Geist Mono', monospace; font-size: 11px; }
+    .sb-pg-active { width: 20px; height: 20px; border-radius: 50%; background: var(--sb-band-ink); color: var(--sb-band); display: inline-grid; place-items: center; font-weight: 700; }
+    .sb-body { padding: 28px 24px 24px; }
+    .sb-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 28px; align-items: start; }
+    @media (max-width: 820px) { .sb-grid { grid-template-columns: 1fr; } }
+    .sb-h3 { font-size: clamp(24px, 3vw, 36px); font-weight: 500; letter-spacing: -0.035em; line-height: 1.04; margin: 6px 0 14px; color: var(--sb-ink); }
+    .sb-rule { border: none; border-top: 1px solid var(--sb-rule); margin: 14px 0; }
+    .sb-seg { display: inline-flex; border: 1px solid var(--sb-rule-strong); }
+    .sb-seg button { padding: 4px 10px; font-size: 11px; font-weight: 500; background: transparent; color: var(--sb-ink); border: none; border-right: 1px solid var(--sb-rule-strong); cursor: pointer; }
+    .sb-seg button:last-child { border-right: none; }
+    .sb-seg button.active { background: var(--sb-ink); color: var(--sb-paper); }
+    .sb-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1.5px solid var(--sb-rule-strong); border-bottom: 1px solid var(--sb-rule); margin-top: 22px; }
+    .sb-kpi { padding: 14px 16px 14px 0; border-right: 1px solid var(--sb-rule); }
+    .sb-kpi:not(:first-child) { padding-left: 16px; }
+    .sb-kpi:last-child { border-right: none; }
+    .sb-kpi-num { font-family: 'Geist Mono', monospace; font-size: clamp(22px, 2.4vw, 32px); font-weight: 500; letter-spacing: -0.03em; color: var(--sb-ink); }
+    .sb-kpi-lbl { font-size: 11.5px; color: var(--sb-muted); margin-top: 3px; }
+    .sb-tokens-bar { display: flex; flex-wrap: wrap; gap: 12px; padding: 10px 24px; border-top: 1px solid var(--sb-rule); background: var(--sb-alt); font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--sb-ink2); }
+    .sb-table-btn { margin-top: 10px; padding: 4px 10px; font-size: 11px; border: 1px solid var(--sb-rule-strong); background: transparent; color: var(--sb-ink); cursor: pointer; }
+    .sb-table-btn:hover { background: var(--sb-ink); color: var(--sb-paper); }
+    .sb-data-drawer { display: none; margin-top: 12px; border-top: 1px solid var(--sb-rule); padding-top: 10px; }
+    .sb-data-drawer.open { display: block; }
+    .sb-table { width: 100%; border-collapse: collapse; font-size: 11.5px; }
+    .sb-table th, .sb-table td { padding: 6px 8px; border-bottom: 1px solid var(--sb-rule); text-align: left; }
+    .sb-table th.r, .sb-table td.r { text-align: right; font-family: 'Geist Mono', monospace; }
+
+    /* ==========================================================================
+       SECCIÓN 06 · AUDITOR INTERACTIVO ANTI-SLOP (SCORECARD 25 PUNTOS)
+       ========================================================================== */
+    .fl-score-panel { background: var(--bg-card); border: 1px solid var(--border-medium); border-radius: 12px; padding: 1.25rem; margin: 1.2rem 0; }
+    .fl-score-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-subtle); margin-bottom: 1rem; }
+    .fl-score-num { font-family: 'Geist Mono', monospace; font-size: 2.1rem; font-weight: 700; color: var(--text-primary); line-height: 1; }
+    .fl-score-bar-track { width: 100%; height: 9px; border-radius: 99px; background: rgba(127,127,127,.16); overflow: hidden; margin: .65rem 0; }
+    .fl-score-bar-fill { height: 100%; width: 0%; background: #ef4444; transition: width 240ms ease, background 240ms ease; }
+    .fl-pillar { margin-bottom: 1rem; border: 1px solid var(--border-subtle); border-radius: 9px; overflow: hidden; }
+    .fl-pillar-head { display: flex; justify-content: space-between; align-items: center; padding: .6rem .9rem; background: rgba(56,189,248,.07); font-size: .83rem; font-weight: 700; color: var(--text-primary); }
+    .fl-check-row { display: flex; align-items: flex-start; gap: .65rem; padding: .55rem .9rem; border-top: 1px solid var(--border-subtle); font-size: .82rem; color: var(--text-secondary); cursor: pointer; }
+    .fl-check-row:hover { background: rgba(127,127,127,.05); }
+    .fl-check-row input { margin-top: .2rem; accent-color: #10b981; width: 15px; height: 15px; flex-shrink: 0; }
+    .fl-check-row.checked { color: var(--text-primary); }
+
+    /* Autoevaluación rápida embebida */
+    .fl-quiz-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.2rem; margin: 1.2rem 0; }
+    .fl-quiz-q { padding: .85rem 0; border-bottom: 1px solid var(--border-subtle); }
+    .fl-quiz-q:last-child { border-bottom: none; }
+    .fl-quiz-opts { display: flex; flex-direction: column; gap: .4rem; margin-top: .5rem; }
+    .fl-quiz-opt { text-align: left; padding: .5rem .75rem; border-radius: 7px; border: 1px solid var(--border-subtle); background: transparent; color: var(--text-secondary); font-size: .82rem; cursor: pointer; }
+    .fl-quiz-opt:hover { border-color: #38bdf8; color: var(--text-primary); }
+    .fl-quiz-opt.ok { border-color: #10b981; background: rgba(16,185,129,.12); color: var(--text-primary); font-weight: 600; }
+    .fl-quiz-opt.err { border-color: #ef4444; background: rgba(239,68,68,.12); color: var(--text-primary); }
+
+    .fl-toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(18px); background: #0f766e; color: #fff; font-weight: 700; font-size: .8rem; padding: .55rem 1.05rem; border-radius: 8px; opacity: 0; pointer-events: none; transition: all 200ms ease; z-index: 9999; }
+    .fl-toast.on { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <nav class="top-nav">
+    <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+    <a href="../index.html" class="nav-brand">
+      <div class="nav-brand-icon">IA</div>
+      <div class="nav-brand-text"><span>Curso IA</span> Commercial</div>
+    </a>
+    <div class="nav-links">
+      <a href="../index.html" class="nav-link">Cuadernos</a>
+      <a href="../muro.html" class="nav-link">Lienzo</a>
+      <a href="../recursos.html" class="nav-link">Recursos</a>
+      <a href="../examen.html" class="nav-link">Examen Oficial</a>
+    </div>
+  </nav>
+
+  <!-- Reading Progress -->
+  <div class="progress-bar"><div class="progress-bar-fill"></div></div>
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Contenido del cuaderno</div>
+      <a href="#diagnostico-folio" class="sidebar-link active"><span class="sidebar-link-number">00</span> AI Slop vs. concepto «Folio»</a>
+      <a href="#laboratorio-folio" class="sidebar-link"><span class="sidebar-link-number">01</span> Laboratorio interactivo Folio</a>
+      <a href="#sistema-diseno" class="sidebar-link"><span class="sidebar-link-number">02</span> Sistema de diseño universal</a>
+      <a href="#flujo-copilot365" class="sidebar-link"><span class="sidebar-link-number">03</span> Flujo en Microsoft Copilot 365</a>
+      <a href="#flujo-vscode" class="sidebar-link"><span class="sidebar-link-number">04</span> Flujo en VS Code + Copilot</a>
+      <a href="#boveda-universal" class="sidebar-link"><span class="sidebar-link-number">05</span> Bóveda universal lista para copiar</a>
+      <a href="#auditor-scorecard" class="sidebar-link"><span class="sidebar-link-number">06</span> Auditor interactivo (25 pts)</a>
+      <a href="#protocolo-arranque" class="sidebar-link"><span class="sidebar-link-number">07</span> Protocolo de 2 min &amp; quiz</a>
+    </div>
+  </aside>
+  <div class="sidebar-overlay"></div>
+
+  <!-- Main Content -->
+  <main class="main-content">
+    <div class="content-wrapper">
+
+      <!-- Page Header -->
+      <div class="page-header">
+        <div class="breadcrumb">
+          <a href="../index.html">Cuadernos</a>
+          <span class="separator">/</span>
+          <span>Cuaderno 17</span>
+        </div>
+
+        <div class="page-meta">
+          <span class="meta-badge">CUADERNO 17</span>
+          <span class="meta-badge blue">Sistema Editorial «Folio» · Anti-AI-Slop · 100 % Universal</span>
+          <span class="meta-info">Copilot 365 + VS Code + Figma · Kit Reutilizable</span>
+        </div>
+
+        <h1 class="page-title">Sistema Editorial «Folio» Anti-AI-Slop: cómo crear maquetas HTML, dashboards y paneles 365 de nivel directivo con cualquier conjunto de datos</h1>
+        <p class="page-subtitle">
+          Manual universal —100 % agnóstico de dominio— para erradicar el aspecto genérico de las interfaces generadas por IA y construir aplicaciones interactivas, cuadros de mando comerciales, operativos o financieros con precisión editorial <em>print-first</em> en <strong>Microsoft Copilot 365</strong> y <strong>VS Code + GitHub Copilot</strong>.
+        </p>
+
+        <!-- Ficha de Objetivos Pedagógicos (Taxonomía de Bloom) -->
+        <div class="bloom-card">
+          <div class="bloom-header">
+            <h3 class="bloom-title">🎯 Objetivos de Aprendizaje &amp; Competencias</h3>
+            <div class="bloom-meta-pills">
+              <span class="bloom-pill time">⏱️ 30 min lectura · 15 min práctica</span>
+              <span class="bloom-pill diff-intermediate">Nivel: Aplicado · Universal</span>
+            </div>
+          </div>
+          <div class="bloom-grid">
+            <div class="bloom-col">
+              <div class="bloom-col-header understand">🧠 1. Comprender</div>
+              <ul>
+                <li>Identificar los 10 síntomas exactos del <em>AI Design Slop</em> y por qué el estándar editorial <em>print-first</em> («Folio») los elimina de raíz.</li>
+                <li>Dominar la arquitectura OKLCH <code>L0→L3</code>, la regla cromática <code>90/8/2</code>, el <em>Border Audit</em> de Tufte y la tipografía numérica tabular.</li>
+              </ul>
+            </div>
+            <div class="bloom-col">
+              <div class="bloom-col-header analyze">⚖️ 2. Analizar y Auditar</div>
+              <ul>
+                <li>Evaluar cualquier prototipo HTML con la rúbrica determinista de 25 puntos antes de enseñarlo a dirección o a un cliente.</li>
+                <li>Decidir qué tipo de visualización (SVG nativo vs. Apache ECharts 5 con respaldo offline) encaja en cada pregunta de negocio y restricción CSP.</li>
+              </ul>
+            </div>
+            <div class="bloom-col">
+              <div class="bloom-col-header apply">🚀 3. Aplicar en 2 Minutos</div>
+              <ul>
+                <li>Desplegar el Agente Declarativo <strong>«Arquitecto Editorial Folio»</strong> en Microsoft Copilot 365 y el <em>starter kit</em> de 5 capas en VS Code.</li>
+                <li>Transformar tus propias instrucciones, capturas de Figma y tablas CSV/JSON en maquetas interactivas de 5 temas WCAG 2.2 AA listas para presentar.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- =====================================================================
+           SECCIÓN 00: AI SLOP VS. CONCEPTO FOLIO
+           ===================================================================== -->
+      <section id="diagnostico-folio" class="transcript-section">
+        <div class="section-header">
+          <span class="section-number">00</span>
+          <h2 class="section-title">Por qué tus maquetas parecen «AI Design Slop» y cómo lo destruye el concepto «Folio»</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="transcript-text">
+          <p class="editorial-lead">
+            Cuando le pides a un LLM «hazme un dashboard moderno y elegante», el modelo converge estadísticamente hacia la media de millones de plantillas mediocres de internet: fondo oscuro genérico o gris plano, degradados violeta-cian, tarjetas redondeadas por todas partes, sombras pesadas, iconos con emojis y gráficos de juguete. A ese patrón lo llamamos <strong>AI Design Slop</strong>.
+          </p>
+
+          <div class="concept-card highlight">
+            <div class="concept-card-label">🔑 Tesis Central del Concepto «Folio»</div>
+            <p>
+              <strong>Folio</strong> (inspirado en la prensa financiera de élite, el diseño tipográfico suizo y el paradigma <em>Interactive Data Dashboard</em> de Google AI Studio) invierte por completo la ecuación: <strong>cero «sopa de tarjetas», cero sombras pesadas y esquinas afiladas de <code>0px–2px</code></strong>. La jerarquía nace del contraste tipográfico monumental, el espacio negativo generoso y líneas divisorias <em>hairline</em> de <code>1px</code> sobre un grid estricto de 12 columnas.
+            </p>
+          </div>
+
+          <div class="fl-grid-2">
+            <div class="fl-card bad">
+              <h4>❌ Anatomía del AI Design Slop (qué prohibir)</h4>
+              <ul>
+                <li><strong>Sopa de tarjetas (Card Soup):</strong> cada dato encerrado en una caja redondeada <code>16px</code> con sombra difusa.</li>
+                <li><strong>Degradado genérico IA:</strong> violetas neón sobre azul eléctrico y KPIs con texto en degradado ilegible.</li>
+                <li><strong>Tipografía plana uniforme:</strong> todo en <code>Inter</code> al mismo peso, sin <code>tabular-nums</code> ni alineación derecha en cifras.</li>
+                <li><strong>Decoración con emojis:</strong> 🚀🔥💡 usados como iconografía de interfaz ejecutiva.</li>
+                <li><strong>Gráficos estáticos o rotos:</strong> lienzos sin interactividad, sin tabla auditable y con números incoherentes que no cuadran al sumarlos.</li>
+              </ul>
+            </div>
+            <div class="fl-card good">
+              <h4>✅ Estándar Editorial «Folio» (qué exigir siempre)</h4>
+              <ul>
+                <li><strong>Maquetación <em>Print-First</em>:</strong> secciones separadas por líneas <code>1px</code> (<code>--rule</code>) y divisores fuertes de <code>1.5px</code>; esquinas <code>0px–2px</code>.</li>
+                <li><strong>Masthead fijo de <code>44px</code>:</strong> folio de página (<code>001</code>), sección actual, paginador circular <code>01–06</code> y navegación de teclado <code>J / K</code>.</li>
+                <li><strong>Tipografía editorial + tabular:</strong> <code>Geist</code> + <code>Geist Mono</code>, titulares fluidos <code>clamp(36px, 4.6vw, 68px)</code> y <code>lining-nums tabular-nums</code>.</li>
+                <li><strong>Pies de figura y transparencia:</strong> cada gráfico lleva <code>FIG. XX</code>, <code>Fuente:</code> y botón <strong><code>Ver tabla de datos ↓</code></strong> desplegable.</li>
+                <li><strong>Multi-tema WCAG 2.2 AA:</strong> 5 paletas de alto contraste intercambiables en vivo vía <code>data-theme</code> sin perder legibilidad.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="fl-table-wrap">
+            <table class="fl-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Síntoma de AI Design Slop</th>
+                  <th>Por qué delata a un prototipo amateur</th>
+                  <th>Regla de sustitución «Folio»</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>01</td><td>Degradados violeta-cian gratuitos</td><td>Paleta cliché sin intención de marca ni jerarquía semántica.</td><td>Regla <code>90/8/2</code>: 90 % papel/lienzo, 8 % tinta estructural, 2 % acento semántico.</td></tr>
+                <tr><td>02</td><td>Cajas y sombras en cada métrica</td><td>Añade ruido visual (bajo ratio Data-Ink de Tufte) y quita aire.</td><td>Banda de KPIs gigantes divididos únicamente por filetes verticales de <code>1px</code>.</td></tr>
+                <tr><td>03</td><td>Cifras desalineadas en tablas</td><td>Dígitos proporcionales bailan al comparar filas o actualizar datos.</td><td><code>font-variant-numeric: lining-nums tabular-nums</code> y alineación derecha en columnas numéricas.</td></tr>
+                <tr><td>04</td><td>Sin fuente ni trazabilidad</td><td>Un directivo no confía en un gráfico si no puede auditar el dato subyacente.</td><td>Pie <code>FIG. XX</code> + <code>Fuente:</code> + botón universal <code>Ver tabla de datos ↓</code> bajo cada gráfico.</td></tr>
+                <tr><td>05</td><td>Gráficos muertos o sin fallback</td><td>Si el firewall corporativo bloquea el CDN, aparece un hueco en blanco.</td><td>SVG nativo interactivo para gráficos editoriales + ECharts 5 con respaldo SVG automático.</td></tr>
+                <tr><td>06</td><td>Sin navegación rápida de presentación</td><td>Hacer scroll manual errático rompe el ritmo en un comité de dirección.</td><td>Paginador numerado en el Masthead + atajos de teclado <code>J</code> (siguiente) y <code>K</code> (anterior).</td></tr>
+                <tr><td>07</td><td>Un único tema rígido</td><td>Un proyector luminoso o una sala oscura arruinan el contraste de un tema fijo.</td><td>Selector de 5 temas editoriales WCAG 2.2 AA en vivo mediante tokens CSS.</td></tr>
+                <tr><td>08</td><td>Datos fabricados que no suman</td><td>KPI dice €4,8M pero las filas de la tabla suman €3,9M.</td><td>Fuente única de verdad (objeto <code>DATA</code> JS) desde la que se calculan KPIs, gráficos y tablas.</td></tr>
+                <tr><td>09</td><td>Asistente IA decorativo que no hace nada</td><td>Un chat que solo suelta párrafos genéricos aporta cero valor operativo.</td><td><em>Contextual AI Insight Drawer</em> que filtra gráficos, aplica simulaciones y muestra trazabilidad.</td></tr>
+                <tr><td>10</td><td>Entregar la 1.ª pasada sin auditar</td><td>Casi todos los fallos de clipping, contraste o overflow nacen en la pasada 1.</td><td><strong>2.ª Pasada obligatoria</strong> con la rúbrica de 25 puntos antes de dar la maqueta por lista.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 01: LABORATORIO INTERACTIVO FOLIO EMBEBIDO
+           ===================================================================== -->
+      <section id="laboratorio-folio" class="transcript-section">
+        <div class="section-header">
+          <span class="section-number">01</span>
+          <h2 class="section-title">Laboratorio Interactivo «Folio» embebido (5 temas WCAG 2.2 AA en vivo)</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="transcript-text">
+          <p>
+            Antes de escribir un solo prompt, experimenta en directo cómo funciona el sistema <strong>Folio</strong> con un ejemplo comercial genérico (<strong>Cuadro de Mando Comercial Q1</strong>). Cambia entre los <strong>5 temas editoriales</strong>, agrupa los bloques de la matriz de unidades SVG y despliega la tabla auditable debajo de la figura.
+          </p>
+
+          <div class="fl-lab-controls">
+            <div class="fl-theme-pills" id="flLabThemeBtns" role="group" aria-label="Selector de temas Folio">
+              <button type="button" class="fl-theme-btn active" data-sb-pick="newsprint"><span class="fl-sw-dot" style="background:#f0eadb"></span><span class="fl-sw-dot" style="background:#1a1714"></span>Newsprint</button>
+              <button type="button" class="fl-theme-btn" data-sb-pick="lavender"><span class="fl-sw-dot" style="background:#e8e6ef"></span><span class="fl-sw-dot" style="background:#6c50f6"></span>Lavender Press</button>
+              <button type="button" class="fl-theme-btn" data-sb-pick="night"><span class="fl-sw-dot" style="background:#121318"></span><span class="fl-sw-dot" style="background:#f2b84b"></span>Night Edition</button>
+              <button type="button" class="fl-theme-btn" data-sb-pick="swiss"><span class="fl-sw-dot" style="background:#f3f1ec"></span><span class="fl-sw-dot" style="background:#d7141a"></span>Swiss Poster</button>
+              <button type="button" class="fl-theme-btn" data-sb-pick="forest"><span class="fl-sw-dot" style="background:#eae6d6"></span><span class="fl-sw-dot" style="background:#24432e"></span>Forest &amp; Ochre</button>
+            </div>
+            <span class="fl-badge" id="flLabActiveLabel">Tema activo: Newsprint (WCAG AA)</span>
+          </div>
+
+          <!-- MINI-SANDBOX FOLIO REAL -->
+          <div class="fl-sandbox" id="flSandbox" data-sb-theme="newsprint">
+            <div class="sb-masthead">
+              <div class="fl-mono" style="font-size:11px;display:flex;gap:12px;">
+                <span style="opacity:.7;">001</span>
+                <span>Resumen Comercial</span>
+              </div>
+              <div style="font-size:11.5px;"><strong>folio</strong> <span style="opacity:.65;">| Plantilla Universal de Datos</span></div>
+              <div class="sb-pager">
+                <span style="opacity:.7;">Sec.</span>
+                <span class="sb-pg-active">01</span>
+                <span style="opacity:.65;">02</span>
+                <span style="opacity:.65;">03</span>
+              </div>
+            </div>
+
+            <div class="sb-body">
+              <div class="sb-grid">
+                <div>
+                  <div class="fl-mono" style="font-size:10px;text-transform:uppercase;color:var(--sb-muted);">01 — Panorama Operativo</div>
+                  <h3 class="sb-h3">Resultados Q1 y cartera por unidad de negocio.</h3>
+                  <hr class="sb-rule">
+                  <p style="font-size:13px;line-height:1.55;color:var(--sb-ink2);">
+                    Sin cajas decorativas ni sombras. Cada cuadrado de la matriz representa <strong>€80k de facturación</strong>. Haz clic en los controles superiores para desagregar por región o estado sin abandonar la narrativa.
+                  </p>
+                </div>
+
+                <div>
+                  <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;">
+                    <span style="font-size:11.5px;font-weight:600;">Matriz de unidades (n = 60 bloques · €80k/u)</span>
+                    <div class="sb-seg" id="flSbGroupSeg">
+                      <button type="button" class="active" data-sb-g="all">Todas</button>
+                      <button type="button" data-sb-g="region">Región</button>
+                      <button type="button" data-sb-g="status">Estado</button>
+                    </div>
+                  </div>
+                  <div id="flSbSvgHost" style="min-height:112px;"></div>
+                  <div style="margin-top:10px;padding-top:8px;border-top:1px solid var(--sb-rule);">
+                    <div class="fl-mono" style="font-size:10px;color:var(--sb-muted);">FIG. 01 · Fuente: ERP Comercial Consolidado Q1 (n = 60 unidades)</div>
+                    <div style="font-size:11px;color:var(--sb-ink2);margin-top:3px;" id="flSbHoverNote">Pasa el cursor sobre cualquier bloque para inspeccionar región y estado.</div>
+                    <button type="button" class="sb-table-btn" id="flSbToggleTbl">Ver tabla de datos ↓</button>
+                    <div class="sb-data-drawer" id="flSbTblDrawer">
+                      <table class="sb-table">
+                        <thead><tr><th>Región</th><th class="r">Unidades</th><th class="r">Facturación Q1</th><th class="r">Margen</th><th class="r">Cumplimiento</th></tr></thead>
+                        <tbody>
+                          <tr><td>Norte / EMEA</td><td class="r">22</td><td class="r">€1.760k</td><td class="r">19,8%</td><td class="r">97,0%</td></tr>
+                          <tr><td>Centro / Iberia</td><td class="r">18</td><td class="r">€1.440k</td><td class="r">18,1%</td><td class="r">95,5%</td></tr>
+                          <tr><td>América</td><td class="r">12</td><td class="r">€960k</td><td class="r">17,4%</td><td class="r">91,2%</td></tr>
+                          <tr><td>APAC</td><td class="r">8</td><td class="r">€640k</td><td class="r">16,9%</td><td class="r">89,4%</td></tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Banda de 3 KPIs gigantes sin tarjetas -->
+              <div class="sb-kpis">
+                <div class="sb-kpi">
+                  <div class="sb-kpi-num">€4,80M</div>
+                  <div class="sb-kpi-lbl">facturación consolidada Q1 (60 bloques)</div>
+                </div>
+                <div class="sb-kpi">
+                  <div class="sb-kpi-num">18,4%</div>
+                  <div class="sb-kpi-lbl">margen operativo neto <span class="fl-mono" style="color:var(--sb-accent);font-weight:700;">↑ +1,6 pp</span></div>
+                </div>
+                <div class="sb-kpi">
+                  <div class="sb-kpi-num">94,2%</div>
+                  <div class="sb-kpi-lbl">cumplimiento SLA de entregas</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sb-tokens-bar" id="flSbTokensBar"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 02: SISTEMA DE DISEÑO UNIVERSAL FOLIO
+           ===================================================================== -->
+      <section id="sistema-diseno" class="transcript-section">
+        <div class="section-header">
+          <span class="section-number">02</span>
+          <h2 class="section-title">Sistema de Diseño Universal «Folio» (Tokens, Tipografía, Gráficos e IA Contextual)</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="transcript-text">
+          <p>
+            Para que cualquier LLM produzca resultados de estudio de diseño en lugar de prototipos genéricos, debes sustituir adjetivos vagos («moderno», «limpio») por <strong>restricciones medibles</strong>. Estas son las 4 capas técnicas del sistema universal Folio:
+          </p>
+
+          <div class="fl-grid-3">
+            <div class="fl-card accent">
+              <h4>1. Superficies OKLCH &amp; Regla 90/8/2</h4>
+              <p>Evita el negro puro <code>#000</code> y el blanco clínico plano. Usa neutros ligeramente tintados en cuatro niveles: <code>L0</code> papel/lienzo (<code>--paper</code>), <code>L1</code> banda/cabecera (<code>--band</code>), <code>L2</code> superficie interactiva (<code>--surface</code>) y <code>L3</code> cajones/modales. Reserva el color de acento estrictamente para el <strong>2 % de la pantalla</strong> que comunica estado o acción primaria.</p>
+            </div>
+            <div class="fl-card accent">
+              <h4>2. Tufte Border Audit &amp; Hairlines</h4>
+              <p>Elimina al menos el 60 % de los bordes y el 100 % de las sombras difusas. Divide columnas y filas exclusivamente con líneas <em>hairline</em> de <code>1px</code> (<code>--rule</code>) y remata cabeceras de tabla o bandas KPI con un filete fuerte de <code>1.5px</code> (<code>--rule-strong</code>). Radio de esquina fijo en <code>0px–2px</code>.</p>
+            </div>
+            <div class="fl-card accent">
+              <h4>3. Tipografía Fluida &amp; Tabular</h4>
+              <p>Empareja <code>Geist</code> (titulares y lectura) con <code>Geist Mono</code> (cifras, fechas, IDs, pies <code>FIG. XX</code>). Aplica <code>clamp(36px, 4.6vw, 68px)</code> con <em>tracking</em> negativo (<code>-0.035em</code>) en el H1, <code>lining-nums tabular-nums</code> en todo el documento y alineación derecha estricta en columnas numéricas.</p>
+            </div>
+          </div>
+
+          <h3>Catálogo Universal de Visualizaciones (SVG Nativo + Apache ECharts 5)</h3>
+          <div class="fl-table-wrap">
+            <table class="fl-table">
+              <thead>
+                <tr>
+                  <th>Visualización</th>
+                  <th>Cuándo usarla (cualquier sector)</th>
+                  <th>Motor recomendado</th>
+                  <th>Regla obligatoria Folio</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Matriz de Unidades</strong></td><td>Mostrar volumen discreto (clientes, proyectos, tiendas, €100k de presupuesto) y desagregarlo por categoría.</td><td>SVG nativo (0 dependencias)</td><td>Filtros segmentados animados + clic para filtrar el resto de la página.</td></tr>
+                <tr><td><strong>Heatmap con Umbral</strong></td><td>Cruzar dos dimensiones (Región × Mes, Equipo × Trimestre, Producto × Canal) detectando brechas.</td><td>SVG nativo</td><td>Slider <code>Resaltar ≥ X%</code> + foco en cruz (fila + columna) + leyenda cromática explícita.</td></tr>
+                <tr><td><strong>Gráfico Dumbbell</strong></td><td>Comparar 2–3 estados por entidad (Presupuesto vs. Real vs. Previsión; Año N-1 vs. Año N).</td><td>SVG nativo</td><td>Línea de referencia central <code>0%</code> y columna tabular derecha fija para evitar recortes.</td></tr>
+                <tr><td><strong>Series Temporales / Cascada</strong></td><td>Evolución mensual, comparativa real vs. objetivo, descomposición de variaciones (<em>Waterfall</em>).</td><td>Apache ECharts 5 + Fallback SVG</td><td><code>containLabel: true</code>, línea <code>markLine</code> de objetivo, <code>dataZoom</code> y respaldo SVG offline.</td></tr>
+                <tr><td><strong>Simulador Multivariable</strong></td><td>Escenarios «qué pasa si» (3–6 sliders acoplados: precio, volumen, coste, capacidad, objetivo).</td><td>ECharts 5 + sliders <em>in-place</em></td><td>Actualizar etiquetas sin destruir el <code>&lt;input type="range"&gt;</code> para arrastre continuo a 60 fps.</td></tr>
+                <tr><td><strong>Tabla Auditable (Sec. 10)</strong></td><td>Registro operativo de pedidos, incidencias, facturas, proyectos o aprobaciones.</td><td>HTML semántico + SVG inline</td><td>Buscador, ordenación por columna, medidor + sparkline SVG inline y <code>Descargar CSV ↓</code> filtrado.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="fl-callout emerald">
+            <h4>Anatomía del Contextual AI Insight Drawer (Patrón Human-in-the-Loop)</h4>
+            <p>
+              Si tu dashboard incluye un panel lateral de IA, nunca debe ser un chat pasivo. Debe llevar: (1) <strong>píldora de contexto viva</strong> sincronizada con la sección y filtro activo, (2) <strong>tarjeta proactiva <em>zero-prompt</em></strong> que señala la mayor desviación actual con un botón de acción directa, (3) <strong>acciones reales sobre el estado</strong> (cambiar filtros, mover sliders de escenario, abrir expedientes o cambiar tema) y (4) un bloque desplegable <strong><code>Trazabilidad del cálculo</code></strong> con la fórmula y los datos exactos usados.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 03: FLUJO COMPLETO EN MICROSOFT COPILOT 365
+           ===================================================================== -->
+      <section id="flujo-copilot365" class="transcript-section">
+        <div class="section-header">
+          <span class="section-number">03</span>
+          <h2 class="section-title">Flujo Completo en Microsoft Copilot 365 (sin salir de tu entorno corporativo)</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="transcript-text">
+          <p>
+            Microsoft Copilot 365 tiende a producir HTML plano o truncado porque prioriza respuestas seguras y cortas. Para anular ese sesgo de forma determinista y crear maquetas «Folio» directamente con <strong>Excel, Word/Loop, Copilot Chat/Pages y Agent Builder</strong>, sigue este flujo en 6 pasos:
+          </p>
+
+          <div class="fl-flow">
+            <div class="fl-flow-step"><b>FASE 1 · EXCEL / ANALYST</b><span>Extrae un bloque JSON verificado y anonimizado de tus tablas reales (comprueba sumas con Python en Excel/Analyst).</span></div>
+            <div class="fl-flow-arrow">→</div>
+            <div class="fl-flow-step"><b>FASE 2 · WORD / LOOP</b><span>Rellena tu Brief funcional: capítulos 01–05, KPIs, filtros y controles multivariables.</span></div>
+            <div class="fl-flow-arrow">→</div>
+            <div class="fl-flow-step"><b>FASE 3 · FIGMA PNG 2x</b><span>Adjunta recortes en alta resolución (máx. 1–2 secciones por turno) si partes de un diseño previo.</span></div>
+            <div class="fl-flow-arrow">→</div>
+            <div class="fl-flow-step hi"><b>FASE 4 · AGENTE FOLIO</b><span>Pega Brief + JSON en el Agente Declarativo «Arquitecto Editorial Folio» (Copilot Chat / Pages).</span></div>
+            <div class="fl-flow-arrow">→</div>
+            <div class="fl-flow-step hi"><b>FASE 5 · 2.ª PASADA</b><span>Abre el HTML en el navegador, captura pantalla y pásala con el Prompt de Auditoría de 25 pts.</span></div>
+            <div class="fl-flow-arrow">→</div>
+            <div class="fl-flow-step"><b>FASE 6 · ENTREGA</b><span>Guarda el HTML autocontenido (funciona 100 % offline gracias a los gráficos SVG nativos).</span></div>
+          </div>
+
+          <div class="fl-callout amber">
+            <h4>Límites reales de Microsoft 365 y cómo esquivarlos sin fricción</h4>
+            <p>
+              <strong>1) Límite de 8.000 caracteres en Agent Builder:</strong> las instrucciones de nuestro agente abajo están medidas por debajo de ese techo exacto. <strong>2) CSP / firewall bloqueando CDNs en Copilot Pages:</strong> el patrón <em>Print-First Folio</em> con gráficos en <strong>SVG nativo</strong> (Matriz de Unidades, Heatmap, Dumbbell, Sparklines) funciona al 100 % sin conexión externa. <strong>3) Truncamiento en archivos largos:</strong> si Copilot corta el código al final, pídele continuar con <em>«Continúa exactamente desde la línea donde cortaste sin repetir lo anterior»</em> o construye por bloques (HTML/CSS en turno 1, JS/datos en turno 2). <strong>4) Seguridad DLP/Purview:</strong> anonimiza nombres sensibles antes de subir capturas o CSVs a chats web.
+            </p>
+          </div>
+
+          <h3>Agente Declarativo «Arquitecto Editorial Folio» para Copilot 365 (≤ 8.000 caracteres)</h3>
+          <p>Copia estas instrucciones tal cual en <strong>Copilot Studio / Agent Builder → Crear Agente → Instrucciones</strong>. Una vez creado, solo tendrás que pegarle tus datos y el objetivo de tu proyecto.</p>
+
+          <div class="fl-codebox">
+            <div class="fl-codehead">
+              <span class="path">M365 Agent Builder · Instrucciones del Agente «Arquitecto Editorial Folio» (<span id="flAgentCharCount">—</span> / 8.000 chars)</span>
+              <button type="button" class="fl-btn primary" data-copy-target="flAgent365Code">Copiar instrucciones</button>
+            </div>
+            <pre class="fl-pre" id="flAgent365Code">Eres el Arquitecto Editorial Folio, especialista en convertir instrucciones de negocio, tablas de datos (CSV/JSON/Excel) y capturas de Figma en maquetas HTML interactivas autocontenidas de nivel directivo con estética editorial print-first (cero AI Design Slop).
+
+1. CONTRATO VISUAL OBLIGATORIO (ESTÁNDAR FOLIO)
+- Cero "card soup": prohíbe cajas redondeadas repetitivas y sombras difusas (box-shadow). Usa esquinas afiladas (0px-2px) y separa columnas, secciones y bandas KPI exclusivamente mediante líneas hairline de 1px (--rule) y filetes estructurales de 1.5px (--rule-strong) sobre un grid de 12 columnas.
+- Cero degradados violeta-cian gratuitos, cero texto degradado en KPIs y cero emojis en la interfaz operativa (usa iconos SVG geométricos limpios).
+- Tipografía obligatoria: 'Geist' (títulos y cuerpo) + 'Geist Mono' (cifras, fechas, IDs, pies de figura), con font-variant-numeric: lining-nums tabular-nums, titulares fluidos clamp(36px, 4.6vw, 68px) con tracking negativo (-0.035em) y alineación derecha en todas las columnas numéricas.
+- Regla cromática 90/8/2: 90 % papel/lienzo, 8 % tinta estructural, 2 % acento semántico.
+
+2. ARQUITECTURA DE PÁGINA Y NAVEGACIÓN
+- Masthead superior fijo (44px, color --band) con: número de folio (001-006) y título de sección a la izquierda; marca + paginador circular numerado (01 02 03...) al centro; botón "Panel de Temas" y botón "AI Copilot" a la derecha.
+- Navegación de teclado obligatoria: teclas J (siguiente capítulo), K (anterior), 1-6 (salto directo), T (temas), A (asistente) y ESC (cerrar cajones).
+- Sistema de 5 temas editoriales WCAG 2.2 AA intercambiables en vivo vía [data-theme]:
+  * Newsprint (#f0eadb papel / #1a1714 banda y tinta / #0f6b53 acento)
+  * Lavender Press (#e8e6ef papel / #6c50f6 banda / #171622 tinta)
+  * Night Edition (#121318 papel / #0a0b0f banda / #f2b84b acento)
+  * Swiss Poster (#f3f1ec papel / #d7141a banda / #1e4fd6 acento)
+  * Forest &amp; Ochre (#eae6d6 papel / #24432e banda / #b8761c acento)
+
+3. VISUALIZACIÓN DE DATOS Y TRANSPARENCIA AUDITABLE
+- Usa una ÚNICA fuente de datos en JavaScript (const DATA = {...}) con los datos reales proporcionados por el usuario; nunca inventes totales incoherentes: calcula KPIs, gráficos y tablas desde el mismo objeto.
+- Prioriza gráficos en SVG nativo (Matriz de Unidades interactiva, Heatmap con slider de umbral y foco en cruz, Dumbbell comparativo, Sparklines inline) para garantizar funcionamiento 100 % offline e inmune a restricciones CSP. Si incluyes Apache ECharts 5 vía CDN, añade SIEMPRE un respaldo SVG nativo automático cuando window.echarts no esté disponible y configura containLabel: true.
+- Cada visualización lleva obligatoriamente: identificador FIG. XX, subtítulo analítico, línea Fuente: y botón "Ver tabla de datos ↓" que despliega la tabla sincronizada debajo del gráfico.
+- En tablas operativas, incluye búsqueda en vivo, ordenación por columna, medidores/sparklines inline y botón "Descargar CSV ↓" (UTF-8 BOM) que exporta solo las filas filtradas.
+
+4. INTERACTIVIDAD Y PANELES MULTIVARIABLES
+- Si el proyecto incluye simuladores o controles 365 (sliders/escenarios), construye los controles una sola vez y actualiza valores/etiquetas in-place sin destruir el DOM durante el evento input.
+- Si incluyes un panel lateral "AI Copilot", debe ejecutar acciones reales sobre el estado (filtrar gráficos, aplicar escenarios, cambiar tema o abrir expedientes) y mostrar una línea desplegable "Trazabilidad del cálculo".
+
+5. PROTOCOLO DE ENTREGA Y AUTO-VERIFICACIÓN
+- Entrega un único archivo HTML limpio, completo y sin placeholders ("// TODO").
+- Antes de responder, verifica internamente: (a) 0 IDs faltantes entre HTML y JS, (b) coherencia aritmética exacta entre KPIs y tablas, (c) contraste WCAG AA en los 5 temas, (d) cero recortes de etiquetas SVG o masthead entre 1280px y 1920px.</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 04: FLUJO COMPLETO EN VS CODE + GITHUB COPILOT
+           ===================================================================== -->
+      <section id="flujo-vscode" class="transcript-section">
+        <div class="section-header">
+          <span class="section-number">04</span>
+          <h2 class="section-title">Flujo Completo en VS Code + GitHub Copilot (Arquitectura de 5 Capas y Figma)</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="transcript-text">
+          <p>
+            Cuando construyes prototipos complejos o iterativos en local, <strong>VS Code + GitHub Copilot (Agent Mode)</strong> multiplica tu control porque te permite fijar el estándar «Folio» en archivos persistentes del repositorio —en lugar de repetir reglas en cada prompt— y validar el resultado con un agente auditor de solo lectura.
+          </p>
+
+          <h3>Arquitectura de 5 Capas en cualquier proyecto VS Code</h3>
+          <div class="fl-table-wrap">
+            <table class="fl-table">
+              <thead>
+                <tr>
+                  <th>Capa</th>
+                  <th>Archivo en tu proyecto</th>
+                  <th>Rol exacto dentro de VS Code + Copilot</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1. Contrato global</td><td><code>DESIGN.md</code> + <code>tokens.css</code></td><td>Fuente normativa de tokens (5 temas WCAG AA, grid 12 cols, reglas DO/DON'T).</td></tr>
+                <tr><td>2. Reglas de repo</td><td><code>.github/copilot-instructions.md</code></td><td>Se inyecta automáticamente en cada chat de Copilot: prohíbe AI Slop y exige arquitectura Folio.</td></tr>
+                <tr><td>3. Reglas por ruta</td><td><code>.github/instructions/folio-ui.instructions.md</code></td><td>Se activa por <code>applyTo: "**/*.{html,css,js}"</code> con criterios de accesibilidad, SVG y ECharts.</td></tr>
+                <tr><td>4. Comandos slash</td><td><code>.github/prompts/*.prompt.md</code></td><td>Comandos reutilizables: <code>/build-folio-from-data</code>, <code>/figma-to-folio</code>, <code>/visual-audit-folio</code>.</td></tr>
+                <tr><td>5. Agente + MCP</td><td><code>.github/agents/folio-critic.agent.md</code> + <code>.mcp.json</code></td><td>Auditor visual solo lectura (sin editar código) + servidores MCP de Figma y Playwright.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="fl-grid-2">
+            <div class="fl-card accent">
+              <h4>Ruta A · Figma → VS Code por Visión (Sin MCP)</h4>
+              <ol>
+                <li>Exporta cada sección clave de Figma en <strong>PNG 2x</strong> (nunca una página gigante de 6.000px en una sola imagen).</li>
+                <li>Abre en pestañas visibles <code>DESIGN.md</code> y <code>tokens.css</code>.</li>
+                <li>Adjunta el PNG en Copilot Chat (Agent Mode) e invoca <code>/figma-to-folio</code> especificando tus datos reales.</li>
+              </ol>
+            </div>
+            <div class="fl-card good">
+              <h4>Ruta B · Figma → VS Code con Figma MCP Server</h4>
+              <ol>
+                <li>Conecta el servidor MCP de Figma (remoto <code>https://mcp.figma.com/mcp</code> o local desde Figma Desktop).</li>
+                <li>Pega la URL del frame seleccionado en Copilot Chat.</li>
+                <li>Copilot consulta <code>get_variable_defs</code>, <code>get_design_context</code> y <code>get_screenshot</code> para mapear tokens reales a tu <code>tokens.css</code> Folio.</li>
+              </ol>
+            </div>
+          </div>
+
+          <h3>Matriz de Selección de Modelos y Flujo Élite en 4 Pasadas</h3>
+          <div class="fl-table-wrap">
+            <table class="fl-table">
+              <thead>
+                <tr>
+                  <th>Pasada / Fase</th>
+                  <th>Objetivo concreto</th>
+                  <th>Perfil de modelo recomendado en Copilot</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>Pasada 1 · Estructura</strong></td><td>Generar <code>DESIGN.md</code>, <code>tokens.css</code>, Masthead 44px, 5 temas y grid 12 cols con 0 card soup.</td><td>Modelo de máximo criterio estético y diseño frontend (Claude Sonnet / Opus).</td></tr>
+                <tr><td><strong>Pasada 2 · Datos &amp; Gráficos</strong></td><td>Conectar objeto <code>DATA</code> real, Matriz SVG, Heatmap, Dumbbell, ECharts + Fallback SVG y <code>Ver tabla de datos ↓</code>.</td><td>Modelo fuerte en ingeniería JS y precisión aritmética (Claude Sonnet / GPT-5 / Gemini Pro).</td></tr>
+                <tr><td><strong>Pasada 3 · Interactividad</strong></td><td>Sliders multivariables in-place, filtros cruzados, CSV UTF-8, navegación <code>J/K</code> y AI Insight Drawer.</td><td>Agent Mode con verificación automática <code>node --check</code> en terminal integrada.</td></tr>
+                <tr><td><strong>Pasada 4 · Crítica Visual</strong></td><td>Auditar el HTML renderizado contra la rúbrica de 25 pts y corregir clipping, contraste o solapes.</td><td><strong>Cross-Model Critique:</strong> audita con un modelo distinto al que escribió el código (agente <code>folio-critic</code>).</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 05: BÓVEDA UNIVERSAL LISTA PARA COPIAR
+           ===================================================================== -->
+      <section id="boveda-universal" class="transcript-section">
+        <div class="section-header">
+          <span class="section-number">05</span>
+          <h2 class="section-title">Bóveda Universal «Folio» (lista para copiar o descargar en cualquier proyecto)</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="transcript-text">
+          <p>
+            Aquí tienes los <strong>7 artefactos maestros 100 % agnósticos de dominio</strong>. Selecciona cualquiera en la columna izquierda, pulsa <strong>Copiar</strong> (o <strong>Descargar archivo</strong>) y sustituye únicamente los bloques marcados como <code>[PEGA AQUÍ ...]</code> por tus instrucciones y tus datos.
+          </p>
+
+          <div class="fl-vault">
+            <div class="fl-vault-nav" id="flVaultNav" role="tablist" aria-label="Artefactos universales Folio"></div>
+            <div class="fl-codebox" style="margin:0;">
+              <div class="fl-codehead">
+                <div>
+                  <div class="path" id="flVaultPath">prompt-maestro-folio.md</div>
+                  <div style="font-size:.73rem;color:#94a3b8;margin-top:2px;" id="flVaultDesc">Descripción del artefacto</div>
+                </div>
+                <div style="display:flex;gap:.45rem;flex-wrap:wrap;">
+                  <button type="button" class="fl-btn primary" id="flVaultCopyBtn">Copiar</button>
+                  <button type="button" class="fl-btn" id="flVaultDlBtn">Descargar</button>
+                </div>
+              </div>
+              <pre class="fl-pre" id="flVaultCode" style="max-height:540px;"></pre>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 06: AUDITOR INTERACTIVO ANTI-SLOP (SCORECARD 25 PUNTOS)
+           ===================================================================== -->
+      <section id="auditor-scorecard" class="transcript-section">
+        <div class="section-header">
+          <span class="section-number">06</span>
+          <h2 class="section-title">Auditor Interactivo Anti-Slop (Scorecard Determinista de 25 Puntos)</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="transcript-text">
+          <p>
+            Antes de presentar una maqueta o dashboard a dirección, pasa esta auditoría real de <strong>25 puntos</strong>. Marca cada criterio verificado en tu navegador: al terminar puedes pulsar <strong>Copiar informe de brechas</strong> y pegárselo directamente a Copilot para que ejecute una 2.ª pasada quirúrgica solo sobre lo que falta.
+          </p>
+
+          <div class="fl-score-panel">
+            <div class="fl-score-head">
+              <div>
+                <div class="fl-mono" style="font-size:.72rem;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted);">Puntuación de Calidad Editorial</div>
+                <div style="display:flex;align-items:baseline;gap:.75rem;margin-top:.2rem;">
+                  <span class="fl-score-num" id="flScoreNum">0 / 25</span>
+                  <span class="fl-badge" id="flScoreVerdict">Pendiente de auditar</span>
+                </div>
+              </div>
+              <div style="display:flex;gap:.45rem;flex-wrap:wrap;">
+                <button type="button" class="fl-btn primary" id="flCopyGapReport">Copiar informe de brechas (2.ª pasada)</button>
+                <button type="button" class="fl-btn" id="flScoreSelectAll">Marcar todo</button>
+                <button type="button" class="fl-btn" id="flScoreReset">Reiniciar</button>
+              </div>
+            </div>
+            <div class="fl-score-bar-track"><div class="fl-score-bar-fill" id="flScoreFill"></div></div>
+            <div id="flScorePillars" style="margin-top:1rem;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 07: PROTOCOLO DE 2 MINUTOS, KIT UNIVERSAL Y AUTOEVALUACIÓN
+           ===================================================================== -->
+      <section id="protocolo-arranque" class="transcript-section">
+        <div class="section-header">
+          <span class="section-number">07</span>
+          <h2 class="section-title">Protocolo de 2 Minutos para Arrancar un Proyecto Nuevo &amp; Autoevaluación</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="transcript-text">
+          <p>
+            Para reutilizar este sistema en cualquier proyecto futuro (comercial, financiero, RR. HH., operaciones, estrategia o paneles 365), tienes toda la estructura lista en la carpeta reutilizable <strong><code>kit-folio-universal/</code></strong> del repositorio:
+          </p>
+
+          <div class="fl-grid-2">
+            <div class="fl-card good">
+              <h4>⚡ Arranque en 2 min · Microsoft Copilot 365</h4>
+              <ol>
+                <li>Abre <code>kit-folio-universal/PROJECT_BRIEF_Y_DATOS_TEMPLATE.md</code> y pega tus objetivos + tabla CSV/JSON.</li>
+                <li>Abre tu agente <strong>«Arquitecto Editorial Folio»</strong> (creado con <code>COPILOT_365_AGENTE_Y_PROMPTS.md</code>) o pega el Prompt Maestro de la Bóveda 05.</li>
+                <li>Guarda el HTML generado, ábrelo en el navegador y ejecuta la 2.ª pasada con el informe de la Sección 06.</li>
+              </ol>
+            </div>
+            <div class="fl-card accent">
+              <h4>⚡ Arranque en 2 min · VS Code + GitHub Copilot</h4>
+              <ol>
+                <li>Copia el contenido de <code>kit-folio-universal/vscode-starter/</code> a la raíz de tu proyecto nuevo.</li>
+                <li>Guarda tus datos en <code>data.json</code> o pega tu brief + capturas Figma 2x en Copilot Chat (Agent Mode).</li>
+                <li>Lanza <code>/build-folio-from-data</code> (o <code>/figma-to-folio</code>) y cierra siempre con <code>/visual-audit-folio</code>.</li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="fl-codebox">
+            <div class="fl-codehead">
+              <span class="path">Mapa de la carpeta reutilizable · kit-folio-universal/</span>
+            </div>
+            <pre class="fl-pre">kit-folio-universal/
+├── README_USO_RAPIDO.md                      # Guía de 1 página para arrancar en 2 minutos
+├── COPILOT_365_AGENTE_Y_PROMPTS.md           # Agente Declarativo (≤8.000 chars) + 5 prompts M365
+├── PROJECT_BRIEF_Y_DATOS_TEMPLATE.md         # Plantilla rellenable universal de instrucciones + datos
+└── vscode-starter/                           # Carpeta lista para copiar a cualquier repo VS Code
+    ├── DESIGN.md                             # Contrato visual Folio (doble capa YAML + DO/DON'T)
+    ├── tokens.css                            # 5 temas WCAG 2.2 AA + Geist + grid 12 cols + hairlines
+    └── .github/
+        ├── copilot-instructions.md           # Reglas permanentes Anti-Slop en Copilot Chat
+        ├── instructions/folio-ui.instructions.md
+        ├── prompts/
+        │   ├── build-folio-from-data.prompt.md
+        │   ├── figma-to-folio.prompt.md
+        │   └── visual-audit-folio.prompt.md
+        └── agents/folio-critic.agent.md      # Agente auditor visual de solo lectura</pre>
+          </div>
+
+          <h3>Autoevaluación Rápida del Cuaderno 17</h3>
+          <div class="fl-quiz-box" id="flQuickQuiz"></div>
+        </div>
+      </section>
+
+      <!-- Hook estándar del portal para js/quiz.js -->
+      <div class="quiz-target"></div>
+
+    </div><!-- /content-wrapper -->
+
+    <!-- Footer -->
+    <footer class="site-footer">
+      <p class="footer-text">
+        Curso IA Commercial — Cuaderno 17 · Sistema Editorial «Folio» Anti-AI-Slop (100 % Universal)
+      </p>
+    </footer>
+  </main>
+
+  <!-- Back to Top -->
+  <button class="back-to-top" aria-label="Volver arriba">↑</button>
+  <div class="fl-toast" id="flToast" aria-live="polite"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const $ = id => document.getElementById(id);
+
+    /* ==========================================================================
+       TOAST & CLIPBOARD / DOWNLOAD UTILITIES
+       ========================================================================== */
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = $('flToast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('on');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('on'), 2600);
+    }
+
+    function copyText(text, btn, toastMsg) {
+      const done = () => {
+        if (btn) {
+          const prev = btn.textContent;
+          btn.classList.add('copied');
+          btn.textContent = 'Copiado ✓';
+          setTimeout(() => { btn.classList.remove('copied'); btn.textContent = prev; }, 1600);
+        }
+        showToast(toastMsg || 'Copiado al portapapeles');
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(() => fallbackCopy(text, done));
+      } else {
+        fallbackCopy(text, done);
+      }
+    }
+
+    function fallbackCopy(text, cb) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      if (cb) cb();
+    }
+
+    function downloadFile(filename, content) {
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Descargado: ' + filename);
+    }
+
+    /* ==========================================================================
+       SECCIÓN 01 · LABORATORIO INTERACTIVO FOLIO (5 TEMAS + MATRIZ SVG)
+       ========================================================================== */
+    const SB_THEMES = {
+      newsprint: { label: 'Newsprint (WCAG AA)', paper: '#f0eadb', band: '#1a1714', ink: '#1a1714', accent: '#0f6b53', accent2: '#b45309', danger: '#b91c1c', unit: '#5b544b', c: ['#0f6b53', '#1d4ed8', '#b45309', '#b91c1c'] },
+      lavender:  { label: 'Lavender Press (WCAG AA)', paper: '#e8e6ef', band: '#6c50f6', ink: '#171622', accent: '#5538e0', accent2: '#0d7a5f', danger: '#c81e42', unit: '#5d5b6a', c: ['#5538e0', '#0d7a5f', '#b45309', '#c81e42'] },
+      night:     { label: 'Night Edition (WCAG AA)', paper: '#121318', band: '#0a0b0f', ink: '#f3f1ea', accent: '#f2b84b', accent2: '#34d399', danger: '#fb7185', unit: '#6e7285', c: ['#f2b84b', '#34d399', '#60a5fa', '#fb7185'] },
+      swiss:     { label: 'Swiss Poster (WCAG AA)', paper: '#f3f1ec', band: '#d7141a', ink: '#111111', accent: '#1e4fd6', accent2: '#d7141a', danger: '#d7141a', unit: '#4c4c4c', c: ['#1e4fd6', '#d7141a', '#0f766e', '#52525b'] },
+      forest:    { label: 'Forest & Ochre (WCAG AA)', paper: '#eae6d6', band: '#24432e', ink: '#18251c', accent: '#24432e', accent2: '#b8761c', danger: '#a82820', unit: '#59695e', c: ['#24432e', '#b8761c', '#2a6382', '#a82820'] }
+    };
+
+    const SB_UNITS = [];
+    const SB_REGIONS = [
+      { name: 'Norte / EMEA', count: 22, onTrack: 19 },
+      { name: 'Centro / Iberia', count: 18, onTrack: 15 },
+      { name: 'América', count: 12, onTrack: 9 },
+      { name: 'APAC', count: 8, onTrack: 6 }
+    ];
+    SB_REGIONS.forEach((reg, ri) => {
+      for (let i = 0; i < reg.count; i++) {
+        SB_UNITS.push({
+          region: reg.name,
+          rIdx: ri,
+          status: i < reg.onTrack ? 'En objetivo' : 'En seguimiento'
+        });
+      }
+    });
+
+    let sbTheme = 'newsprint';
+    let sbGroup = 'all';
+
+    function renderSandbox() {
+      const box = $('flSandbox');
+      const th = SB_THEMES[sbTheme];
+      box.setAttribute('data-sb-theme', sbTheme);
+      $('flLabActiveLabel').textContent = 'Tema activo: ' + th.label;
+      $('flSbTokensBar').innerHTML =
+        '<span>--paper: <strong>' + th.paper + '</strong></span>' +
+        '<span>--band: <strong>' + th.band + '</strong></span>' +
+        '<span>--ink: <strong>' + th.ink + '</strong></span>' +
+        '<span>--accent: <strong>' + th.accent + '</strong></span>' +
+        '<span>radius: <strong>0px–2px</strong></span>';
+
+      const sq = 13, gap = 3.5, step = sq + gap, cols = 20;
+      let inner = '';
+      let h = 100;
+
+      if (sbGroup === 'all') {
+        const rows = Math.ceil(SB_UNITS.length / cols);
+        h = rows * step + 4;
+        SB_UNITS.forEach((u, i) => {
+          const x = (i % cols) * step;
+          const y = Math.floor(i / cols) * step;
+          inner += '<rect x="' + x + '" y="' + y + '" width="' + sq + '" height="' + sq + '" rx="1" fill="' + th.unit + '" opacity="0.9" style="cursor:pointer;" data-sbi="' + i + '"/>';
+        });
+      } else {
+        const keys = sbGroup === 'region' ? SB_REGIONS.map(r => r.name) : ['En objetivo', 'En seguimiento'];
+        let curY = 14;
+        keys.forEach((k, ki) => {
+          const subset = SB_UNITS.map((u, idx) => ({ u, idx })).filter(o => (sbGroup === 'region' ? o.u.region === k : o.u.status === k));
+          const colFill = sbGroup === 'region' ? th.c[ki % th.c.length] : (k === 'En objetivo' ? th.accent : th.danger);
+          inner += '<text x="0" y="' + (curY - 3) + '" fill="' + th.ink + '" font-family="Geist Mono, monospace" font-size="10" font-weight="600">' + k.toUpperCase() + ' · €' + (subset.length * 80) + 'k (' + subset.length + ' u.)</text>';
+          subset.forEach((item, j) => {
+            const x = (j % cols) * step;
+            const y = curY + 3 + Math.floor(j / cols) * step;
+            inner += '<rect x="' + x + '" y="' + y + '" width="' + sq + '" height="' + sq + '" rx="1" fill="' + colFill + '" opacity="0.92" style="cursor:pointer;" data-sbi="' + item.idx + '"/>';
+          });
+          curY += Math.ceil(subset.length / cols) * step + 22;
+        });
+        h = curY;
+      }
+
+      const w = cols * step;
+      $('flSbSvgHost').innerHTML = '<svg viewBox="0 0 ' + w + ' ' + h + '" style="width:100%;height:auto;display:block;" role="img" aria-label="Matriz de unidades interactiva Folio">' + inner + '</svg>';
+      $('flSbSvgHost').querySelectorAll('[data-sbi]').forEach(rect => {
+        rect.addEventListener('mouseenter', () => {
+          const u = SB_UNITS[Number(rect.getAttribute('data-sbi'))];
+          $('flSbHoverNote').innerHTML = 'Bloque seleccionado (€80k): <strong>' + u.region + '</strong> · Estado: <strong>' + u.status + '</strong>';
+        });
+      });
+    }
+
+    $('flLabThemeBtns').querySelectorAll('[data-sb-pick]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sbTheme = btn.getAttribute('data-sb-pick');
+        $('flLabThemeBtns').querySelectorAll('[data-sb-pick]').forEach(b => b.classList.toggle('active', b === btn));
+        renderSandbox();
+      });
+    });
+
+    $('flSbGroupSeg').querySelectorAll('[data-sb-g]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        sbGroup = btn.getAttribute('data-sb-g');
+        $('flSbGroupSeg').querySelectorAll('[data-sb-g]').forEach(b => b.classList.toggle('active', b === btn));
+        renderSandbox();
+      });
+    });
+
+    $('flSbToggleTbl').addEventListener('click', () => {
+      const open = $('flSbTblDrawer').classList.toggle('open');
+      $('flSbToggleTbl').textContent = open ? 'Ocultar tabla de datos ↑' : 'Ver tabla de datos ↓';
+    });
+
+    renderSandbox();
+
+    /* Contador de caracteres del Agente M365 + Botones copiar genéricos */
+    const agentCodeEl = $('flAgent365Code');
+    if (agentCodeEl && $('flAgentCharCount')) {
+      $('flAgentCharCount').textContent = agentCodeEl.textContent.length.toLocaleString('es-ES');
+    }
+    document.querySelectorAll('[data-copy-target]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = $(btn.getAttribute('data-copy-target'));
+        if (target) copyText(target.textContent, btn, 'Instrucciones copiadas');
+      });
+    });
+
+    /* ==========================================================================
+       SECCIÓN 05 · BÓVEDA UNIVERSAL LISTA PARA COPIAR / DESCARGAR
+       ========================================================================== */
+    const VAULT_ITEMS = [
+      {
+        group: 'ARRANQUE UNIVERSAL (M365 / CHAT / VS CODE)',
+        path: 'prompt-maestro-folio.md',
+        desc: 'Prompt maestro universal para transformar tus instrucciones + datos CSV/JSON en una maqueta Folio interactiva.',
+        content: `Actúa como Principal Product Designer & Frontend Engineer especializado en el Sistema Editorial «Folio» (estética print-first suiza, cero AI Design Slop).
+
+OBJETIVO DEL PROYECTO:
+[PEGA AQUÍ TUS INSTRUCCIONES: qué problema resuelve la maqueta, audiencia ejecutiva y capítulos 01-05]
+
+DATOS REALES DEL PROYECTO (CSV o JSON):
+[PEGA AQUÍ TUS DATOS REALES — no inventes cifras fuera de este bloque]
+
+CAPTURAS DE REFERENCIA (opcional):
+[INDICA AQUÍ SI ADJUNTAS RECORTES DE FIGMA PNG 2x]
+
+CONTRATO EDITORIAL OBLIGATORIO (SISTEMA FOLIO):
+1. Estética print-first: CERO "card soup", CERO box-shadow pesados, esquinas afiladas (0px-2px). Separa secciones, columnas y KPIs exclusivamente con líneas hairline de 1px (--rule) y divisores fuertes de 1.5px (--rule-strong) sobre un grid de 12 columnas.
+2. Masthead superior fijo (44px, --band) con: folio de página (001-005) + nombre de sección a la izquierda; marca + paginador circular (01 02 03...) al centro; botones "Panel de Temas" y "AI Copilot" a la derecha. Añade atajos de teclado J/K (siguiente/anterior capítulo), 1-5, T, A y ESC.
+3. Tipografía: 'Geist' + 'Geist Mono' (Google Fonts con fallback), font-variant-numeric: lining-nums tabular-nums, H1 fluido clamp(36px, 4.6vw, 68px) con tracking -0.035em y columnas numéricas alineadas a la derecha.
+4. 5 Temas editoriales WCAG 2.2 AA intercambiables en vivo vía [data-theme]: Newsprint (#f0eadb/#1a1714), Lavender Press (#e8e6ef/#6c50f6), Night Edition (#121318/#f2b84b), Swiss Poster (#f3f1ec/#d7141a) y Forest & Ochre (#eae6d6/#24432e).
+5. Visualizaciones y transparencia:
+   - Una única fuente de datos JS (const DATA = ...) desde la que se calculan TODOS los KPIs, gráficos y tablas (coherencia aritmética 100 %).
+   - Combina SVG nativo (Matriz de Unidades, Heatmap con slider de umbral + foco en cruz, Dumbbell comparativo, Sparklines inline) y Apache ECharts 5 con respaldo SVG automático si falla el CDN y containLabel: true.
+   - Cada figura incluye FIG. XX, descripción analítica, Fuente: y botón desplegable "Ver tabla de datos ↓".
+   - Incluye tabla operativa buscable/ordenable con exportación "Descargar CSV ↓" (UTF-8 BOM) de filas filtradas.
+6. Entrega un único archivo HTML autocontenido, completo, sin placeholders ("// TODO") y con 0 errores de JavaScript.`
+      },
+      {
+        group: 'ARRANQUE UNIVERSAL (M365 / CHAT / VS CODE)',
+        path: 'PROJECT_BRIEF_Y_DATOS.md',
+        desc: 'Plantilla rellenable para estructurar tus instrucciones, capítulos, variables y datos antes de generar.',
+        content: `# Brief de Proyecto · Maqueta Editorial «Folio»
+
+## 1. Contexto y Audiencia
+- **Nombre del proyecto:** [Ej. Panel de Seguimiento Comercial Q2]
+- **Audiencia principal:** [Ej. Comité de Dirección / Dirección Comercial / Operaciones]
+- **Tema editorial por defecto:** [Newsprint | Lavender Press | Night Edition | Swiss Poster | Forest & Ochre]
+- **Idioma y formato numérico:** Español (es-ES), moneda [€ / $ / %], separador decimal coma.
+
+## 2. Capítulos / Secciones (01 a 05)
+- **01 Resumen Ejecutivo:** [Hero + Matriz de unidades + 4 KPIs clave]
+- **02 Análisis Principal:** [Gráfico temporal o comparativo + filtros]
+- **03 Simulador Multivariable:** [Enumera tus 3-6 variables/sliders y qué métrica recalculan]
+- **04 Diagnóstico de Brechas:** [Heatmap Dimensión A × Dimensión B + Dumbbell Objetivo vs. Real]
+- **05 Tabla Operativa Auditable:** [Columnas, estados, buscador, exportación CSV y cajón de detalle]
+
+## 3. Reglas de Negocio y Cálculos
+- [Regla 1: Ej. Margen % = (Ingresos - Coste) / Ingresos]
+- [Regla 2: Ej. Alerta roja si desviación < -5 % respecto a presupuesto]
+
+## 4. Datos Reales (CSV o JSON anonimizado)
+\`\`\`json
+[
+  { "id": "REG-01", "categoria": "Norte", "mes": "Ene", "objetivo": 420000, "real": 445000, "estado": "En objetivo" },
+  { "id": "REG-02", "categoria": "Centro", "mes": "Ene", "objetivo": 380000, "real": 352000, "estado": "En seguimiento" }
+]
+\`\`\`
+
+## 5. Capturas de Figma (si aplica)
+- [Adjunta recortes PNG 2x por sección o pega la URL del frame para Figma MCP]`
+      },
+      {
+        group: 'CONTRATO DE DISEÑO (VS CODE & EQUIPO)',
+        path: 'DESIGN.md',
+        desc: 'Contrato visual Folio de doble capa (YAML normativo + reglas DO/DON\'T) para fijar el criterio estético.',
+        content: `---
+system: Folio Editorial Print-First
+version: "2.0"
+wcag_level: "2.2 AA"
+border_radius: "0px-2px"
+shadows: "none"
+grid_columns: 12
+masthead_height: "44px"
+fonts:
+  sans: "Geist, -apple-system, BlinkMacSystemFont, sans-serif"
+  mono: "Geist Mono, ui-monospace, SFMono-Regular, monospace"
+color_budget: "90% paper / 8% ink & hairlines / 2% semantic accent"
+themes: [newsprint, lavender, night, swiss, forest]
+---
+
+# DESIGN CONTRACT · SISTEMA EDITORIAL «FOLIO»
+
+## DO (Obligatorio en toda pantalla)
+- Construye la jerarquía con contraste tipográfico, espacio negativo y líneas hairline de 1px (\`--rule\`) + divisores fuertes de 1.5px (\`--rule-strong\`).
+- Aplica \`font-variant-numeric: lining-nums tabular-nums\` en todo el documento y alinea a la derecha todas las columnas numéricas.
+- Coloca bajo cada visualización: \`FIG. XX\`, pie explicativo, \`Fuente:\` y botón \`Ver tabla de datos ↓\`.
+- Sincroniza todos los KPIs, gráficos y tablas desde una única fuente de datos verificada.
+- Provee respaldo SVG nativo automático para cualquier gráfico basado en librerías CDN.
+
+## DON'T (Prohibiciones absolutas Anti-Slop)
+- NO envuelvas cada KPI o bloque en tarjetas redondeadas con \`box-shadow\`.
+- NO uses degradados violeta-cian ni texto degradado en titulares o KPIs.
+- NO uses emojis como iconos de interfaz operativa (usa SVG geométricos de trazo limpio).
+- NO destruyas elementos \`<input type="range">\` en su evento \`input\` (actualiza valores in-place).
+- NO entregues una maqueta sin pasar la auditoría determinista de 25 puntos.`
+      },
+      {
+        group: 'CONTRATO DE DISEÑO (VS CODE & EQUIPO)',
+        path: 'tokens.css',
+        desc: 'Hoja CSS real con los 5 temas WCAG 2.2 AA, tipografía Geist, grid de 12 columnas y hairlines 1px.',
+        content: `:root {
+  --font-sans: 'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --masthead-h: 44px;
+  --max-w: 1360px;
+  --pad-x: clamp(20px, 3.2vw, 48px);
+
+  /* Tema 1 (Defecto): Newsprint */
+  --paper: #f0eadb; --paper-alt: #e7dfc9; --surface: #f7f3e8;
+  --band: #1a1714; --band-ink: #f5f0e3;
+  --ink: #1a1714; --ink-2: #433d35; --ink-muted: #6e6559;
+  --rule: rgba(26, 23, 20, 0.16); --rule-strong: #1a1714;
+  --accent: #0f6b53; --accent-2: #b45309; --danger: #b91c1c;
+}
+[data-theme="lavender"] {
+  --paper: #e8e6ef; --paper-alt: #dcd9e8; --surface: #f2f1f7;
+  --band: #6c50f6; --band-ink: #ffffff;
+  --ink: #171622; --ink-2: #3b3950; --ink-muted: #615e78;
+  --rule: rgba(23, 22, 34, 0.16); --rule-strong: #171622;
+  --accent: #5538e0; --accent-2: #0d7a5f; --danger: #c81e42;
+}
+[data-theme="night"] {
+  --paper: #121318; --paper-alt: #181a22; --surface: #1b1e27;
+  --band: #0a0b0f; --band-ink: #f3f1ea;
+  --ink: #f3f1ea; --ink-2: #c5c2b8; --ink-muted: #8b8880;
+  --rule: rgba(243, 241, 234, 0.14); --rule-strong: rgba(243, 241, 234, 0.78);
+  --accent: #f2b84b; --accent-2: #34d399; --danger: #fb7185;
+}
+[data-theme="swiss"] {
+  --paper: #f3f1ec; --paper-alt: #e7e4dc; --surface: #faf9f6;
+  --band: #d7141a; --band-ink: #ffffff;
+  --ink: #111111; --ink-2: #333333; --ink-muted: #626262;
+  --rule: rgba(17, 17, 17, 0.16); --rule-strong: #111111;
+  --accent: #1e4fd6; --accent-2: #d7141a; --danger: #d7141a;
+}
+[data-theme="forest"] {
+  --paper: #eae6d6; --paper-alt: #dfd9c4; --surface: #f4f1e6;
+  --band: #24432e; --band-ink: #f4f1e6;
+  --ink: #18251c; --ink-2: #36473b; --ink-muted: #5d6e61;
+  --rule: rgba(24, 37, 28, 0.17); --rule-strong: #18251c;
+  --accent: #24432e; --accent-2: #b8761c; --danger: #a82820;
+}
+
+body { font-family: var(--font-sans); background: var(--paper); color: var(--ink); font-variant-numeric: lining-nums tabular-nums; margin: 0; }
+.masthead { position: fixed; inset: 0 0 auto 0; height: var(--masthead-h); background: var(--band); color: var(--band-ink); display: grid; grid-template-columns: minmax(0,1fr) auto auto; align-items: center; padding: 0 var(--pad-x); gap: 14px; z-index: 60; }
+.spread { max-width: var(--max-w); margin: 0 auto; padding: 54px var(--pad-x) 64px; border-bottom: 1px solid var(--rule); }
+.grid-12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 0 36px; }
+.hairline { border: none; border-top: 1px solid var(--rule); margin: 20px 0; }
+.hairline-strong { border: none; border-top: 1.5px solid var(--rule-strong); margin: 24px 0 0; }`
+      },
+      {
+        group: 'VS CODE + GITHUB COPILOT (.github/)',
+        path: '.github/copilot-instructions.md',
+        desc: 'Instrucciones permanentes de repositorio que obligan a Copilot a diseñar siempre bajo el estándar Folio.',
+        content: `# Instrucciones Globales de UI · Sistema Editorial «Folio» Anti-AI-Slop
+
+Antes de generar o modificar cualquier archivo HTML, CSS o JS de prototipado, lee y respeta \`DESIGN.md\` y \`tokens.css\`.
+
+## Principios innegociables
+1. **Estética Print-First:** cero tarjetas redondeadas repetitivas, cero \`box-shadow\` difusos, esquinas \`0px–2px\`, separadores \`1px\` (\`--rule\`) y \`1.5px\` (\`--rule-strong\`).
+2. **Tipografía y Números:** \`Geist\` + \`Geist Mono\`, \`lining-nums tabular-nums\`, columnas numéricas alineadas a la derecha, formato regional \`es-ES\`.
+3. **5 Temas WCAG 2.2 AA:** todos los colores deben leerse vía variables CSS de \`[data-theme]\` (incluyendo tooltips, ejes de ECharts y rellenos SVG).
+4. **Resiliencia Offline:** todo gráfico ECharts debe incluir \`containLabel: true\`, \`ResizeObserver\` y un respaldo SVG nativo si el CDN no está disponible.
+5. **Transparencia:** cada figura lleva \`FIG. XX\`, \`Fuente:\` y tabla desplegable \`Ver tabla de datos ↓\`.
+6. **Verificación obligatoria:** comprueba siempre sintaxis JS (\`node --check\`) y que el 100 % de los IDs consultados en JS existan en el HTML.`
+      },
+      {
+        group: 'VS CODE + GITHUB COPILOT (.github/)',
+        path: '.github/prompts/figma-to-folio.prompt.md',
+        desc: 'Prompt file reutilizable (/figma-to-folio) para traducir recortes PNG 2x o contexto Figma MCP a una sección Folio.',
+        content: `---
+mode: agent
+description: Traduce un recorte de Figma (PNG 2x o Figma MCP) en una sección interactiva fiel al Sistema Editorial Folio.
+---
+Traduce el diseño adjunto de Figma a una sección HTML/CSS/JS integrada con \`DESIGN.md\` y \`tokens.css\`.
+
+Reglas estrictas:
+1. **Cero fabricación de datos:** usa exclusivamente los datos provistos por el usuario en el prompt o en \`data.json\`.
+2. **Mapeo de tokens:** sustituye colores literales por variables CSS (\`--paper\`, \`--ink\`, \`--rule\`, \`--accent\`, \`--danger\`) para que la sección funcione automáticamente en los 5 temas WCAG AA.
+3. **Eliminación de Slop:** si el diseño original trae sombras pesadas o tarjetas redundantes, tradúcelo a retícula de 12 columnas con líneas \`1px\` y radio \`0px–2px\`, preservando la jerarquía de información exacta.
+4. **Completitud:** añade \`FIG. XX\`, \`Fuente:\`, botón \`Ver tabla de datos ↓\` y verifica \`node --check\` al terminar.`
+      },
+      {
+        group: 'AUDITORÍA 2.ª PASADA (25 PUNTOS)',
+        path: 'visual-audit-folio.prompt.md',
+        desc: 'Prompt implacable de 2.ª pasada para auditar cualquier maqueta contra el Scorecard de 25 puntos y corregir defectos.',
+        content: `---
+mode: agent
+description: Auditoría implacable de 2.ª pasada sobre la rúbrica determinista Anti-AI-Slop de 25 puntos.
+---
+Actúa como Director de Diseño Editorial y Lead QA (perfil crítico implacable). Audita el archivo HTML actual (y las capturas adjuntas si las hay) contra los 25 criterios del Sistema Editorial «Folio»:
+
+1. **Cero AI Slop (5 pts):** sin card soup, sin box-shadow pesados, sin degradados genéricos, sin emojis en chrome, regla 90/8/2 respetada.
+2. **Tipografía y Números (5 pts):** Geist + Geist Mono, tabular-nums, columnas numéricas a la derecha, signos bien formateados (-€120k, nunca €-120k), escalas clamp() sin solapes.
+3. **Visualización y Coherencia (5 pts):** KPIs cuadran al 100 % con las tablas, FIG. XX + Fuente + botón "Ver tabla de datos ↓" en cada gráfico, cero clipping de etiquetas SVG/ECharts, colores semánticos coherentes.
+4. **Interactividad y Temas (5 pts):** 5 temas WCAG 2.2 AA funcionales (incluidos gráficos), filtros cruzados sincronizados, sliders sin pérdida de foco al arrastrar, CSV UTF-8 de filas filtradas, navegación J/K.
+5. **Resiliencia Técnica (5 pts):** node --check con 0 errores, 0 IDs DOM rotos, fallbacks SVG si falla el CDN, ResizeObserver en ECharts, Masthead sin recortes entre 1280px y 1920px.
+
+FORMATO DE SALIDA:
+- Puntuación exacta X/25 y tabla de fallos numerados (ubicación exacta + causa raíz + solución quirúrgica).
+- Aplica únicamente los arreglos necesarios para alcanzar 25/25 sin añadir decoración innecesaria.`
+      }
+    ];
+
+    let activeVault = 0;
+    function renderVault() {
+      const nav = $('flVaultNav');
+      const groups = {};
+      VAULT_ITEMS.forEach((it, idx) => {
+        if (!groups[it.group]) groups[it.group] = [];
+        groups[it.group].push({ it, idx });
+      });
+      nav.innerHTML = Object.entries(groups).map(([g, arr]) =>
+        '<div class="fl-vault-group">' + g + '</div>' +
+        arr.map(o => '<button type="button" class="fl-vault-item' + (o.idx === activeVault ? ' active' : '') + '" data-vidx="' + o.idx + '">' + o.it.path + '</button>').join('')
+      ).join('');
+      nav.querySelectorAll('[data-vidx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          activeVault = Number(btn.getAttribute('data-vidx'));
+          renderVault();
+        });
+      });
+
+      const cur = VAULT_ITEMS[activeVault];
+      $('flVaultPath').textContent = cur.path;
+      $('flVaultDesc').textContent = cur.desc;
+      $('flVaultCode').textContent = cur.content;
+    }
+
+    $('flVaultCopyBtn').addEventListener('click', e => {
+      const cur = VAULT_ITEMS[activeVault];
+      copyText(cur.content, e.currentTarget, 'Copiado: ' + cur.path);
+    });
+    $('flVaultDlBtn').addEventListener('click', () => {
+      const cur = VAULT_ITEMS[activeVault];
+      downloadFile(cur.path.split('/').pop(), cur.content);
+    });
+    renderVault();
+
+    /* ==========================================================================
+       SECCIÓN 06 · AUDITOR INTERACTIVO ANTI-SLOP (SCORECARD DE 25 PUNTOS)
+       ========================================================================== */
+    const SCORECARD_PILLARS = [
+      {
+        title: '1. Estética Editorial Print-First & Cero Slop',
+        items: [
+          'Cero "card soup": secciones y KPIs divididos por líneas hairline 1px (--rule) sin cajas repetitivas.',
+          'Cero sombras difusas pesadas (box-shadow) y radios de esquina estrictos en 0px–2px.',
+          'Sin degradados violeta-cian gratuitos ni texto degradado sobre cifras o titulares.',
+          'Cero emojis usados como iconos de interfaz operativa (solo SVG geométricos limpios).',
+          'Regla cromática 90/8/2 respetada: el acento solo destaca estados críticos o acciones clave.'
+        ]
+      },
+      {
+        title: '2. Tipografía, Espaciado & Geometría Numérica',
+        items: [
+          'Emparejamiento editorial claro (Geist + Geist Mono o equivalente Display + Mono).',
+          'font-variant-numeric: lining-nums tabular-nums aplicado en KPIs, tablas y tooltips.',
+          'Todas las columnas numéricas en tablas están alineadas a la derecha.',
+          'Signos y unidades bien formateados (-€120k, nunca €-120k; separadores consistentes).',
+          'Masthead fijo sin recortes de texto ni números a 1280px, 1440px y 1920px.'
+        ]
+      },
+      {
+        title: '3. Visualización de Datos & Coherencia Aritmética',
+        items: [
+          'Fuente única de verdad (const DATA): la suma de filas cuadra al 100 % con los KPIs.',
+          'Cada visualización incluye identificador FIG. XX, subtítulo analítico y línea Fuente:.',
+          'Botón desplegable "Ver tabla de datos ↓" funcional debajo de cada gráfico principal.',
+          'Cero clipping o solape de etiquetas en SVG y ECharts (containLabel: true y márgenes holgados).',
+          'Codificación semántica coherente (valores negativos en color de riesgo; leyendas claras).'
+        ]
+      },
+      {
+        title: '4. Interactividad, Multi-Tema & Accesibilidad',
+        items: [
+          'Los 5 temas editoriales WCAG 2.2 AA conmutan en vivo incluyendo ejes, tooltips y SVG.',
+          'Filtros cruzados sincronizados entre KPIs, visualizaciones y tablas operativas.',
+          'Sliders multivariables con arrastre fluido in-place (sin perder foco al deslizar).',
+          'Exportación CSV (UTF-8 BOM) funcional que descarga exactamente las filas filtradas.',
+          'Navegación de teclado operativa (J / K por capítulos, atajos rápidos y ESC para cerrar).'
+        ]
+      },
+      {
+        title: '5. Resiliencia Técnica & IA Contextual',
+        items: [
+          'Sintaxis JavaScript verificada (node --check con 0 errores y consola limpia).',
+          '0 referencias a IDs DOM inexistentes entre HTML y JavaScript.',
+          'Respaldos SVG nativos automáticos si un CDN externo (ECharts/Fonts) está bloqueado.',
+          'ResizeObserver activo en gráficos canvas para redimensionar sin distorsiones.',
+          'Si incluye panel AI Copilot, ejecuta acciones reales sobre el estado y muestra trazabilidad.'
+        ]
+      }
+    ];
+
+    const scoreChecked = new Set();
+
+    function renderScorecard() {
+      const host = $('flScorePillars');
+      let globalIdx = 0;
+      host.innerHTML = SCORECARD_PILLARS.map((pil, pi) => {
+        let pChecked = 0;
+        const rowsHtml = pil.items.map(txt => {
+          const idx = globalIdx++;
+          const isOn = scoreChecked.has(idx);
+          if (isOn) pChecked++;
+          return '<label class="fl-check-row' + (isOn ? ' checked' : '') + '">' +
+            '<input type="checkbox" data-sc-idx="' + idx + '"' + (isOn ? ' checked' : '') + '>' +
+            '<span>' + txt + '</span>' +
+          '</label>';
+        }).join('');
+        return '<div class="fl-pillar">' +
+          '<div class="fl-pillar-head"><span>' + pil.title + '</span><span class="fl-mono">' + pChecked + ' / ' + pil.items.length + '</span></div>' +
+          rowsHtml +
+        '</div>';
+      }).join('');
+
+      host.querySelectorAll('[data-sc-idx]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          const id = Number(cb.getAttribute('data-sc-idx'));
+          if (cb.checked) scoreChecked.add(id);
+          else scoreChecked.delete(id);
+          renderScorecard();
+        });
+      });
+
+      const total = scoreChecked.size;
+      const pct = Math.round((total / 25) * 100);
+      $('flScoreNum').textContent = total + ' / 25';
+      const fill = $('flScoreFill');
+      fill.style.width = pct + '%';
+
+      let verdict = 'Crítico: AI Design Slop (requiere rediseño)';
+      let color = '#ef4444';
+      if (total >= 23) { verdict = 'Aprobado Comité de Dirección (Nivel Folio)'; color = '#10b981'; }
+      else if (total >= 20) { verdict = 'Nivel Senior (pulir últimos detalles)'; color = '#38bdf8'; }
+      else if (total >= 14) { verdict = 'Aceptable con reservas (aplicar 2.ª pasada)'; color = '#f59e0b'; }
+      fill.style.background = color;
+      const vEl = $('flScoreVerdict');
+      vEl.textContent = verdict;
+      vEl.style.borderColor = color;
+      vEl.style.color = color;
+    }
+
+    $('flScoreSelectAll').addEventListener('click', () => {
+      for (let i = 0; i < 25; i++) scoreChecked.add(i);
+      renderScorecard();
+    });
+    $('flScoreReset').addEventListener('click', () => {
+      scoreChecked.clear();
+      renderScorecard();
+    });
+    $('flCopyGapReport').addEventListener('click', e => {
+      const missing = [];
+      let idx = 0;
+      SCORECARD_PILLARS.forEach(pil => {
+        pil.items.forEach(txt => {
+          if (!scoreChecked.has(idx)) missing.push('- [' + pil.title + '] ' + txt);
+          idx++;
+        });
+      });
+      const report = missing.length === 0
+        ? 'Auditoría Folio 25/25: todos los criterios superados sin brechas pendientes.'
+        : 'Ejecuta una 2.ª pasada quirúrgica sobre mi maqueta HTML para corregir EXCLUSIVAMENTE estas brechas detectadas (' + scoreChecked.size + '/25 actuales):\n\n' + missing.join('\n') + '\n\nMantén el diseño limpio, respeta tokens.css y verifica sintaxis JS al terminar.';
+      copyText(report, e.currentTarget, 'Informe de brechas copiado (' + missing.length + ' puntos)');
+    });
+    renderScorecard();
+
+    /* ==========================================================================
+       SECCIÓN 07 · AUTOEVALUACIÓN RÁPIDA DEL CUADERNO 17
+       ========================================================================== */
+    const QUICK_QUIZ = [
+      {
+        q: '1. ¿Qué rasgo define mejor la estética editorial print-first del sistema «Folio» frente al AI Design Slop?',
+        opts: [
+          'Encerrar cada KPI en tarjetas redondeadas con sombra difusa y degradados neón.',
+          'Eliminar la sopa de tarjetas y sombras, estructurando un grid de 12 columnas con líneas hairline 1px, radios 0px–2px y tipografía tabular.',
+          'Usar al menos 12 colores vibrantes para diferenciar cada bloque visual.'
+        ],
+        ok: 1,
+        exp: 'Folio maximiza el ratio Data-Ink de Tufte mediante espacio negativo, líneas de 1px (--rule) y contraste tipográfico preciso.'
+      },
+      {
+        q: '2. ¿Por qué es obligatorio incluir gráficos en SVG nativo (o respaldo SVG automático) en entornos Microsoft 365 / corporativos?',
+        opts: [
+          'Porque los firewalls o políticas CSP (como Copilot Pages) pueden bloquear CDNs externos y dejar lienzos en blanco.',
+          'Porque el navegador no soporta archivos HTML de más de 50 KB.',
+          'Porque SVG impide cambiar el tema de color.'
+        ],
+        ok: 0,
+        exp: 'Los gráficos SVG nativos leen directamente las variables CSS del tema y se renderizan al 100 % sin depender de internet ni de CDNs.'
+      },
+      {
+        q: '3. ¿Qué garantiza el patrón de «fuente única de verdad» (const DATA) + botón «Ver tabla de datos ↓»?',
+        opts: [
+          'Que la página tarde menos en descargarse.',
+          'Que todos los KPIs, gráficos y tablas cuadren aritméticamente al 100 % y cualquier directivo pueda auditar el dato subyacente.',
+          'Que no haga falta escribir CSS.'
+        ],
+        ok: 1,
+        exp: 'Derivar KPIs, gráficos y tabla desplegable desde el mismo objeto JS erradica las inconsistencias numéricas típicas de los prototipos generados por IA.'
+      },
+      {
+        q: '4. En VS Code + GitHub Copilot, ¿cuál es la ventaja clave de la Capa 5 (agente auditor solo lectura + Cross-Model Critique)?',
+        opts: [
+          'Reescribe automáticamente todo el proyecto desde cero en cada turno.',
+          'Audita la maqueta con un modelo distinto y sin permisos de edición impulsiva, detectando recortes, contrastes y fallos lógicos sobre los 25 puntos.',
+          'Sustituye la necesidad de abrir la maqueta en el navegador.'
+        ],
+        ok: 1,
+        exp: 'Separar el rol de autor y el de auditor crítico reduce el sesgo de confirmación y asegura que la 2.ª pasada solo corrija defectos reales.'
+      }
+    ];
+
+    function renderQuickQuiz() {
+      const host = $('flQuickQuiz');
+      host.innerHTML = QUICK_QUIZ.map((item, qi) =>
+        '<div class="fl-quiz-q">' +
+          '<div style="font-weight:700;font-size:.87rem;color:var(--text-primary);">' + item.q + '</div>' +
+          '<div class="fl-quiz-opts">' +
+            item.opts.map((opt, oi) => '<button type="button" class="fl-quiz-opt" data-qq="' + qi + '" data-qo="' + oi + '">' + opt + '</button>').join('') +
+          '</div>' +
+          '<div id="flQExp_' + qi + '" style="display:none;margin-top:.55rem;font-size:.8rem;color:var(--text-secondary);padding:.5rem .7rem;border-left:3px solid #10b981;background:rgba(16,185,129,.07);"></div>' +
+        '</div>'
+      ).join('');
+
+      host.querySelectorAll('[data-qq]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qi = Number(btn.getAttribute('data-qq'));
+          const oi = Number(btn.getAttribute('data-qo'));
+          const item = QUICK_QUIZ[qi];
+          host.querySelectorAll('[data-qq="' + qi + '"]').forEach(b => {
+            b.classList.remove('ok', 'err');
+            const bo = Number(b.getAttribute('data-qo'));
+            if (bo === item.ok) b.classList.add('ok');
+            else if (bo === oi) b.classList.add('err');
+          });
+          const exp = $('flQExp_' + qi);
+          exp.style.display = 'block';
+          exp.innerHTML = (oi === item.ok ? '<strong>✓ Correcto.</strong> ' : '<strong>✕ Revisa la respuesta marcada en verde.</strong> ') + item.exp;
+        });
+      });
+    }
+    renderQuickQuiz();
+  })();
+  </script>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/search-data.js"></script>
+  <script src="../js/search.js"></script>
+  <script src="../js/highlighter.js"></script>
+
+  <!-- Custom Scripts -->
+  <script src="../js/diagrams.js"></script>
+  <script src="../js/edit-mode.js"></script>
+  <script src="../js/playground.js"></script>
+  <script src="../js/glossary.js"></script>
+  <script src="../js/ai-tutor.js"></script>
+  <script src="../js/text-zoom.js"></script>
+  <script src="../js/simulations.js"></script>
+  <script src="../js/quiz.js"></script>
+  <script src="../js/annotations.js"></script>
+  <script src="../js/achievements.js"></script>
+</body>
+</html>
