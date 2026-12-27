@@ -484,10 +484,10 @@
         { id: "decision_audit_gates", label: "Decision Audit & Gates (2b)", c: 16, url: "cuadernos/16-consultoria-decks-hire-your-mck-vscode.html#simulador", desc: "Auditoría adversarial obligatoria antes de maquetar: restricciones, alternativa más fuerte, umbral de fallo, caso base vs estrés y puertas de decisión." },
 
         // Cuaderno 17 (Sistema Editorial Folio Anti-AI-Slop)
-        { id: "folio_print_first", label: "Editorial «Folio» Print-First", c: 17, url: "cuadernos/17-sistema-editorial-folio-anti-slop.html#que-es-folio", desc: "Qué define el estilo editorial Folio frente al diseño genérico de IA: líneas finas de 1px, esquinas afiladas, cero tarjetas con sombras y foco total en los datos." },
-        { id: "folio_5_themes", label: "Demo Completa (9 Gráficos · 5 Temas)", c: 17, url: "cuadernos/17-sistema-editorial-folio-anti-slop.html#demo-folio", desc: "Demo interactiva incrustada y descargable con 9 visualizaciones (ECharts + SVG offline), 5 temas WCAG 2.2 AA, simulador de 6 sliders y panel AI Copilot." },
-        { id: "folio_vscode_mcp", label: "Invocar «Folio» en 3 Pasos", c: 17, url: "cuadernos/17-sistema-editorial-folio-anti-slop.html#como-invocar", desc: "Método exprés sin escribir CSS: adjunta folio-plantilla-maestra.html + tus datos en Microsoft Copilot 365 o VS Code + GitHub Copilot." },
-        { id: "folio_scorecard_25", label: "3 Prompts Listos & Kit Universal", c: 17, url: "cuadernos/17-sistema-editorial-folio-anti-slop.html#prompts-listos", desc: "Invocador Maestro «Folio», adaptación desde captura de Figma, revisión rápida previa a Dirección y automatización opcional con kit-folio-universal/." }
+        { id: "folio_print_first", label: "Editorial «Folio» Print-First", c: 17, url: "cuadernos/17-sistema-editorial-folio-anti-slop.html#que-es-folio", desc: "Estilo editorial Folio frente al diseño genérico de IA: pliegos con lomo central (.spread--spined), retícula 12 cols (tecla G), líneas finas de 1px, esquinas afiladas y colofón." },
+        { id: "folio_5_themes", label: "Demo Completa (21 Patrones SVG · 7 Temas)", c: 17, url: "cuadernos/17-sistema-editorial-folio-anti-slop.html#demo-folio", desc: "Demo interactiva de 14 capítulos y 21 visualizaciones y patrones 100 % SVG nativo (FIG. 01–FIG. 14B), 7 temas WCAG 2.2 AA, scrollytelling, simulador P10–P90, scoring ponderado, filtros facetados, acciones en lote y Redactor IA con citas [1][2]." },
+        { id: "folio_vscode_mcp", label: "Multi-Agente VS Code & Kit ZIP", c: 17, url: "cuadernos/17-sistema-editorial-folio-anti-slop.html#multiagente-vscode", desc: "Equipo de 4 agentes (orchestrator, data-architect, ui-builder, critic solo lectura), 4 skills, 5 prompts slash, Handoffs, verify-folio.mjs y Kit ZIP descargable para VS Code local." },
+        { id: "folio_scorecard_25", label: "5 Prompts, QA & Límites M365 vs VS Code", c: 17, url: "cuadernos/17-sistema-editorial-folio-anti-slop.html#viabilidad-limites", desc: "5 prompts listos (/folio-multiagent-run, /folio-share-pack), Scorecard Anti-Slop 25 pts y comparativa real de viabilidad y límites (8.000 chars, XPIA, 3–6 figuras en M365 vs 100 % en VS Code local)." }
     ];
 
     const EDGES = [
@@ -572,12 +572,12 @@
         { source: "copilot_studio", target: "hire_your_mck_skill", label: "flujo híbrido M365→VS Code" },
         // Conexiones C17 (Sistema Editorial Folio Anti-AI-Slop)
         { source: "alive_ui", target: "folio_print_first", label: "evolución editorial anti-slop" },
-        { source: "folio_print_first", target: "folio_5_themes", label: "tokens.css WCAG AA" },
-        { source: "echarts_morph", target: "folio_5_themes", label: "ECharts + fallback SVG" },
-        { source: "vscode_skills", target: "folio_vscode_mcp", label: "5 capas + Figma/Playwright MCP" },
-        { source: "frontend_ui_agent", target: "folio_print_first", label: "Agente Editorial M365" },
-        { source: "folio_vscode_mcp", target: "folio_scorecard_25", label: "2.ª pasada /visual-audit-folio" },
-        { source: "eval", target: "folio_scorecard_25", label: "auditoría determinista 25 pts" }
+        { source: "folio_print_first", target: "folio_5_themes", label: "7 temas WCAG 2.2 AA" },
+        { source: "echarts_morph", target: "folio_5_themes", label: "21 visualizaciones y patrones 100 % SVG nativo" },
+        { source: "vscode_skills", target: "folio_vscode_mcp", label: "4 agentes + 4 skills + Kit ZIP" },
+        { source: "frontend_ui_agent", target: "folio_print_first", label: "Agente Editorial M365 (3–6 figs)" },
+        { source: "folio_vscode_mcp", target: "folio_scorecard_25", label: "verify-folio.mjs + /folio-share-pack" },
+        { source: "eval", target: "folio_scorecard_25", label: "Scorecard 25 pts + límites reales" }
     ];
 
     class ConceptMap {

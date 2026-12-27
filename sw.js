@@ -1,4 +1,4 @@
-const CACHE_NAME = 'curso-ia-v23';
+const CACHE_NAME = 'curso-ia-v24';
 const ASSETS = [
   './',
   './index.html',
@@ -44,6 +44,8 @@ const ASSETS = [
   './cuadernos/16-consultoria-decks-hire-your-mck-vscode.html',
   './cuadernos/17-sistema-editorial-folio-anti-slop.html',
   './kit-folio-universal/folio-plantilla-maestra.html',
+  './kit-folio-universal/GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md',
+  './assets/folio-kit/Kit_Folio_Universal_VSCode_M365.zip',
   './css/styles.css',
   './js/main.js',
   './js/exam-data.js',

@@ -285,7 +285,7 @@
       { id: '14-presentaciones-cinematograficas-scrolltide.html', num: '14', title: 'Presentaciones Cinematográficas 2.5D y 3D (Estilo Scrolltide)', guest: 'Shaders WebGL, Escenarios 3D y Scrollytelling' },
       { id: '15-arquitectura-chatbot-agentes-a2a-commercial.html', num: '15', title: 'Arquitectura Chatbot Commercial: RAG Híbrido y Protocolo A2A', guest: 'Flota de Agentes Python, FastAPI y LangGraph' },
       { id: '16-consultoria-decks-hire-your-mck-vscode.html', num: '16', title: 'Decks Consultores en VS Code (hire-your-mck ES/€)', guest: 'Agent Skills, Prompt Files, QA Determinista & Kit ZIP' },
-      { id: '17-sistema-editorial-folio-anti-slop.html', num: '17', title: 'Sistema Editorial «Folio» Anti-AI-Slop (M365 & VS Code)', guest: '5 Temas WCAG AA · Laboratorio Vivo · Bóveda Universal' }
+      { id: '17-sistema-editorial-folio-anti-slop.html', num: '17', title: 'Sistema Editorial «Folio» Anti-AI-Slop (VS Code Multi-Agente & M365)', guest: '7 Temas WCAG 2.2 AA · 21 Patrones SVG · Kit ZIP Multi-Agente' }
     ];
 
     const currentFile = window.location.pathname.split('/').pop();

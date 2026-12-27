@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Cómo crear dashboards, paneles de control y maquetas HTML interactivas de nivel directivo con el estilo Editorial «Folio» en solo 3 pasos usando Microsoft Copilot 365 o VS Code + GitHub Copilot.">
-  <meta name="keywords" content="Folio, Anti-AI-Slop, Dashboards Interactivos, Microsoft Copilot 365, VS Code, GitHub Copilot, Plantilla Maestra, Visualización de Datos">
+  <meta name="description" content="Cómo replicar el sistema editorial «Folio» (14 capítulos, 21 visualizaciones y patrones 100 % SVG nativo y 7 temas WCAG 2.2 AA) en VS Code local con flujo Multi-Agente (4 agentes, 4 skills, 5 prompts, Kit ZIP y verify-folio.mjs) o Microsoft Copilot 365, incluyendo viabilidad real y límites.">
+  <meta name="keywords" content="Folio, Anti-AI-Slop, Dashboards Interactivos, 7 Temas WCAG AA, 21 Visualizaciones SVG, Multi-Agente VS Code, Skills Copilot, Handoffs, Kit ZIP, Microsoft Copilot 365, Límites M365, Plantilla Maestra">
   <title>Cuaderno 17 — Sistema Editorial «Folio» Anti-AI-Slop | Curso IA Commercial</title>
   <link rel="manifest" href="../manifest.json">
   <link rel="stylesheet" href="../css/styles.css">
@@ -27,6 +27,10 @@
     .fl-callout.info {
       border-left-color: #38bdf8;
       background: rgba(56, 189, 248, 0.07);
+    }
+    .fl-callout.warn {
+      border-left-color: #f59e0b;
+      background: rgba(245, 158, 11, 0.08);
     }
     .fl-callout h4 {
       margin: 0 0 0.35rem;
@@ -165,7 +169,7 @@
       width: 100%;
       height: 840px;
       border: none;
-      background: #f0eadb;
+      background: #e8e6ef;
     }
     @media (max-width: 768px) {
       .fl-demo-frame { height: 680px; }
@@ -201,6 +205,16 @@
       background: #14b8a6;
       border-color: #14b8a6;
       color: #04110b;
+    }
+    .fl-btn.accent {
+      background: #d97706;
+      border-color: #d97706;
+      color: #ffffff;
+    }
+    .fl-btn.accent:hover {
+      background: #f59e0b;
+      border-color: #f59e0b;
+      color: #0b0f19;
     }
     .fl-btn.copied {
       background: #10b981 !important;
@@ -353,6 +367,156 @@
     .fl-advanced-body ul { margin: 0.65rem 0 0.25rem 1.2rem; }
     .fl-advanced-body li { margin-bottom: 0.4rem; }
 
+    /* Flujo Multi-Agente VS Code (4 piezas + pipeline 4 agentes + 2 modos + comando QA) */
+    .fl-layers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin: 1.1rem 0 1.35rem;
+    }
+    .fl-layer-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.95rem 1.05rem;
+    }
+    .fl-layer-tag {
+      display: inline-block;
+      font-family: var(--font-mono), Consolas, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.16rem 0.5rem;
+      border-radius: 4px;
+      margin-bottom: 0.45rem;
+    }
+    .fl-layer-card h4 {
+      margin: 0 0 0.35rem;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+    .fl-layer-card p {
+      margin: 0;
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+    .fl-flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.95rem;
+      margin: 1.15rem 0 1.4rem;
+    }
+    @media (max-width: 960px) {
+      .fl-flow-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 600px) {
+      .fl-flow-grid { grid-template-columns: 1fr; }
+    }
+    .fl-agent-node {
+      position: relative;
+      background: var(--bg-card);
+      border: 1px solid var(--border-medium);
+      border-top: 3px solid #38bdf8;
+      border-radius: 10px;
+      padding: 1rem 1.05rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+    .fl-agent-node.node-data { border-top-color: #a855f7; }
+    .fl-agent-node.node-ui { border-top-color: #10b981; }
+    .fl-agent-node.node-critic { border-top-color: #f59e0b; }
+    .fl-agent-node:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -0.78rem;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.95rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      z-index: 2;
+    }
+    @media (max-width: 960px) {
+      .fl-agent-node:not(:last-child)::after { display: none; }
+    }
+    .fl-agent-step {
+      font-family: var(--font-mono), Consolas, monospace;
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #38bdf8;
+    }
+    .fl-agent-node.node-data .fl-agent-step { color: #c084fc; }
+    .fl-agent-node.node-ui .fl-agent-step { color: #34d399; }
+    .fl-agent-node.node-critic .fl-agent-step { color: #fbbf24; }
+    .fl-agent-name {
+      font-family: var(--font-mono), Consolas, monospace;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+    .fl-agent-desc {
+      font-size: 0.8rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .fl-agent-out {
+      margin-top: auto;
+      padding-top: 0.45rem;
+      border-top: 1px solid var(--border-subtle);
+      font-family: var(--font-mono), Consolas, monospace;
+      font-size: 0.72rem;
+      color: var(--text-primary);
+    }
+    .fl-modes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      margin: 1.1rem 0 1.35rem;
+    }
+    .fl-mode-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid #0f766e;
+      border-radius: 10px;
+      padding: 1.05rem 1.2rem;
+    }
+    .fl-mode-card.mode-b { border-left-color: #6366f1; }
+    .fl-mode-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 0.94rem;
+      color: var(--text-primary);
+    }
+    .fl-mode-card p {
+      margin: 0;
+      font-size: 0.84rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+    .fl-cmd-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.9rem 1.1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      background: #080d18;
+      margin: 1.1rem 0;
+    }
+    .fl-cmd-code {
+      font-family: var(--font-mono), Consolas, monospace;
+      font-size: 0.84rem;
+      color: #e2e8f0;
+      margin: 0;
+    }
+
     /* Toast de confirmación al copiar */
     .fl-toast {
       position: fixed;
@@ -396,15 +560,17 @@
   <!-- Reading Progress -->
   <div class="progress-bar"><div class="progress-bar-fill"></div></div>
 
-  <!-- Sidebar (5 anclas limpias) -->
+  <!-- Sidebar (7 anclas limpias) -->
   <aside class="sidebar">
     <div class="sidebar-section">
       <div class="sidebar-section-title">Contenido del cuaderno</div>
       <a href="#que-es-folio" class="sidebar-link active"><span class="sidebar-link-number">00</span> Qué es el estilo «Folio»</a>
-      <a href="#demo-folio" class="sidebar-link"><span class="sidebar-link-number">01</span> Demo completa interactiva</a>
-      <a href="#como-invocar" class="sidebar-link"><span class="sidebar-link-number">02</span> Cómo invocarlo en 3 pasos</a>
-      <a href="#prompts-listos" class="sidebar-link"><span class="sidebar-link-number">03</span> Los 3 prompts que necesitas</a>
-      <a href="#mapa-visualizaciones" class="sidebar-link"><span class="sidebar-link-number">04</span> Qué gráfico pedir según tus datos</a>
+      <a href="#demo-folio" class="sidebar-link"><span class="sidebar-link-number">01</span> Demo completa y descarga del Kit</a>
+      <a href="#como-invocar" class="sidebar-link"><span class="sidebar-link-number">02</span> Cómo replicarlo paso a paso</a>
+      <a href="#multiagente-vscode" class="sidebar-link"><span class="sidebar-link-number">03</span> Múltiples agentes en VS Code</a>
+      <a href="#prompts-listos" class="sidebar-link"><span class="sidebar-link-number">04</span> Los 5 prompts listos para copiar</a>
+      <a href="#viabilidad-limites" class="sidebar-link"><span class="sidebar-link-number">05</span> Viabilidad real y límites</a>
+      <a href="#mapa-visualizaciones" class="sidebar-link"><span class="sidebar-link-number">06</span> Qué gráfico o componente pedir</a>
     </div>
   </aside>
   <div class="sidebar-overlay"></div>
@@ -424,12 +590,12 @@
         <div class="page-meta">
           <span class="meta-badge">CUADERNO 17</span>
           <span class="meta-badge blue">Sistema Editorial «Folio» · Anti-AI-Slop</span>
-          <span class="meta-info">Copilot 365 + VS Code · Plantilla Maestra Reutilizable</span>
+          <span class="meta-info">VS Code Local (Multi-Agente) + Copilot 365 · Kit ZIP Descargable</span>
         </div>
 
-        <h1 class="page-title">Sistema Editorial «Folio»: cómo crear maquetas y dashboards interactivos de nivel directivo en 3 pasos</h1>
+        <h1 class="page-title">Sistema Editorial «Folio»: cómo replicar dashboards interactivos de nivel directivo en VS Code local (Multi-Agente) y Copilot 365</h1>
         <p class="page-subtitle">
-          Sin saber diseño ni programar. Descarga la plantilla maestra «Folio», adjúntasela a <strong>Microsoft Copilot 365</strong> o <strong>VS Code + GitHub Copilot</strong> junto con tus propios datos o capturas de Figma, y obtén en minutos un panel interactivo digno de un comité de dirección.
+          Sin saber diseño ni programar. Descarga el <strong>Kit Completo (.ZIP)</strong> con la plantilla maestra «Folio», 4 agentes especializados, 4 skills, 5 prompts y verificador automático local; ejecútalo en <strong>VS Code + GitHub Copilot</strong> o en <strong>Microsoft Copilot 365</strong> sobre tus propios datos y conoce exactamente qué es viable al 100 % y cuáles son los límites reales de cada herramienta.
         </p>
 
         <!-- Ficha breve de Objetivos Pedagógicos -->
@@ -437,27 +603,27 @@
           <div class="bloom-header">
             <h3 class="bloom-title">🎯 Qué te llevas de este cuaderno</h3>
             <div class="bloom-meta-pills">
-              <span class="bloom-pill time">⏱️ 10 min lectura · 5 min prueba</span>
-              <span class="bloom-pill diff-intermediate">Nivel: Práctico · Cualquier sector</span>
+              <span class="bloom-pill time">⏱️ 15 min lectura · 5 min prueba</span>
+              <span class="bloom-pill diff-intermediate">Nivel: Práctico · 100 % agnóstico de sector</span>
             </div>
           </div>
           <div class="bloom-grid">
             <div class="bloom-col">
-              <div class="bloom-col-header understand">👁️ 1. Reconocer</div>
+              <div class="bloom-col-header understand">👁️ 1. Replicar</div>
               <ul>
-                <li>Por qué la mayoría de dashboards generados con IA parecen «plantillas genéricas» y qué hace diferente al estilo «Folio».</li>
+                <li>Cómo clonar el sistema editorial «Folio» (7 temas WCAG AA, 21 figuras/patrones 100 % SVG nativo) con un único Kit ZIP en VS Code local o M365 Copilot.</li>
               </ul>
             </div>
             <div class="bloom-col">
-              <div class="bloom-col-header apply">⚡ 2. Invocar</div>
+              <div class="bloom-col-header apply">🤖 2. Orquestar</div>
               <ul>
-                <li>Cómo clonar el estilo «Folio» en cualquier proyecto nuevo usando un único archivo semilla y 3 prompts cortos.</li>
+                <li>Cómo trabajar paso a paso con un equipo de <strong>4 agentes</strong>, <strong>4 skills</strong>, Handoffs y QA local automático (<code>verify-folio.mjs</code>) sin saturar el contexto.</li>
               </ul>
             </div>
             <div class="bloom-col">
-              <div class="bloom-col-header evaluate">📊 3. Elegir</div>
+              <div class="bloom-col-header evaluate">⚖️ 3. Decidir con rigor</div>
               <ul>
-                <li>Qué gráfico pedirle a la IA según el tipo de datos que tengas (ventas, encuestas, comparativas, escenarios o tablas).</li>
+                <li>Qué límites reales tienen VS Code local y Microsoft Copilot 365 (8.000 caracteres, XPIA, renderizado HTML, privacidad) y qué figura pedir según tus datos.</li>
               </ul>
             </div>
           </div>
@@ -478,7 +644,7 @@
             Cuando le pides a una IA «hazme un dashboard moderno y bonito con estos datos», casi siempre devuelve lo mismo: un encabezado con degradado morado y azul, cuatro cajas idénticas llenas de emojis, gráficos básicos sin contexto y cifras desalineadas. A ese aspecto repetitivo se le conoce como <strong>«AI Design Slop»</strong> y hace que un trabajo excelente parezca un borrador improvisado.
           </p>
           <p>
-            El estilo editorial <strong>«Folio»</strong> invierte esa receta por completo. En lugar de imitar una web genérica, organiza la información como una <strong>publicación financiera o un informe de dirección interactivo</strong>: aire limpio, líneas finas en lugar de cajas pesadas, titulares que cuentan una historia, cifras perfectamente alineadas, 5 paletas de color elegantes para elegir y un botón para ver la tabla de datos real debajo de cada gráfico.
+            El estilo editorial <strong>«Folio»</strong> invierte esa receta por completo. En lugar de imitar una web genérica, organiza la información como una <strong>publicación financiera o un informe de dirección interactivo</strong>: aire limpio, pliegos con lomo central y líneas finas en lugar de cajas pesadas, titulares que cuentan una historia, cifras perfectamente alineadas, <strong>7 temas editoriales WCAG 2.2 AA</strong> para elegir con persistencia local y un botón para ver la tabla de datos real debajo de cada gráfico.
           </p>
 
           <div class="fl-table-wrap">
@@ -494,12 +660,12 @@
                 <tr>
                   <td><strong>Aspecto general</strong></td>
                   <td><span class="fl-bad-tag">✕</span>Degradados morados/azules, sombras pesadas y emojis decorativos (🚀, 📊) por todas partes.</td>
-                  <td><span class="fl-good-tag">✓</span>Líneas finas, esquinas limpias, cero ruido visual y 5 temas de color intercambiables con un clic.</td>
+                  <td><span class="fl-good-tag">✓</span>Líneas finas, esquinas limpias, cero ruido visual y <strong>7 temas editoriales WCAG 2.2 AA</strong> (<em>Lavender Press</em>, <em>Newsprint</em>, <em>Night Edition</em>, <em>Gazette Mono</em>, <em>Swiss Poster</em>, <em>Forest &amp; Ochre</em> y <em>Riso Pastel</em>) con botón <strong>Restablecer defecto</strong> y persistencia local.</td>
                 </tr>
                 <tr>
                   <td><strong>Organización</strong></td>
                   <td><span class="fl-bad-tag">✕</span>Sopa de tarjetas iguales donde todo compite por atención y no sabes qué mirar primero.</td>
-                  <td><span class="fl-good-tag">✓</span>Capítulos numerados (<code>01</code> a <code>07</code>) con titulares claros y texto explicativo al lado de cada gráfico.</td>
+                  <td><span class="fl-good-tag">✓</span><strong>14 capítulos</strong> numerados (<code>01</code> a <code>14</code>) en pliegos con lomo central (<code>.spread--spined</code>), titulares claros, colofón de 4 columnas y tecla <code>G</code> para inspeccionar la retícula editorial de 12 columnas.</td>
                 </tr>
                 <tr>
                   <td><strong>Números y tablas</strong></td>
@@ -507,14 +673,14 @@
                   <td><span class="fl-good-tag">✓</span>Números alineados en columna con exactitud matemática y botón <strong>«Ver tabla de datos ↓»</strong> bajo cada figura.</td>
                 </tr>
                 <tr>
-                  <td><strong>Gráficos</strong></td>
+                  <td><strong>Gráficos y patrones</strong></td>
                   <td><span class="fl-bad-tag">✕</span>Un par de gráficos estáticos sin referencias ni explicaciones de negocio.</td>
-                  <td><span class="fl-good-tag">✓</span>9 visualizaciones interactivas con filtros cruzados, simuladores en vivo, hitos clicables y descarga a Excel/CSV.</td>
+                  <td><span class="fl-good-tag">✓</span><strong>21 visualizaciones y patrones interactivos 100 % SVG nativo</strong> (funcionan al instante y sin depender de librerías externas) con filtros facetados, scrollytelling, simuladores, scoring ponderado, acciones en lote, playbooks y descarga a Excel/CSV.</td>
                 </tr>
                 <tr>
                   <td><strong>Asistente integrado</strong></td>
                   <td><span class="fl-bad-tag">✕</span>Un chat vacío flotando en la esquina que responde frases genéricas sin tocar el panel.</td>
-                  <td><span class="fl-good-tag">✓</span>Panel lateral <strong>AI Copilot</strong> conectado a los datos reales que filtra, simula escenarios y explica el impacto.</td>
+                  <td><span class="fl-good-tag">✓</span>Panel lateral <strong>AI Copilot</strong> conectado a los datos reales y <strong>Redactor IA</strong> en 3 tonos con citas numeradas <code>[1][2]</code> que cambia temas, filtra, simula escenarios y explica el impacto.</td>
                 </tr>
               </tbody>
             </table>
@@ -533,39 +699,42 @@
         <div class="section-divider"></div>
         <div class="transcript-text">
           <p>
-            Antes de aprender a invocarlo, pruébalo en directo. Lo que ves aquí abajo no es una imagen: es la <strong>Plantilla Maestra completa</strong> con textos editoriales, 9 visualizaciones para distintos tipos de datos, simulador de escenarios y asistente conectado. Este mismo archivo es el que usarás como base en tus proyectos.
+            Antes de aprender a invocarlo, pruébalo en directo. Lo que ves aquí abajo no es una imagen: es la <strong>Plantilla Maestra completa</strong> con <strong>14 capítulos</strong>, <strong>21 visualizaciones y patrones interactivos 100 % SVG nativo</strong> (funcionan al instante y sin depender de librerías externas), <strong>7 temas editoriales WCAG 2.2 AA</strong>, scrollytelling, simulador de escenarios, scoring ponderado, acciones en lote y asistente con redactor conectado. Este mismo archivo es el que usarás como base en tus proyectos.
           </p>
 
           <div class="fl-try-grid" aria-label="4 cosas que probar en 60 segundos">
             <div class="fl-try-card">
               <span class="fl-try-num">1</span>
-              <strong>Cambia entre 5 temas</strong>
-              <span>Pulsa el botón <strong>Temas</strong> en la barra superior de la demo y alterna entre <em>Newsprint</em>, <em>Lavender</em>, <em>Night</em>, <em>Swiss</em> y <em>Forest</em>.</span>
+              <strong>7 temas y retícula <code>G</code></strong>
+              <span>Abre el <strong>Panel de control</strong> arriba a la derecha para alternar entre los <strong>7 temas WCAG 2.2 AA</strong> (con <em>Restablecer defecto</em> y persistencia local) y pulsa la tecla <code>G</code> para ver la retícula editorial de 12 columnas.</span>
             </div>
             <div class="fl-try-card">
               <span class="fl-try-num">2</span>
-              <strong>Mueve los 6 sliders</strong>
-              <span>Ve al capítulo <strong>03</strong> (Simulador), arrastra cualquier palanca o prueba un preset y mira cómo se recalcula todo al instante.</span>
+              <strong>Scrollytelling, Simulador y Scoring</strong>
+              <span>Recorre el <strong>Scrollytelling</strong> en el <strong>Cap. 06</strong>, prueba los 6 sliders y el evaluador de reglas en el <strong>Cap. 10</strong>, y ajusta los pesos del <strong>Scoring ponderado</strong> (<code>Δ Rank</code>) en el <strong>Cap. 12</strong>.</span>
             </div>
             <div class="fl-try-card">
               <span class="fl-try-num">3</span>
-              <strong>Abre las tablas de datos</strong>
-              <span>Recorre las <strong>9 visualizaciones</strong> (o pulsa las teclas <code>J</code> / <code>K</code>) y despliega <strong>Ver tabla de datos ↓</strong> debajo de cualquier gráfico.</span>
+              <strong>Filtros facetados, lotes y tablas</strong>
+              <span>Navega por las <strong>21 visualizaciones y patrones</strong> (<code>FIG. 01</code>–<code>FIG. 14B</code> con <code>J</code> / <code>K</code>), abre <strong>Ver tabla de datos ↓</strong> y prueba <strong>Vistas</strong>, <strong>filtros facetados (<code>⌘F</code>)</strong>, <strong>acciones en lote</strong> y <strong>triaje inline con Deshacer</strong> en el <strong>Cap. 11</strong>.</span>
             </div>
             <div class="fl-try-card">
               <span class="fl-try-num">4</span>
-              <strong>Prueba el AI Copilot</strong>
-              <span>Abre el panel <strong>AI Copilot</strong> arriba a la derecha y lanza una sugerencia rápida para ver cómo actúa sobre el panel real.</span>
+              <strong>AI Copilot y Redactor con citas <code>[1][2]</code></strong>
+              <span>Abre el panel <strong>AI Copilot</strong> (o un expediente del Cap. 11) para cambiar temas, simular escenarios o redactar notas en 3 tonos con <strong>citas numeradas <code>[1][2]</code></strong> trazables a los datos reales.</span>
             </div>
           </div>
 
           <div class="fl-demo-shell">
             <div class="fl-demo-bar">
               <div class="fl-demo-label">
-                Plantilla Maestra «Folio» · Demo Completa (7 capítulos · 9 visualizaciones · 5 temas)
-                <small>Archivo reutilizable: <code>kit-folio-universal/folio-plantilla-maestra.html</code></small>
+                Plantilla Maestra «Folio» · Demo Completa (14 capítulos · 21 visualizaciones y patrones · 7 temas)
+                <small>Archivo reutilizable 100 % SVG nativo (sin librerías externas): <code>kit-folio-universal/folio-plantilla-maestra.html</code></small>
               </div>
               <div class="fl-demo-actions">
+                <a class="fl-btn accent" href="../assets/folio-kit/Kit_Folio_Universal_VSCode_M365.zip" download="Kit_Folio_Universal_VSCode_M365.zip">
+                  Descargar Kit Completo (.ZIP) ↓
+                </a>
                 <a class="fl-btn primary" href="../kit-folio-universal/folio-plantilla-maestra.html" target="_blank" rel="noopener">
                   Abrir Demo Completa a Pantalla Completa ↗
                 </a>
@@ -585,101 +754,250 @@
       </section>
 
       <!-- =====================================================================
-           SECCIÓN 02: CÓMO INVOCAR ESTE DISEÑO EN 3 PASOS
+           SECCIÓN 02: CÓMO REPLICARLO PASO A PASO (VS CODE LOCAL Y COPILOT 365)
            ===================================================================== -->
       <section id="como-invocar" class="transcript-section">
         <div class="section-header">
           <span class="section-number">02</span>
-          <h2 class="section-title">Cómo invocar este diseño en cualquier proyecto (en 3 pasos)</h2>
+          <h2 class="section-title">Cómo replicarlo paso a paso (VS Code Local y Copilot 365)</h2>
         </div>
         <div class="section-divider"></div>
         <div class="transcript-text">
           <div class="fl-callout">
             <h4>💡 La idea clave que lo hace facilísimo</h4>
             <p>
-              <strong>No tienes que explicar diseño, estilos ni código a la IA.</strong> Solo le entregas el archivo <code>folio-plantilla-maestra.html</code> como molde visual y pegas encima tu tema, tus instrucciones y tus datos (un Excel, un CSV, una tabla copiada o una captura de Figma). La IA clona la estética y la interactividad automáticamente.
+              <strong>No tienes que explicar diseño, estilos ni código CSS a la IA.</strong> En <strong>VS Code local</strong> solo descomprimes el Kit ZIP en tu carpeta de proyecto y lanzas un comando <code>/slash</code>; en <strong>Microsoft Copilot 365</strong> adjuntas <code>folio-plantilla-maestra.html</code> junto a tus datos y eliges 3–6 figuras. En ambos casos, el resultado es un archivo HTML 100 % autocontenido y agnóstico de sector.
             </p>
           </div>
 
-          <p>Elige la herramienta que utilizas en tu día a día:</p>
+          <p>Elige tu entorno de trabajo:</p>
 
           <div class="fl-tabs" role="tablist" aria-label="Elegir herramienta">
-            <button type="button" class="fl-tab-btn active" id="flTabBtnM365" data-tab-target="flPanelM365" role="tab" aria-selected="true">
-              Microsoft Copilot 365
+            <button type="button" class="fl-tab-btn active" id="flTabBtnVsc" data-tab-target="flPanelVsc" role="tab" aria-selected="true">
+              VS Code + GitHub Copilot (Local — Recomendado)
             </button>
-            <button type="button" class="fl-tab-btn" id="flTabBtnVsc" data-tab-target="flPanelVsc" role="tab" aria-selected="false">
-              VS Code + GitHub Copilot
+            <button type="button" class="fl-tab-btn" id="flTabBtnM365" data-tab-target="flPanelM365" role="tab" aria-selected="false">
+              Microsoft Copilot 365
             </button>
           </div>
 
+          <!-- Panel VS Code + GitHub Copilot (Local — Recomendado) -->
+          <div id="flPanelVsc" class="fl-tab-panel active" role="tabpanel" aria-labelledby="flTabBtnVsc">
+            <div class="fl-steps-grid">
+              <div class="fl-step-card">
+                <span class="fl-step-badge">Paso 1 · Descomprime el Kit ZIP</span>
+                <h4>Abre la carpeta en VS Code local</h4>
+                <p>
+                  Descarga y descomprime <a href="../assets/folio-kit/Kit_Folio_Universal_VSCode_M365.zip" download="Kit_Folio_Universal_VSCode_M365.zip"><strong><code>Kit_Folio_Universal_VSCode_M365.zip</code></strong></a> en tu carpeta local del proyecto. Ya incluye <code>.github/</code> (4 agentes, 4 skills, 5 prompts, instrucciones), <code>.vscode/settings.json</code>, <code>DESIGN.md</code>, <code>tokens.css</code>, <code>scripts/verify-folio.mjs</code> y <code>folio-plantilla-maestra.html</code>.
+                </p>
+              </div>
+              <div class="fl-step-card">
+                <span class="fl-step-badge">Paso 2 · Pon tus datos y lanza</span>
+                <h4>Ejecuta <code>/build-folio-from-data</code> o <code>/folio-multiagent-run</code></h4>
+                <p>
+                  Coloca tus datos (<code>CSV</code>, <code>Excel</code>, <code>JSON</code> o notas) en la carpeta. Abre Copilot Chat y lanza <code>/build-folio-from-data</code> para un informe directo o <code>/folio-multiagent-run</code> para activar el equipo completo de 4 agentes (ver Sección 03).
+                </p>
+              </div>
+              <div class="fl-step-card step-final">
+                <span class="fl-step-badge">Paso 3 · Valida en 1 s y comparte</span>
+                <h4>Verifica con Node y envía como elijas</h4>
+                <p>
+                  Ejecuta <code>node scripts/verify-folio.mjs mi-informe.html</code> para confirmar 0 fallos (SVG nativo, 0 emojis, 7 temas, sintaxis JS e IDs). Ábrelo en Chrome/Edge y compártelo como archivo único <code>.html</code>, en <code>.zip</code>, por SharePoint/Teams o impreso a PDF (<code>Ctrl+P</code>).
+                </p>
+              </div>
+            </div>
+          </div>
+
           <!-- Panel Microsoft Copilot 365 -->
-          <div id="flPanelM365" class="fl-tab-panel active" role="tabpanel" aria-labelledby="flTabBtnM365">
+          <div id="flPanelM365" class="fl-tab-panel" role="tabpanel" aria-labelledby="flTabBtnM365">
             <div class="fl-steps-grid">
               <div class="fl-step-card">
                 <span class="fl-step-badge">Paso 1 · Prepara tus piezas</span>
                 <h4>Adjunta la plantilla maestra y tus datos</h4>
                 <p>
-                  Abre <strong>Copilot Chat</strong> (activa el modo <strong>Think Deeper</strong> si lo tienes disponible) y adjunta <code>folio-plantilla-maestra.html</code> junto con tu hoja de Excel, tu archivo CSV o tus capturas de pantalla de Figma.
+                  Abre <strong>Copilot Chat</strong> (o crea el Agente Declarativo de <code>COPILOT_365_AGENTE_Y_PROMPTS.md</code>) y adjunta <code>folio-plantilla-maestra.html</code> junto con tu hoja de Excel, CSV o captura de Figma.
                 </p>
               </div>
               <div class="fl-step-card">
-                <span class="fl-step-badge">Paso 2 · Genera tu versión</span>
-                <h4>Pega el Prompt 1 (Invocador Maestro)</h4>
+                <span class="fl-step-badge">Paso 2 · Regla de 3–6 figuras</span>
+                <h4>Pega el Prompt 1 seleccionando 3 a 6 figuras</h4>
                 <p>
-                  Copia el <strong>Prompt 1</strong> de la sección siguiente, rellena los dos bloques con lo que quieres mostrar y tus datos, y envíalo. Puedes previsualizarlo en <strong>Copilot Pages</strong> o guardar el código como <code>mi-panel.html</code> y abrirlo en Edge.
+                  Copia el <strong>Prompt 1</strong> y concreta entre <strong>3 y 6 figuras</strong> de la Sección 06. En Copilot 365, pedir las 21 figuras de golpe suele truncar la respuesta (para paneles completos de 8–14 capítulos usa VS Code local).
                 </p>
               </div>
               <div class="fl-step-card step-final">
-                <span class="fl-step-badge">Paso 3 · Pule en 1 minuto</span>
-                <h4>Pasa el Prompt 3 si ves algún detalle</h4>
+                <span class="fl-step-badge">Paso 3 · Descarga y abre en navegador</span>
+                <h4>Guarda el <code>.html</code> y pule con el Prompt 3</h4>
                 <p>
-                  Abre tu archivo en el navegador. Si detectas alguna etiqueta cortada, un número que no cuadra o algo que quieras ajustar, haz una captura, súbela al mismo chat y pega el <strong>Prompt 3 (Revisión Rápida)</strong>.
+                  Copilot 365 <strong>no renderiza HTML interactivo inline</strong> dentro del chat: descarga el archivo generado por Code Interpreter (antes de que caduque el enlace) o guarda el código como <code>mi-panel.html</code> y ábrelo en Edge/Chrome. Si ves algún ajuste, sube una captura y pasa el <strong>Prompt 3</strong>.
                 </p>
               </div>
             </div>
           </div>
 
-          <!-- Panel VS Code + GitHub Copilot -->
-          <div id="flPanelVsc" class="fl-tab-panel" role="tabpanel" aria-labelledby="flTabBtnVsc">
-            <div class="fl-steps-grid">
-              <div class="fl-step-card">
-                <span class="fl-step-badge">Paso 1 · Copia la semilla</span>
-                <h4>Pon la plantilla y tus datos en tu carpeta</h4>
-                <p>
-                  Crea una carpeta para tu proyecto y guarda dentro <code>folio-plantilla-maestra.html</code> junto con tu archivo de datos (CSV, JSON o Excel convertido) y, si tienes diseño previo, tus capturas de Figma.
-                </p>
-              </div>
-              <div class="fl-step-card">
-                <span class="fl-step-badge">Paso 2 · Invoca en Copilot Chat</span>
-                <h4>Adjunta los archivos y pega el Prompt 1</h4>
-                <p>
-                  Abre el chat de <strong>GitHub Copilot</strong> en modo <strong>Agent</strong>, referencia <code>#file:folio-plantilla-maestra.html</code> y tu archivo de datos, y pega el <strong>Prompt 1</strong> para que cree tu nuevo archivo HTML listo para abrir.
-                </p>
-              </div>
-              <div class="fl-step-card step-final">
-                <span class="fl-step-badge">Paso 3 · Verifica antes de enseñar</span>
-                <h4>Revisa en el navegador y pule con el Prompt 3</h4>
-                <p>
-                  Abre el HTML generado en Chrome o Edge, prueba los temas y filtros y, si quieres afinar algo, pega el <strong>Prompt 3 (Revisión Rápida)</strong> en el chat para corregir textos, márgenes o totales al instante.
-                </p>
-              </div>
-            </div>
+          <h3 style="margin-top:1.5rem;font-size:1.05rem;color:var(--text-primary);">Qué incluye el Kit Descargable y para qué sirve cada archivo</h3>
+          <div class="fl-table-wrap">
+            <table class="fl-table">
+              <thead>
+                <tr>
+                  <th>Archivo / Carpeta en el Kit ZIP</th>
+                  <th>Para qué sirve</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><a href="../kit-folio-universal/folio-plantilla-maestra.html" target="_blank" rel="noopener"><code>folio-plantilla-maestra.html</code></a></td>
+                  <td>Plantilla semilla interactiva con 14 capítulos, 21 figuras/patrones 100 % SVG nativo y 7 temas WCAG 2.2 AA.</td>
+                </tr>
+                <tr>
+                  <td><a href="../kit-folio-universal/GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md" target="_blank" rel="noopener"><code>GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md</code></a></td>
+                  <td>Guía exhaustiva paso a paso del flujo Multi-Agente en VS Code local, compartición sin servidor y límites reales VS Code vs. M365.</td>
+                </tr>
+                <tr>
+                  <td><a href="../kit-folio-universal/README_USO_RAPIDO.md" target="_blank" rel="noopener"><code>README_USO_RAPIDO.md</code></a></td>
+                  <td>Inicio en 30 segundos: ruta rápida (1 prompt), ruta Multi-Agente y ruta Copilot 365.</td>
+                </tr>
+                <tr>
+                  <td><a href="../kit-folio-universal/COPILOT_365_AGENTE_Y_PROMPTS.md" target="_blank" rel="noopener"><code>COPILOT_365_AGENTE_Y_PROMPTS.md</code></a></td>
+                  <td>Agente Declarativo listo para Agent Builder (respetando <code>≤30</code> / <code>≤1.000</code> / <code>≤8.000</code> chars), notas de límites M365 y 6 prompts universales.</td>
+                </tr>
+                <tr>
+                  <td><a href="../kit-folio-universal/PROJECT_BRIEF_Y_DATOS_TEMPLATE.md" target="_blank" rel="noopener"><code>PROJECT_BRIEF_Y_DATOS_TEMPLATE.md</code></a></td>
+                  <td>Plantilla rellenable de brief, tabla de datos, requisitos de anonimización y contrato <code>folio-spec.json</code>.</td>
+                </tr>
+                <tr>
+                  <td><a href="../kit-folio-universal/vscode-starter/DESIGN.md" target="_blank" rel="noopener"><code>vscode-starter/DESIGN.md</code></a> + <a href="../kit-folio-universal/vscode-starter/tokens.css" target="_blank" rel="noopener"><code>tokens.css</code></a></td>
+                  <td>Contrato visual completo (escala fluida, 7 temas con hex exactos y rampas <code>--ramp-100..600</code>, <code>.spread--spined</code>, tecla <code>G</code> y estilos reutilizables).</td>
+                </tr>
+                <tr>
+                  <td><a href="../kit-folio-universal/vscode-starter/.vscode/settings.json" target="_blank" rel="noopener"><code>.vscode/settings.json</code></a> + <a href="../kit-folio-universal/vscode-starter/scripts/verify-folio.mjs" target="_blank" rel="noopener"><code>scripts/verify-folio.mjs</code></a></td>
+                  <td>Activación automática de agentes, skills, prompts y handoffs en VS Code + validador local en Node.js (0 dependencias) en 1 segundo.</td>
+                </tr>
+                <tr>
+                  <td><strong>4 Agentes</strong> (<code>.github/agents/*.agent.md</code>)</td>
+                  <td><a href="../kit-folio-universal/vscode-starter/.github/agents/folio-orchestrator.agent.md" target="_blank" rel="noopener"><code>folio-orchestrator</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/agents/folio-data-architect.agent.md" target="_blank" rel="noopener"><code>folio-data-architect</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/agents/folio-ui-builder.agent.md" target="_blank" rel="noopener"><code>folio-ui-builder</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/agents/folio-critic.agent.md" target="_blank" rel="noopener"><code>folio-critic</code></a> (solo lectura).</td>
+                </tr>
+                <tr>
+                  <td><strong>4 Skills</strong> (<code>.github/skills/*/SKILL.md</code>)</td>
+                  <td><a href="../kit-folio-universal/vscode-starter/.github/skills/folio-design-system/SKILL.md" target="_blank" rel="noopener"><code>folio-design-system</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/skills/folio-svg-charts/SKILL.md" target="_blank" rel="noopener"><code>folio-svg-charts</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/skills/folio-data-reconciliation/SKILL.md" target="_blank" rel="noopener"><code>folio-data-reconciliation</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/skills/folio-qa-and-export/SKILL.md" target="_blank" rel="noopener"><code>folio-qa-and-export</code></a>.</td>
+                </tr>
+                <tr>
+                  <td><strong>5 Prompts</strong> (<code>.github/prompts/*.prompt.md</code>)</td>
+                  <td><a href="../kit-folio-universal/vscode-starter/.github/prompts/build-folio-from-data.prompt.md" target="_blank" rel="noopener"><code>/build-folio-from-data</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/figma-to-folio.prompt.md" target="_blank" rel="noopener"><code>/figma-to-folio</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/visual-audit-folio.prompt.md" target="_blank" rel="noopener"><code>/visual-audit-folio</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/folio-multiagent-run.prompt.md" target="_blank" rel="noopener"><code>/folio-multiagent-run</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/folio-share-pack.prompt.md" target="_blank" rel="noopener"><code>/folio-share-pack</code></a>.</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
 
       <!-- =====================================================================
-           SECCIÓN 03: LOS 3 ÚNICOS PROMPTS QUE NECESITAS
+           SECCIÓN 03: CÓMO TRABAJAR CON MÚLTIPLES AGENTES EN VS CODE LOCAL
            ===================================================================== -->
-      <section id="prompts-listos" class="transcript-section">
+      <section id="multiagente-vscode" class="transcript-section">
         <div class="section-header">
           <span class="section-number">03</span>
-          <h2 class="section-title">Los 3 únicos prompts que necesitas (copiar y pegar)</h2>
+          <h2 class="section-title">Cómo trabajar con Múltiples Agentes en VS Code local (Paso a Paso)</h2>
         </div>
         <div class="section-divider"></div>
         <div class="transcript-text">
           <p>
-            Con estos <strong>3 prompts cortos</strong> cubres el 95 % de cualquier proyecto real. No hace falta modificar la parte de diseño: solo sustituye lo que está entre corchetes <code>[...]</code> por tu caso y tus datos.
+            Cuando le pides a un único chat que lea tus archivos, concilie totales, elija gráficos, escriba 1.500 líneas de HTML/SVG y además se revise a sí mismo, su memoria se llena y empiezan los despistes. El Kit Folio resuelve esto dividiendo el trabajo en <strong>4 capas simples</strong> que VS Code carga automáticamente al descomprimir el ZIP:
+          </p>
+
+          <div class="fl-layers-grid" aria-label="Las 4 piezas de VS Code Copilot">
+            <div class="fl-layer-card">
+              <span class="fl-layer-tag">1 · INSTRUCCIONES</span>
+              <h4>Reglas siempre activas</h4>
+              <p><code>.github/copilot-instructions.md</code> y <code>instructions/folio-ui.instructions.md</code> fijan las normas básicas (cero emojis, SVG nativo, 7 temas) en cada turno.</p>
+            </div>
+            <div class="fl-layer-card">
+              <span class="fl-layer-tag">2 · SKILLS</span>
+              <h4>Recetas bajo demanda</h4>
+              <p>4 ficheros <code>.github/skills/*/SKILL.md</code> que Copilot carga solos únicamente cuando toca diseñar, dibujar SVG, conciliar datos o empaquetar para compartir.</p>
+            </div>
+            <div class="fl-layer-card">
+              <span class="fl-layer-tag">3 · AGENTES</span>
+              <h4>4 especialistas con rol propio</h4>
+              <p><code>.github/agents/*.agent.md</code> separan quién analiza datos, quién maqueta el HTML y quién audita en modo solo lectura con su propia ventana de contexto.</p>
+            </div>
+            <div class="fl-layer-card">
+              <span class="fl-layer-tag">4 · PROMPTS</span>
+              <h4>Comandos <code>/slash</code> listos</h4>
+              <p>5 archivos <code>.github/prompts/*.prompt.md</code> para disparar cualquier flujo en 1 segundo sin escribir instrucciones largas (<code>/folio-multiagent-run</code>, <code>/folio-share-pack</code>).</p>
+            </div>
+          </div>
+
+          <h3 style="margin-top:1.3rem;font-size:1.05rem;color:var(--text-primary);">El equipo de 4 agentes Folio en acción</h3>
+          <div class="fl-flow-grid" aria-label="Pipeline de 4 agentes Folio">
+            <div class="fl-agent-node">
+              <span class="fl-agent-step">Paso 1 · Coordina</span>
+              <div class="fl-agent-name">1. folio-orchestrator</div>
+              <p class="fl-agent-desc">Lee tu objetivo y archivos de datos, decide qué figuras de <code>FIG. 01</code>–<code>FIG. 14B</code> encajan mejor y coordina el relevo entre especialistas.</p>
+              <div class="fl-agent-out">Salida: Plan y selección de figuras</div>
+            </div>
+            <div class="fl-agent-node node-data">
+              <span class="fl-agent-step">Paso 2 · Audita datos</span>
+              <div class="fl-agent-name">2. folio-data-architect</div>
+              <p class="fl-agent-desc">Inspecciona CSV, Excel o JSON, verifica que KPIs, gráficos y totales cuadren al céntimo (tolerancia 0) y redacta titulares e insights.</p>
+              <div class="fl-agent-out">Salida: <code>folio-spec.json</code></div>
+            </div>
+            <div class="fl-agent-node node-ui">
+              <span class="fl-agent-step">Paso 3 · Maqueta SVG</span>
+              <div class="fl-agent-name">3. folio-ui-builder</div>
+              <p class="fl-agent-desc">Genera el archivo HTML autocontenido 100 % SVG nativo con los 7 temas y ejecuta <code>verify-folio.mjs</code> hasta lograr 0 fallos.</p>
+              <div class="fl-agent-out">Salida: <code>mi-informe.html</code></div>
+            </div>
+            <div class="fl-agent-node node-critic">
+              <span class="fl-agent-step">Paso 4 · Solo lectura</span>
+              <div class="fl-agent-name">4. folio-critic</div>
+              <p class="fl-agent-desc">No edita código: audita el Scorecard Anti-Slop 25 pts, contraste, totales y anonimización, y devuelve fallos exactos a <code>ui-builder</code> si hace falta.</p>
+              <div class="fl-agent-out">Salida: Veredicto ≥22/25</div>
+            </div>
+          </div>
+
+          <h3 style="margin-top:1.3rem;font-size:1.05rem;color:var(--text-primary);">Las 2 formas de ejecutarlo en VS Code local</h3>
+          <div class="fl-modes-grid">
+            <div class="fl-mode-card">
+              <h4>Modo A · Handoffs guiados en 1 clic (Recomendado para empezar)</h4>
+              <p>
+                Lanza <code>/folio-multiagent-run</code> (o elige <code>@folio-orchestrator</code> en el selector de agentes de Copilot Chat). Al terminar cada fase, VS Code te muestra un <strong>botón de Handoff</strong> al pie de la respuesta: revisas <code>folio-spec.json</code>, haces clic y pasas el testigo limpio a <code>folio-ui-builder</code> y luego a <code>folio-critic</code>. Control total sin escribir nada extra.
+              </p>
+            </div>
+            <div class="fl-mode-card mode-b">
+              <h4>Modo B · Subagentes + Agent Sessions paralelas</h4>
+              <p>
+                Deja que <code>folio-orchestrator</code> delegue automáticamente en subagentes aislados (sin llenar tu chat principal), o abre varias sesiones en paralelo desde la vista <strong>Agent Sessions</strong> cuando trabajes en dos entregables distintos a la vez. <strong>Regla de oro:</strong> nunca pongas dos agentes editando el mismo archivo simultáneamente.
+              </p>
+            </div>
+          </div>
+
+          <h3 style="margin-top:1.3rem;font-size:1.05rem;color:var(--text-primary);">Tu comando de verificación local en 1 segundo</h3>
+          <p style="margin-bottom:0.5rem;">
+            Antes de abrir o enviar cualquier informe generado, ejecuta este comando en el terminal de VS Code (comprueba 0 librerías CDN, 0 emojis, sintaxis JS, llaves CSS, los 7 temas, IDs del DOM y tablas de datos):
+          </p>
+          <div class="fl-cmd-box">
+            <pre class="fl-cmd-code" id="flVerifyCmd">node scripts/verify-folio.mjs mi-informe.html</pre>
+            <button type="button" class="fl-btn primary" data-copy-id="flVerifyCmd">Copiar comando</button>
+          </div>
+          <p style="font-size:0.86rem;color:var(--text-secondary);">
+            <strong>Cómo compartir el resultado local sin servidores:</strong> al ser un único archivo HTML sin dependencias externas, puedes abrirlo directamente en Chrome/Edge, enviarlo por OneDrive/SharePoint/Teams, comprimirlo en <code>.zip</code> si tu correo bloquea adjuntos <code>.html</code>, o pulsar <code>Ctrl+P</code> para guardarlo en PDF con estilos de impresión limpios.
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 04: LOS 5 PROMPTS LISTOS PARA COPIAR
+           ===================================================================== -->
+      <section id="prompts-listos" class="transcript-section">
+        <div class="section-header">
+          <span class="section-number">04</span>
+          <h2 class="section-title">Los 5 prompts listos para copiar (y acceso al Kit Completo)</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="transcript-text">
+          <p>
+            Con estos <strong>5 prompts cortos</strong> cubres desde un panel rápido hasta un despliegue multi-agente completo y su anonimización previa al envío. Solo sustituye lo que está entre corchetes <code>[...]</code> por tu caso y tus datos.
           </p>
 
           <!-- Prompt 1 -->
@@ -687,18 +1005,18 @@
             <div class="fl-prompt-head">
               <div>
                 <div class="fl-prompt-title">Prompt 1 · Invocador Maestro «Folio» (para cualquier proyecto nuevo)</div>
-                <div class="fl-prompt-sub">Úsalo adjuntando <code>folio-plantilla-maestra.html</code> + tus datos (Excel, CSV o tabla pegada).</div>
+                <div class="fl-prompt-sub">Úsalo adjuntando <code>folio-plantilla-maestra.html</code> + tus datos (Excel, CSV o tabla pegada). En M365 Copilot pide 3–6 figuras.</div>
               </div>
               <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
                 <button type="button" class="fl-btn primary" data-copy-id="flPrompt1">Copiar prompt</button>
-                <a class="fl-btn" href="../kit-folio-universal/folio-plantilla-maestra.html" download="folio-plantilla-maestra.html">Descargar Plantilla Maestra ↓</a>
+                <a class="fl-btn accent" href="../assets/folio-kit/Kit_Folio_Universal_VSCode_M365.zip" download="Kit_Folio_Universal_VSCode_M365.zip">Descargar Kit ZIP ↓</a>
               </div>
             </div>
             <pre class="fl-prompt-pre" id="flPrompt1">Toma el archivo adjunto `folio-plantilla-maestra.html` como base visual y estructural exacta.
-Crea un nuevo archivo HTML autocontenido que conserve exactamente ese mismo estilo editorial «Folio» (cabecera superior fija, los 5 temas intercambiables, líneas finas sin cajas pesadas, tipografía clara, cifras alineadas, botones «Ver tabla de datos ↓», descarga CSV y asistente lateral si aplica), pero sustituyendo el 100 % de los textos, capítulos, gráficos y datos por mi proyecto.
+Crea un nuevo archivo HTML autocontenido que conserve exactamente ese mismo estilo editorial «Folio» (cabecera superior fija, los 7 temas editoriales intercambiables WCAG 2.2 AA con botón «Restablecer defecto» y persistencia local, pliegos con lomo central y líneas finas sin cajas pesadas, retícula activable con tecla G, tipografía clara, cifras alineadas, gráficos y patrones interactivos en SVG nativo sin dependencias externas, botones «Ver tabla de datos ↓», descarga CSV, colofón y asistente/redactor IA con citas [1][2] si aplica), pero sustituyendo el 100 % de los textos, capítulos, gráficos y datos por mi proyecto.
 
 MIS INSTRUCCIONES Y OBJETIVO DEL PROYECTO:
-[Escribe en 4–6 líneas de qué trata tu proyecto, quién lo va a ver, qué secciones quieres y si necesitas simulador con sliders o asistente IA]
+[Escribe en 4–6 líneas de qué trata tu proyecto, quién lo va a ver, qué secciones o figuras (ej. 4–6 figuras en M365 o informe completo en VS Code) quieres y si necesitas simulador o asistente IA]
 
 MIS DATOS (CSV, JSON, TABLA O ARCHIVO EXCEL ADJUNTO):
 [Pega aquí tu tabla o indica el nombre del archivo adjunto]
@@ -707,7 +1025,7 @@ Reglas obligatorias:
 1. Redacta titulares claros, párrafos introductorios breves y notas explicativas al lado de cada gráfico en español natural.
 2. Elige automáticamente los gráficos más adecuados de la plantilla según la forma de mis datos (sin gráficos vacíos ni cajas sobrantes).
 3. Verifica que todos los KPIs, gráficos y filas de totales cuadren matemáticamente con mis datos reales.
-4. No pongas emojis decorativos ni colores degradados genéricos, y asegúrate de que todos los gráficos se vean bien incluso sin conexión a Internet.
+4. No pongas emojis decorativos ni colores degradados genéricos, y construye todos los gráficos en SVG nativo sin dependencias externas para que carguen al instante e incluso sin conexión a Internet.
 5. Entrega el archivo HTML completo, sin recortar ni abreviar ninguna parte.</pre>
           </div>
 
@@ -716,12 +1034,12 @@ Reglas obligatorias:
             <div class="fl-prompt-head">
               <div>
                 <div class="fl-prompt-title">Prompt 2 · Adaptar una pantalla desde captura de Figma</div>
-                <div class="fl-prompt-sub">Adjunta 1 o 2 capturas nítidas de tu pantalla de Figma junto a <code>folio-plantilla-maestra.html</code>.</div>
+                <div class="fl-prompt-sub">Adjunta 1 o 2 capturas nítidas de tu pantalla de Figma junto a <code>folio-plantilla-maestra.html</code> (o ejecuta <code>/figma-to-folio</code>).</div>
               </div>
               <button type="button" class="fl-btn primary" data-copy-id="flPrompt2">Copiar prompt</button>
             </div>
             <pre class="fl-prompt-pre" id="flPrompt2">He adjuntado una captura de diseño en Figma y el archivo base `folio-plantilla-maestra.html`.
-Construye esta pantalla en un único archivo HTML interactivo combinando la distribución y jerarquía de mi captura de Figma con el acabado limpio y editorial de la plantilla «Folio» (5 temas intercambiables, cifras alineadas, botón «Ver tabla de datos ↓» bajo cada gráfico y cero emojis decorativos).
+Construye esta pantalla en un único archivo HTML interactivo combinando la distribución y jerarquía de mi captura de Figma con el acabado limpio y editorial de la plantilla «Folio» (7 temas editoriales intercambiables, gráficos SVG nativos sin dependencias externas, cifras alineadas, botón «Ver tabla de datos ↓» bajo cada gráfico y cero emojis decorativos).
 
 QUÉ QUIERO CONSERVAR Y QUÉ DEBE SER INTERACTIVO:
 [Ej.: Conserva los 3 KPIs superiores y la tabla de detalle; haz que al pulsar una categoría del gráfico se filtre la tabla y se puedan exportar las filas visibles a CSV]
@@ -736,8 +1054,8 @@ Entrega el archivo HTML completo y funcional, sin secciones incompletas ni boton
           <div class="fl-prompt-card">
             <div class="fl-prompt-head">
               <div>
-                <div class="fl-prompt-title">Prompt 3 · Revisión Rápida antes de presentar</div>
-                <div class="fl-prompt-sub">Sube una captura de tu HTML abierto en el navegador y pega este prompt para pulirlo al instante.</div>
+                <div class="fl-prompt-title">Prompt 3 · Revisión Rápida Anti-Slop antes de presentar</div>
+                <div class="fl-prompt-sub">Sube una captura de tu HTML abierto en el navegador y pega este prompt para pulirlo al instante (o ejecuta <code>/visual-audit-folio</code>).</div>
               </div>
               <button type="button" class="fl-btn primary" data-copy-id="flPrompt3">Copiar prompt</button>
             </div>
@@ -751,18 +1069,66 @@ NO añadas nuevas tarjetas ni adornos; corrige únicamente los fallos reales que
 Lístame en 4 puntos breves qué has corregido y entrégame el archivo HTML actualizado y completo.</pre>
           </div>
 
-          <!-- Acordeón colapsado opcional para usuarios avanzados -->
+          <!-- Prompt 4 (NUEVO): Lanzador Multi-Agente VS Code -->
+          <div class="fl-prompt-card">
+            <div class="fl-prompt-head">
+              <div>
+                <div class="fl-prompt-title">Prompt 4 · Lanzador Multi-Agente en VS Code local (equivalente a <code>/folio-multiagent-run</code>)</div>
+                <div class="fl-prompt-sub">Lanza el flujo completo de 4 agentes (<code>orchestrator</code> → <code>data-architect</code> → <code>ui-builder</code> → <code>critic</code>) sobre tu carpeta local.</div>
+              </div>
+              <button type="button" class="fl-btn primary" data-copy-id="flPrompt4">Copiar prompt</button>
+            </div>
+            <pre class="fl-prompt-pre" id="flPrompt4">Actúa como `folio-orchestrator` y coordina el equipo completo de agentes Folio en este workspace local siguiendo `DESIGN.md`, `tokens.css` y las skills en `.github/skills/`.
+
+OBJETIVO DEL INFORME Y AUDIENCIA:
+[Describe en 3–5 líneas qué quieres analizar, quién lo va a revisar y qué decisión debe facilitar]
+
+ARCHIVOS DE DATOS EN MI CARPETA LOCAL:
+[Ej.: datos/ventas_2026.csv, notas/resumen_comite.md]
+
+ARCHIVO HTML DE SALIDA:
+[Ej.: mi-informe-folio.html]
+
+Ejecuta el flujo en 4 fases estrictas (con handoffs claros entre fases):
+1. Fase `folio-data-architect`: analiza los archivos de datos, concilia al 100 % todos los totales (KPIs == gráficos == tablas), selecciona el subconjunto óptimo de figuras (`FIG. 01`–`FIG. 14B`) y guarda `folio-spec.json`.
+2. Fase `folio-ui-builder`: genera el HTML autocontenido 100 % SVG nativo con los 7 temas WCAG 2.2 AA, retícula tecla `G`, botones «Ver tabla de datos ↓» y descarga CSV, y ejecuta `node scripts/verify-folio.mjs [mi-informe-folio.html]` hasta obtener 0 `FAIL`.
+3. Fase `folio-critic` (solo lectura): audita el Scorecard Anti-Slop de 25 puntos (≥22/25 y 0 fallos críticos) comprobando contraste, cuadre matemático y vista responsive/print.
+4. Si `folio-critic` detecta fallos, pásalos a `folio-ui-builder` para corregirlos y re-ejecuta `verify-folio.mjs` antes de cerrar.</pre>
+          </div>
+
+          <!-- Prompt 5 (NUEVO): Anonimización y Paquete para Compartir -->
+          <div class="fl-prompt-card">
+            <div class="fl-prompt-head">
+              <div>
+                <div class="fl-prompt-title">Prompt 5 · Anonimización y Paquete para Compartir (equivalente a <code>/folio-share-pack</code>)</div>
+                <div class="fl-prompt-sub">Prepara tu HTML local antes de enviarlo por correo, Teams o SharePoint: anonimiza datos sensibles, valida y redacta el mensaje ejecutivo.</div>
+              </div>
+              <button type="button" class="fl-btn primary" data-copy-id="flPrompt5">Copiar prompt</button>
+            </div>
+            <pre class="fl-prompt-pre" id="flPrompt5">Prepara el archivo `[mi-informe-folio.html]` para compartirlo de forma segura fuera de mi equipo siguiendo `.github/skills/folio-qa-and-export/SKILL.md`:
+
+1. ANONIMIZACIÓN: Crea una copia `[mi-informe-folio-anonimizado.html]` sustituyendo nombres reales de clientes, personas, códigos internos, correos o importes confidenciales por alias coherentes (manteniendo intactas las proporciones, porcentajes y relaciones matemáticas). Verifica que no queda ningún dato sensible ni en el texto visible ni dentro del JSON/script embebido.
+2. VALIDACIÓN AUTOMÁTICA: Ejecuta `node scripts/verify-folio.mjs [mi-informe-folio-anonimizado.html]` y confirma 0 `FAIL` (0 emojis, 0 CDN, sintaxis JS e IDs del DOM correctos).
+3. COMPROBACIÓN DE IMPRESIÓN PDF: Revisa que `@media print` muestra encabezados, tablas y gráficos limpios al pulsar `Ctrl+P` sin cortar elementos clave.
+4. MENSAJE DE ENVÍO: Redacta un resumen ejecutivo de 5 líneas listo para pegar en correo, Microsoft Teams o SharePoint explicando qué contiene el informe, cómo abrir el archivo local (o el `.zip` si el correo filtra adjuntos `.html`) y 3 hallazgos principales.</pre>
+          </div>
+
+          <!-- Acordeón colapsado actualizado con todos los enlaces reales -->
           <details class="fl-advanced">
-            <summary>Opcional (usuarios avanzados): Automatizar con Agente en Copilot 365 o archivos <code>.github/</code> en VS Code</summary>
+            <summary>Acceso directo a todos los ficheros del Kit Universal (<code>kit-folio-universal/</code>)</summary>
             <div class="fl-advanced-body">
               <p>
-                Si vas a crear maquetas y dashboards con frecuencia y quieres evitar adjuntar la plantilla o recordar instrucciones en cada proyecto, la carpeta reutilizable <strong><code>kit-folio-universal/</code></strong> del repositorio ya incluye todo preparado para automatizarlo:
+                Puedes descargar el paquete completo en 1 clic (<a href="../assets/folio-kit/Kit_Folio_Universal_VSCode_M365.zip" download="Kit_Folio_Universal_VSCode_M365.zip"><strong><code>Kit_Folio_Universal_VSCode_M365.zip</code></strong></a>) o inspeccionar cada fichero individualmente:
               </p>
               <ul>
-                <li><strong>Guía rápida de 1 página:</strong> <a href="../kit-folio-universal/README_USO_RAPIDO.md" target="_blank" rel="noopener"><code>kit-folio-universal/README_USO_RAPIDO.md</code></a></li>
-                <li><strong>Agente personalizado para Copilot 365 + 5 prompts completos:</strong> <a href="../kit-folio-universal/COPILOT_365_AGENTE_Y_PROMPTS.md" target="_blank" rel="noopener"><code>kit-folio-universal/COPILOT_365_AGENTE_Y_PROMPTS.md</code></a> (listo para pegar en <em>Agent Builder</em>).</li>
-                <li><strong>Plantilla rellenable de brief y datos:</strong> <a href="../kit-folio-universal/PROJECT_BRIEF_Y_DATOS_TEMPLATE.md" target="_blank" rel="noopener"><code>kit-folio-universal/PROJECT_BRIEF_Y_DATOS_TEMPLATE.md</code></a>.</li>
-                <li><strong>Pack listo para copiar en VS Code:</strong> carpeta <code>kit-folio-universal/vscode-starter/</code> con <code>DESIGN.md</code>, <code>tokens.css</code> y comandos reutilizables en <code>.github/prompts/</code> y <code>.github/agents/</code>.</li>
+                <li><strong>Guía Multi-Agente VS Code y Límites Reales:</strong> <a href="../kit-folio-universal/GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md" target="_blank" rel="noopener"><code>kit-folio-universal/GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md</code></a></li>
+                <li><strong>Guía rápida de inicio (30 segundos):</strong> <a href="../kit-folio-universal/README_USO_RAPIDO.md" target="_blank" rel="noopener"><code>kit-folio-universal/README_USO_RAPIDO.md</code></a></li>
+                <li><strong>Agente Declarativo Copilot 365 + 6 prompts + límites:</strong> <a href="../kit-folio-universal/COPILOT_365_AGENTE_Y_PROMPTS.md" target="_blank" rel="noopener"><code>kit-folio-universal/COPILOT_365_AGENTE_Y_PROMPTS.md</code></a></li>
+                <li><strong>Brief de proyecto y plantilla <code>folio-spec.json</code>:</strong> <a href="../kit-folio-universal/PROJECT_BRIEF_Y_DATOS_TEMPLATE.md" target="_blank" rel="noopener"><code>kit-folio-universal/PROJECT_BRIEF_Y_DATOS_TEMPLATE.md</code></a></li>
+                <li><strong>Contrato visual y verificador Node:</strong> <a href="../kit-folio-universal/vscode-starter/DESIGN.md" target="_blank" rel="noopener"><code>DESIGN.md</code></a> · <a href="../kit-folio-universal/vscode-starter/tokens.css" target="_blank" rel="noopener"><code>tokens.css</code></a> · <a href="../kit-folio-universal/vscode-starter/.vscode/settings.json" target="_blank" rel="noopener"><code>.vscode/settings.json</code></a> · <a href="../kit-folio-universal/vscode-starter/scripts/verify-folio.mjs" target="_blank" rel="noopener"><code>scripts/verify-folio.mjs</code></a></li>
+                <li><strong>4 Agentes Multi-Agente:</strong> <a href="../kit-folio-universal/vscode-starter/.github/agents/folio-orchestrator.agent.md" target="_blank" rel="noopener"><code>folio-orchestrator</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/agents/folio-data-architect.agent.md" target="_blank" rel="noopener"><code>folio-data-architect</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/agents/folio-ui-builder.agent.md" target="_blank" rel="noopener"><code>folio-ui-builder</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/agents/folio-critic.agent.md" target="_blank" rel="noopener"><code>folio-critic</code></a></li>
+                <li><strong>4 Skills Modulares:</strong> <a href="../kit-folio-universal/vscode-starter/.github/skills/folio-design-system/SKILL.md" target="_blank" rel="noopener"><code>folio-design-system</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/skills/folio-svg-charts/SKILL.md" target="_blank" rel="noopener"><code>folio-svg-charts</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/skills/folio-data-reconciliation/SKILL.md" target="_blank" rel="noopener"><code>folio-data-reconciliation</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/skills/folio-qa-and-export/SKILL.md" target="_blank" rel="noopener"><code>folio-qa-and-export</code></a></li>
+                <li><strong>5 Prompts Slash:</strong> <a href="../kit-folio-universal/vscode-starter/.github/prompts/build-folio-from-data.prompt.md" target="_blank" rel="noopener"><code>/build-folio-from-data</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/figma-to-folio.prompt.md" target="_blank" rel="noopener"><code>/figma-to-folio</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/visual-audit-folio.prompt.md" target="_blank" rel="noopener"><code>/visual-audit-folio</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/folio-multiagent-run.prompt.md" target="_blank" rel="noopener"><code>/folio-multiagent-run</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/folio-share-pack.prompt.md" target="_blank" rel="noopener"><code>/folio-share-pack</code></a></li>
               </ul>
             </div>
           </details>
@@ -770,17 +1136,79 @@ Lístame en 4 puntos breves qué has corregido y entrégame el archivo HTML actu
       </section>
 
       <!-- =====================================================================
-           SECCIÓN 04: QUÉ GRÁFICO PEDIR SEGÚN TUS DATOS
+           SECCIÓN 05: VIABILIDAD REAL Y LÍMITES (VS CODE LOCAL VS. COPILOT 365)
            ===================================================================== -->
-      <section id="mapa-visualizaciones" class="transcript-section">
+      <section id="viabilidad-limites" class="transcript-section">
         <div class="section-header">
-          <span class="section-number">04</span>
-          <h2 class="section-title">Qué gráfico pedir según tus datos (Guía de 1 vistazo)</h2>
+          <span class="section-number">05</span>
+          <h2 class="section-title">¿Se puede usar al 100 %? Viabilidad Real y Límites (VS Code Local vs. Copilot 365)</h2>
         </div>
         <div class="section-divider"></div>
         <div class="transcript-text">
           <p>
-            La plantilla maestra trae <strong>9 tipos de gráfico listos para usar</strong>. Si alguna vez dudas sobre qué visualización encaja mejor con tu hoja de Excel o tus datos, usa esta tabla de referencia rápida e indícaselo al Prompt 1:
+            Antes de lanzarte a un proyecto real, conviene saber exactamente dónde brilla cada plataforma y dónde están sus techos técnicos reales. La respuesta corta: en <strong>VS Code local</strong> el sistema Folio es <strong>100 % viable al completo</strong>; en <strong>Microsoft Copilot 365</strong> funciona muy bien para entregas ágiles de <strong>3 a 6 figuras</strong> respetando sus límites de plataforma.
+          </p>
+
+          <div class="fl-table-wrap">
+            <table class="fl-table">
+              <thead>
+                <tr>
+                  <th>Dimensión</th>
+                  <th>VS Code Local + GitHub Copilot</th>
+                  <th>Microsoft Copilot 365</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Alcance viable</strong></td>
+                  <td><span class="fl-good-tag">✓ 100 %</span>Soporta el sistema completo: 14 capítulos, 21 figuras/patrones SVG, 7 temas, 4 agentes, 4 skills, 5 prompts y <code>verify-folio.mjs</code>.</td>
+                  <td><span class="fl-good-tag">✓ Parcial</span>Ideal para paneles rápidos y resúmenes directivos de <strong>3 a 6 figuras</strong>. Pedir las 21 figuras de golpe suele truncar la salida.</td>
+                </tr>
+                <tr>
+                  <td><strong>Límites de instrucciones y seguridad</strong></td>
+                  <td>Sin tope rígido de 8.000 caracteres: las reglas viven en <code>.github/</code> y las skills se cargan solo bajo demanda.</td>
+                  <td>Límites oficiales de Agent Builder: <strong>Nombre ≤ 30</strong>, <strong>Descripción ≤ 1.000</strong> e <strong>Instrucciones ≤ 8.000 caracteres</strong>. Por mitigación <strong>XPIA</strong> de Microsoft, no metas instrucciones del sistema en documentos de SharePoint.</td>
+                </tr>
+                <tr>
+                  <td><strong>Renderizado y vista previa HTML</strong></td>
+                  <td>Abres tu <code>.html</code> directamente en Chrome/Edge local y validas en 1 s con <code>node scripts/verify-folio.mjs</code>.</td>
+                  <td><strong>No renderiza HTML interactivo inline</strong> dentro del chat: debes descargar el <code>.html</code> generado por Code Interpreter (enlaces temporales que caducan) o guardar el código localmente para abrirlo en Edge/Chrome.</td>
+                </tr>
+                <tr>
+                  <td><strong>Ventana de contexto, cuota y timeouts</strong></td>
+                  <td>Límites reales: la ventana de contexto se protege dividiendo el flujo en fases (<code>folio-spec.json</code> → HTML → auditoría). Usar 4 agentes consume más <em>premium requests</em> que un chat único.</td>
+                  <td>Code Interpreter tiene timeout de ejecución (~120 s por bloque) y enlaces de descarga temporales. Conviene calcular métricas primero y generar el HTML después.</td>
+                </tr>
+                <tr>
+                  <td><strong>Tamaño de datos y modo offline</strong></td>
+                  <td>Óptimo hasta <strong>~500–2.000 filas</strong> embebidas en un HTML estático (si tienes &gt;10.000 filas, pre-agrega antes en <code>folio-data-architect</code>). 100 % operativo offline con fallback tipográfico <code>system-ui</code>/<code>Segoe UI</code>.</td>
+                  <td>Mejor pasar tablas ya agregadas o CSV ligeros para no agotar el timeout de Code Interpreter. El HTML descargado también funciona offline al ser 100 % SVG nativo.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="fl-callout warn">
+            <h4>🔒 Privacidad y compartición en local (lee esto antes de enviar tu archivo)</h4>
+            <p>
+              Un informe HTML autocontenido <strong>incluye el JSON con los datos dentro del propio archivo</strong> (cualquiera puede verlos con <em>Ver código fuente</em>). Si vas a compartirlo fuera de tu equipo, ejecuta primero el <strong>Prompt 5 / <code>/folio-share-pack</code></strong> para anonimizar nombres, códigos e importes sensibles manteniendo las proporciones. Y si el filtro de seguridad de tu correo corporativo bloquea adjuntos <code>.html</code>, tienes 3 salidas inmediatas: <strong>1) comprimirlo en <code>.zip</code></strong>, <strong>2) compartirlo en OneDrive / SharePoint / Teams</strong>, o <strong>3) imprimirlo a PDF con <code>Ctrl+P</code></strong> aprovechando los estilos <code>@media print</code>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================================================================
+           SECCIÓN 06: QUÉ GRÁFICO O COMPONENTE PEDIR SEGÚN TUS DATOS
+           ===================================================================== -->
+      <section id="mapa-visualizaciones" class="transcript-section">
+        <div class="section-header">
+          <span class="section-number">06</span>
+          <h2 class="section-title">Qué gráfico o componente pedir según tus datos (Guía de 1 vistazo)</h2>
+        </div>
+        <div class="section-divider"></div>
+        <div class="transcript-text">
+          <p>
+            La plantilla maestra trae <strong>21 visualizaciones y patrones interactivos en 100 % SVG nativo (<code>FIG. 01</code> a <code>FIG. 14B</code>)</strong> listos para usar, rápidos y sin depender de librerías externas. Si alguna vez dudas sobre qué gráfico o componente encaja mejor con tu hoja de Excel o tus datos, usa esta tabla de referencia rápida e indícaselo al Prompt 1:
           </p>
 
           <div class="fl-table-wrap">
@@ -796,57 +1224,129 @@ Lístame en 4 puntos breves qué has corregido y entrégame el archivo HTML actu
               <tbody>
                 <tr>
                   <td><code>FIG. 01</code></td>
-                  <td>Un listado de elementos agrupables por categorías o estado</td>
-                  <td><strong>Matriz de Unidades interactiva</strong> (cada bloque representa un grupo o valor fijo con filtros)</td>
-                  <td>Cartera de 60 proyectos por región y estado de cumplimiento</td>
+                  <td>Un listado de elementos agrupables por región, nivel, segmento o estado</td>
+                  <td><strong>Matriz de Unidades</strong> (4 modos de agrupación + resaltado cruzado desde tablas)</td>
+                  <td>Cartera de unidades o proyectos agrupados por región, nivel y segmento con conteo exacto</td>
                 </tr>
                 <tr>
-                  <td><code>FIG. 02</code></td>
-                  <td>Una evolución por meses o años con fechas clave</td>
-                  <td><strong>Línea temporal con objetivo e hitos clicables</strong></td>
-                  <td>Evolución de ventas o adopción 2021–2026 marcando lanzamientos clave</td>
+                  <td><code>FIG. 02A</code><br><code>FIG. 02B</code></td>
+                  <td>El reparto porcentual de un total por categorías junto al desglose por zonas</td>
+                  <td><strong>Barra Apilada 100 % Horizontal</strong> (<code>02A</code>) + <strong>Tabla Regional Ordenable</strong> (<code>02B</code>) conectada a <code>FIG. 01</code></td>
+                  <td>Reparto de volumen por categoría sobre el 100 % y tabla regional que resalta en cruzado los bloques de <code>FIG. 01</code></td>
                 </tr>
                 <tr>
                   <td><code>FIG. 03</code></td>
                   <td>Dos fotos del mismo listado (Antes vs. Después o Real vs. Objetivo)</td>
-                  <td><strong>Gráfico comparativo Dumbbell</strong> ordenado por mejora</td>
-                  <td>Comparativa de margen o satisfacción por departamento entre 2024 y 2026</td>
+                  <td><strong>Dumbbell Comparativo</strong> (Antes vs. Después, punto hueco frente a relleno, ordenable por mejora)</td>
+                  <td>Evolución del margen, adopción o satisfacción por departamento entre 2024 y 2026</td>
                 </tr>
                 <tr>
                   <td><code>FIG. 04</code></td>
-                  <td>Varias palancas que afectan a una proyección futura</td>
-                  <td><strong>Simulador multivariable con sliders y corredor de escenarios</strong></td>
-                  <td>Simular volumen, precio, retención y costes viendo escenario pesimista, base y optimista</td>
+                  <td>Tres bloques porcentuales (sube, estable, baja) que varían según la región</td>
+                  <td><strong>Barras KPI Verticales</strong> con numerales rotados <code>-90°</code>, contador animado y filtro regional</td>
+                  <td>Porcentaje de cuentas que aumentan, se mantienen o descienden filtrado por territorio</td>
                 </tr>
                 <tr>
                   <td><code>FIG. 05</code></td>
-                  <td>Una tabla cruzada de dos dimensiones (áreas × meses o países)</td>
-                  <td><strong>Mapa de Calor (Heatmap) con control de umbral</strong></td>
-                  <td>Detectar rápidamente qué áreas y trimestres superan el 80 % de ocupación o cumplimiento</td>
+                  <td>Una evolución por meses o años marcada por hitos o lanzamientos clave</td>
+                  <td><strong>Línea Temporal ligada al scroll</strong> con conmutador <strong><code>Periódico | Acumulado</code></strong> + <strong>Explorador de Hitos</strong> clicables</td>
+                  <td>Trayectoria de ventas o adopción 2021–2026 alternando dato por periodo y total acumulado con hitos destacados</td>
                 </tr>
                 <tr>
                   <td><code>FIG. 06</code></td>
-                  <td>Dos variables numéricas para ver si se relacionan entre sí</td>
-                  <td><strong>Gráfico de dispersión con línea de tendencia</strong> y categorías diferenciadas</td>
-                  <td>Relación entre inversión comercial y crecimiento de ingresos por equipo</td>
+                  <td>Varios periodos históricos y una proyección futura desglosados en 3–4 series</td>
+                  <td><strong>Columnas Apiladas Scrollytelling</strong> (proyección rayada, pasos narrativos, chips y modo Absoluto / 100 %)</td>
+                  <td>Evolución de ingresos 2019–2026e por canal guiando la lectura ejecutiva en 3 pasos</td>
                 </tr>
                 <tr>
                   <td><code>FIG. 07</code></td>
-                  <td>Porcentajes sobre 100 % o resultados de encuestas de opinión</td>
-                  <td><strong>Cuadrícula Waffle 10×10 + barras de acuerdo (Likert)</strong></td>
-                  <td>Resultados de clima interno, encuesta a clientes o reparto del presupuesto</td>
+                  <td>Una tabla cruzada de dos dimensiones (áreas × indicadores o periodos)</td>
+                  <td><strong>Mapa de Calor Ordenable de ancho completo</strong> + foco en cruz, slider de umbral, <strong><code>Fijar ventana óptima</code></strong> y tira <strong>Top-3</strong></td>
+                  <td>Detectar y fijar al instante los 3 mejores bloques o franjas que superan el umbral de rendimiento u ocupación</td>
                 </tr>
                 <tr>
-                  <td><code>FIG. 08</code></td>
-                  <td>Un punto de partida que sube y baja hasta llegar a un resultado final</td>
-                  <td><strong>Gráfico Waterfall (Cascada) con simulador de impacto</strong></td>
-                  <td>Explicar cómo pasamos del beneficio del año pasado al actual sumando ingresos y restando costes</td>
+                  <td><code>FIG. 08A</code></td>
+                  <td>Una proporción clave sobre 100 % que cambia por segmento o tamaño</td>
+                  <td><strong>Waffle 10×10 + Numeral Gigante Rotado</strong> con filtros de segmento y tabla desplegable</td>
+                  <td>Tasa de adopción o satisfacción global comparando gran empresa, mediana y pequeña empresa</td>
+                </tr>
+                <tr>
+                  <td><code>FIG. 08B</code></td>
+                  <td>Preguntas de encuesta con escalas de acuerdo y desacuerdo</td>
+                  <td><strong>Barras Divergentes de Encuesta (Likert)</strong> ordenables por acuerdo + <strong>Tira de Evidencia</strong> (3 cifras clave)</td>
+                  <td>Resultados de clima interno o encuesta a clientes acompañados de 3 conclusiones cuantificadas</td>
                 </tr>
                 <tr>
                   <td><code>FIG. 09</code></td>
-                  <td>Un ranking detallado que el usuario necesita buscar, filtrar y aprobar</td>
-                  <td><strong>Tabla operativa con barras inline, minigráficos, descarga CSV y panel de detalle</strong></td>
-                  <td>Seguimiento de unidades de negocio con buscador, exportación a Excel y botón Aprobar/Revisar</td>
+                  <td>Dos variables numéricas para comprobar si se relacionan entre sí</td>
+                  <td><strong>Dispersión Multi-Forma (5 categorías) + Regresión OLS en vivo</strong> y slider de filtro mínimo</td>
+                  <td>Relación entre inversión comercial y crecimiento de ingresos diferenciando 5 tipos de cuenta</td>
+                </tr>
+                <tr>
+                  <td><code>FIG. 10A</code></td>
+                  <td>Varias palancas de proyección con incertidumbre y reglas de validación o riesgo</td>
+                  <td><strong>Simulador Multivariable</strong> (6 sliders, corredor <code>P10–P90</code>, reglas ON/OFF) + <strong>Evaluador de Reglas y Medidor de Riesgo <code>0–100</code></strong></td>
+                  <td>Proyectar escenarios (prudente, base, optimista) y probar casos en vivo contra reglas <code>PASA / ALERTA / BLOQUEO</code> con score de riesgo</td>
+                </tr>
+                <tr>
+                  <td><code>FIG. 10B</code></td>
+                  <td>Un punto de partida que suma y resta partidas hasta el resultado final</td>
+                  <td><strong>Gráfico Cascada (Waterfall) con simulador de impacto</strong> (4 sliders de sensibilidad)</td>
+                  <td>Explicar cómo pasamos del beneficio del año pasado al actual sumando ingresos y restando costes</td>
+                </tr>
+                <tr>
+                  <td><code>FIG. 11A</code></td>
+                  <td>El resumen de decisiones futuras sobre la cartera antes del detalle</td>
+                  <td><strong>Mix de Proyección Compacto de 3 Barras</strong> (Expandir / Mantener / Reducir)</td>
+                  <td>Reparto estratégico de la cartera para el próximo ejercicio antes de entrar al listado completo</td>
+                </tr>
+                <tr>
+                  <td><code>FIG. 11B</code></td>
+                  <td>Un listado operativo que requiere búsqueda avanzada, decisión masiva y redacción</td>
+                  <td><strong>Índice Operativo Buscable</strong> con barras inline, minigráficos, CSV, <strong>Vistas guardadas</strong>, <strong>filtros facetados (<code>⌘F</code>)</strong>, <strong>fila resumen sticky</strong>, <strong>acciones en lote</strong>, <strong>triaje inline con Deshacer</strong> y <strong>Redactor IA con citas <code>[1][2]</code></strong></td>
+                  <td>Bandeja operativa de cuentas o expedientes para filtrar, validar/escalar en 1 clic o por lote y redactar notas trazables al dato</td>
+                </tr>
+                <tr>
+                  <td><code>FIG. 12A</code></td>
+                  <td>Un ranking de oportunidades, cuentas o proyectos que priorizas con varios criterios</td>
+                  <td><strong>Scoring ponderado</strong> con presets, sliders normalizados al 100 %, re-ranking en vivo (<strong><code>Δ Rank</code></strong>) y filtro por <strong>Tiers <code>A/B/C/D</code></strong></td>
+                  <td>Priorizar cartera o iniciativas cambiando el peso de margen, crecimiento y riesgo viendo qué cuentas suben o bajan puestos</td>
+                </tr>
+                <tr>
+                  <td><code>FIG. 12B</code></td>
+                  <td>Volumen desglosado en dos bloques junto a un porcentaje o ratio en el mismo eje temporal</td>
+                  <td><strong>Combinado de doble eje</strong>: barras apiladas de volumen + línea de ratio con conmutador <strong><code>Desglosado | Total</code></strong></td>
+                  <td>Comparar ingresos Core + Expansión (eje izquierdo) frente a la evolución del margen o tasa de conversión % (eje derecho)</td>
+                </tr>
+                <tr>
+                  <td><code>FIG. 12C</code></td>
+                  <td>Un proceso por etapas donde comparas dos variantes o campañas (A vs. B)</td>
+                  <td><strong>Embudo comparativo A vs. B</strong> con tasas de caída entre fases y <strong>aviso de potencia estadística</strong> (guardrail al 95 %)</td>
+                  <td>Evaluar dos recorridos comerciales o campañas con control automático de si el tamaño muestral basta para concluir</td>
+                </tr>
+                <tr>
+                  <td><code>FIG. 13A</code></td>
+                  <td>Varias listas o fuentes de datos donde hay duplicados, registros sin verificar o cruces</td>
+                  <td><strong>Higiene de datos 100 %</strong> (con fusión de duplicados y Deshacer) + <strong>Matriz de solapamiento <code>N×N</code></strong></td>
+                  <td>Auditar la calidad de 3 bases comerciales, detectar contactos repetidos entre equipos y limpiar duplicados con 1 clic</td>
+                </tr>
+                <tr>
+                  <td><code>FIG. 13B</code></td>
+                  <td>Una tabla con huecos de información que se completan consumiendo créditos o cuota</td>
+                  <td><strong>Grid de enriquecimiento por celdas</strong> con micro-barras de cobertura por columna y <strong>cola de cuota</strong></td>
+                  <td>Seleccionar celdas vacías (perfil, activos, ingresos estimados, síntesis IA) y ejecutar lotes controlando los créditos consumidos</td>
+                </tr>
+                <tr>
+                  <td><code>FIG. 14A</code></td>
+                  <td>Una secuencia de pasos o mensajes personalizados con campos dinámicos por cliente</td>
+                  <td><strong>Playbook / secuencia multi-paso</strong> con variantes A/B, variables <strong><code>{{merge_tokens}}</code></strong> insertables y <strong>vista previa viva</strong></td>
+                  <td>Diseñar una secuencia de seguimiento comercial o renovación insertando <code>{{unidad}}</code>, <code>{{ingresos}}</code> o <code>{{margen}}</code> con vista previa real</td>
+                </tr>
+                <tr>
+                  <td><code>FIG. 14B</code></td>
+                  <td>Controles técnicos, regulatorios o de calidad cruzados por entorno o unidad</td>
+                  <td><strong>Matriz de cumplimiento técnico <code>4×4</code> + Inspector de registro</strong> (copiar valor y re-verificar en vivo)</td>
+                  <td>Supervisar controles de seguridad, gobernanza o entregabilidad por dominio con detalle técnico e inspección inmediata</td>
                 </tr>
               </tbody>
             </table>
@@ -916,7 +1416,7 @@ Lístame en 4 puntos breves qué has corregido y entrégame el archivo HTML actu
             btn.textContent = prev;
           }, 1600);
         }
-        showToast('Prompt copiado al portapapeles');
+        showToast('Copiado al portapapeles');
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done).catch(function () { fallbackCopy(text, done); });

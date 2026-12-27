@@ -1,67 +1,64 @@
 ---
 name: visual-audit-folio
-description: Ejecuta la 2.ª pasada implacable de auditoría sobre el Scorecard Anti-Slop de 25 puntos usando servidor local + Playwright MCP (3 viewports + 5 temas Folio) y aplica correcciones quirúrgicas.
-argument-hint: "[archivo HTML a auditar, ej. index.html] [puerto local, ej. 4173]"
+description: Ejecuta la 2.ª pasada implacable de auditoría sobre el Scorecard Anti-Slop de 25 puntos combinando scripts/verify-folio.mjs, revisión independiente (folio-critic) e inspección en navegador local/Playwright MCP, aplicando correcciones quirúrgicas si falla algún criterio.
+argument-hint: "[archivo HTML a auditar, ej. index.html] [puerto local opcional, ej. 4173]"
 agent: agent
 ---
 
-# Misión: Auditoría Visual Implacable «Folio» (Scorecard de 25 Puntos)
+# Misión: Auditoría Visual y Técnica «Folio Completo» (Scorecard de 25 Puntos)
 
-Audita en un navegador real el prototipo `${input:htmlFile:Archivo HTML a auditar (ej. index.html)}` servido en `http://127.0.0.1:${input:port:Puerto local (ej. 4173)}`.
+Audita el prototipo `${input:htmlFile:Archivo HTML a auditar (ej. index.html)}` (puerto local opcional para inspección en navegador: `${input:port:Puerto local si usas servidor/Playwright, ej. 4173}`).
 
-## Fase 1 — Integridad Técnica Previa
-1. Extrae y valida la sintaxis del JavaScript embebido en `${input:htmlFile}` ejecutando `node --check`. Corrige cualquier error antes de continuar.
-2. Verifica que todos los selectores `getElementById` / `querySelector` apunten a elementos existentes en el HTML y que no haya emojis infiltrados en controles de interfaz.
-3. Sirve la carpeta localmente en `http://127.0.0.1:${input:port}` si no hay servidor activo.
+> **Separación recomendada:** Para máxima objetividad, puedes ejecutar primero al agente **`folio-critic`** (solo lectura) para emitir el dictamen y después pasar sus hallazgos mediante handoff a **`folio-ui-builder`**.
 
-## Fase 2 — Inspección en Navegador Real (Playwright MCP)
-Usa `browser_navigate`, `browser_resize`, `browser_snapshot`, `browser_console_messages`, `browser_click` y `browser_take_screenshot`:
-1. Carga `http://127.0.0.1:${input:port}/${input:htmlFile}` a `1440x900` y captura todos los mensajes de consola (**0 errores permitidos**).
-2. Comprueba que cada gráfico ECharts/SVG tiene dimensiones reales (`> 0px`), cero etiquetas cortadas y responde a hover/clic.
-3. Prueba las interacciones reales:
-   - Navegación por paginador y teclas **`J` / `K`**.
-   - Cambio en vivo entre los 5 temas (`newsprint`, `lavender`, `night`, `swiss`, `forest`) verificando contraste WCAG AA y actualización de colores de gráficos.
-   - Clic en una categoría/unidad para verificar **Cross-Filtering** (KPIs + gráficos + tabla).
-   - Apertura de **`Ver tabla de datos ↓`**, descarga CSV filtrada y movimiento de sliders.
-4. Captura evidencia en `audit-shots/`: `desktop-newsprint-1440.png`, `desktop-night-1440.png`, `laptop-1280.png` y `mobile-390.png`.
+## Fase 1 — Integridad Técnica Automática (`verify-folio.mjs`)
+1. Ejecuta inmediatamente el validador QA local:
+   ```bash
+   node scripts/verify-folio.mjs ${input:htmlFile}
+   ```
+2. Revisa todos los resultados (`Estructura HTML5`, `0 CDN de gráficos`, `0 emojis`, `sintaxis JS con node:vm`, `balance CSS`, `7 temas WCAG 2.2 AA + reduced-motion`, `IDs DOM`, `SVG`, `role="tooltip"` / `aria-live`, `<table>` y `@media print` / `tabular-nums`). Todo `FAIL` es bloqueante `P0`.
+
+## Fase 2 — Inspección Real en Navegador (Playwright MCP si está disponible o Revisión Estática + Local)
+- **Si tienes Playwright MCP activo:** sirve la carpeta en `http://127.0.0.1:${input:port}`, abre `1440x900`, `1280x800` y `390x844`, comprueba `0` errores de consola, valida los 7 temas en `<dialog id="themePanel">` + botón `Reset`, tecla `G`, `J`/`K`, `⌘F`/`/`, `Ver tabla de datos ↓`, exportación CSV y guarda evidencia en `audit-shots/`.
+- **Si trabajas sin Playwright MCP:** realiza una inspección exhaustiva del HTML/CSS/JS y de `folio-spec.json` (si existe) verificando `viewBox` y márgenes SVG, contraste en los 7 temas, `min-width: 0`, `@media print`, cuadre aritmético y privacidad del JSON embebido, e indica al usuario el chequeo de 60 segundos en Edge/Chrome de la skill **`folio-qa-and-export`**.
 
 ## Fase 3 — Evaluación Estricta sobre el Scorecard Anti-Slop de 25 Puntos
-Califica cada bloque (`0` o `1` punto por criterio; umbral de aprobación **`>= 22/25`** y **0 fallos en ítems Críticos `[C]`**):
+Califica cada bloque (`0` o `1` punto por criterio; umbral de aprobación **`>= 22/25`** y **`0` fallos en ítems Críticos `[C]`**):
 
-- **A. Estética Editorial Print-First y Temas (5 pts):**
-  - `A1 [C]` Cero gradientes violeta-cian, cero sombras pesadas, cero emojis en UI.
-  - `A2 [C]` Esquinas `0px–2px`, hairlines `1px solid var(--rule)` y retícula 12 columnas.
-  - `A3` Los 5 temas Folio (`newsprint`, `lavender`, `night`, `swiss`, `forest`) funcionan con contraste WCAG 2.2 AA.
-  - `A4` Disciplina cromática 90/8/2 respetada (acento solo en foco/acción/serie protagonista).
-  - `A5` Masthead fijo `44px` limpio sin recortes de texto a `1280px` y `1440px`.
+- **A. Estética Editorial Print-First y 7 Temas (5 pts):**
+  - `A1 [C]` 100 % SVG nativo sin CDN de gráficos; cero gradientes violeta-cian genéricos, cero sombras pesadas (incl. `.bulk-bar` y `.saved-views-popover`), cero emojis en UI.
+  - `A2 [C]` Esquinas `0px–2px`, hairlines `1px solid var(--rule)`, `.spread--spined` y retícula 12 cols (`.grid-overlay` con tecla `G`).
+  - `A3` `<dialog id="themePanel">` con los **7 temas WCAG 2.2 AA** (`lavender-press` defecto, `newsprint`, `night-edition`, `gazette-mono`, `swiss-poster`, `forest-ochre`, `riso-pastel`), rampa 6 pasos `--ramp-100..600` y `Reset`.
+  - `A4` Disciplina cromática 90/8/2 y contraste WCAG 2.2 AA en los 7 temas.
+  - `A5` Cabecera fija `header.band` (`40px`) con doble folio, `.scroll-progress` y `.pager-circle` sin recortes a `1280px` y `1440px`.
 - **B. Tipografía y Precisión Numérica (5 pts):**
-  - `B1 [C]` `Geist` + `Geist Mono` con escalas fluidas `clamp()` y *optical tracking* negativo en titulares/KPIs.
-  - `B2 [C]` `lining-nums tabular-nums` en todas las cifras, ejes, tooltips y tablas.
-  - `B3` Alineación derecha en columnas numéricas y precisión decimal homogénea.
-  - `B4` Etiquetas `FIG. XX` + `Fuente:` presentes en cada visualización principal.
-  - `B5` Jerarquía clara entre cifra KPI, unidad y delta semántico.
-- **C. Ritmo Espacial y Anti-Card-Soup (5 pts):**
+  - `B1 [C]` `Geist` (`300..700`, `ss01 0`) + `Geist Mono` (`400;500`) con fallbacks offline y escala fluida (`--t-numeral`, `--t-display`, `--t-h2`, `--t-kpi`).
+  - `B2 [C]` `lining-nums tabular-nums` en todas las cifras, `Δ Rank`, cuotas, ejes, tooltips y tablas.
+  - `B3` Alineación derecha en columnas numéricas, decimales homogéneos y signos estrictos (`-€120k`, nunca `€-120k`).
+  - `B4` Etiquetas `FIG. XX` + `Fuente:` presentes en cada figura y `footer.colophon` de 4 cols al cierre.
+  - `B5` Titulares con tesis editorial real (cero *Lorem ipsum* ni nombres genéricos).
+- **C. Ritmo Espacial, Responsive e Impresión (5 pts):**
   - `C1 [C]` Supera el *Border Audit* de Tufte (banda KPI sin tarjetas pesadas, agrupación por proximidad y reglas finas).
-  - `C2` Composición asimétrica con foco visual dominante en cada capítulo.
-  - `C3` Conmutador de densidad (`Comfortable` / `Compact`) funcional y limpio.
-  - `C4` Primer pantallazo inmediatamente accionable con datos reales.
+  - `C2` Composición editorial asimétrica / `.spread--spined` con foco visual dominante.
+  - `C3` Densidad dual (`Comfortable` / `Compact`) y `.pager-mobile` (`< 900px`) operativos.
+  - `C4` Bloque `@media print` listo para exportar a PDF (`Ctrl+P`) sin cortes bruscos.
   - `C5` Cero desbordamiento horizontal ni texto cortado en `1440px`, `1280px` y `390px`.
-- **D. Visualización y Coherencia Aritmética (5 pts):**
-  - `D1 [C]` Gráficos ECharts/SVG nítidos con `containLabel: true`, ejes legibles y cero clipping.
-  - `D2` Referencia analítica de negocio (`markLine` objetivo o umbral interactivo) visible.
-  - `D3` Tooltips HTML tabulares confinados al viewport y *sparklines* integrados en KPIs/tablas.
-  - `D4` Botón **`Ver tabla de datos ↓`** funcional bajo los gráficos principales + **fallback SVG offline**.
-  - `D5 [C]` Coherencia matemática exacta: KPIs, gráficos y sumatorios de tabla cuadran al 100 %.
-- **E. Interactividad y UX (5 pts):**
-  - `E1 [C]` **Cross-Filtering** real + indicador de filtro activo con botón `Limpiar`.
-  - `E2` Transiciones rápidas (`140–240ms`), cero `scale(0)` y soporte `prefers-reduced-motion`.
-  - `E3` Navegación por teclado (`J`/`K`, `T`, `Esc`) y foco `:focus-visible` operativo.
-  - `E4` Búsqueda, ordenación y **`Descargar CSV ↓`** de filas filtradas operativos.
-  - `E5` Asistente IA (si existe) con *Context Chips* vivos y confirmación **Draft & Apply** sin errores de consola.
+- **D. Visualización 100 % SVG y Coherencia Aritmética (5 pts):**
+  - `D1 [C]` Gráficos 100 % SVG nativo (`FIG. 01`–`FIG. 14B`) con `ResizeObserver`, ejes legibles y cero clipping en `viewBox`.
+  - `D2` Patrones `<pattern>` daltónicos y capas analíticas (OLS, P10–P90, umbral Heatmap, guardrail 95 %, hatch en estimaciones) operativas según aplique.
+  - `D3` Tooltip global `role="tooltip"` y región viva `#liveRegion[aria-live="polite"]`.
+  - `D4` Botón **`Ver tabla de datos ↓`** funcional bajo cada figura + tablas completas.
+  - `D5 [C]` Coherencia matemática exacta: KPIs === visualizaciones SVG === sumatorios `<tfoot>` (tolerancia `0`).
+- **E. Interactividad, Accesibilidad y Privacidad (5 pts):**
+  - `E1 [C]` Estado único `AppState`, filtros/interacciones prometidas reales, cero botones muertos y cero `alert()`/`confirm()`.
+  - `E2` View Transitions + fallback `theme-fading`, transiciones secas (`140–240ms`), cero `scale(0)` y soporte `@media (prefers-reduced-motion: reduce)`.
+  - `E3` Teclado completo (`J`/`K`, `G`, `⌘F`/`/`, `T`, `Esc`, flechas `Arrow*`) y `:focus-visible`.
+  - `E4` Exportación CSV UTF-8 BOM (`\uFEFF`) y controles operativos activos.
+  - `E5` Revisión de privacidad/anonimización del JSON embebido antes de compartir fuera del equipo.
 
 ## Fase 4 — Corrección Quirúrgica y Cierre
-- Si la puntuación es `< 22/25` o falla cualquier criterio `[C]`:
-  1. Emite la tabla de puntuación y enumera los fallos con selector CSS / función JS exacta.
-  2. Aplica **correcciones quirúrgicas** (refina lo existente; nunca añadas decoración innecesaria).
-  3. Recarga, re-captura y confirma la nueva puntuación `>= 22/25` con `0` fallos `[C]`.
-- Detén el servidor local temporal y entrega el dictamen final.
+- Si `verify-folio.mjs` falla o la puntuación es `< 22/25` o falla cualquier criterio `[C]`:
+  1. Emite la tabla de puntuación (A–E) y enumera los fallos `P0`/`P1` con línea, selector CSS o función JS exacta.
+  2. Aplica **correcciones quirúrgicas** (refina lo existente; nunca añadas decoración gratuita).
+  3. Re-ejecuta **`node scripts/verify-folio.mjs ${input:htmlFile}`** hasta confirmar **`0 FAIL (exit code 0)`** y emite el dictamen final `APROBADO`.
+- Si el archivo se va a distribuir, sugiere ejecutar **`/folio-share-pack`**.

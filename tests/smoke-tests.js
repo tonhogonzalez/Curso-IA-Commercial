@@ -93,6 +93,7 @@ const requiredFiles = [
   'assets/m365-agents/M365_Agent_XLSX_Architect.zip',
   'assets/autoresearch-pyspark/Autoresearch_PySpark_Databricks_Kit.zip',
   'assets/hire-your-mck-vscode/Hire_Your_McK_VSCode_ES_Kit.zip',
+  'assets/folio-kit/Kit_Folio_Universal_VSCode_M365.zip',
   'skills/m365-agents-suite/PROMPTS_MAESTROS_3_AGENTES_M365.md',
   'presentacion-ridge-ia-digital-commercial.html',
   'cuadernos/_template.html'

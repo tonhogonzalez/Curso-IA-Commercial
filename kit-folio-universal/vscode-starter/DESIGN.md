@@ -1,121 +1,138 @@
 ---
-design_contract: "folio-editorial-universal-v1"
+design_contract: "folio-editorial-universal-v3"
 aesthetic: "print-first-editorial-anti-slop"
-theme_default: "newsprint"
+rendering_engine: "100-percent-native-responsive-svg-zero-cdn"
+catalog_scope: "14-chapters-21-visualizations-and-patterns"
+theme_default: "lavender-press"
 themes_available:
+  - "lavender-press"
   - "newsprint"
-  - "lavender"
-  - "night"
-  - "swiss"
-  - "forest"
+  - "night-edition"
+  - "gazette-mono"
+  - "swiss-poster"
+  - "forest-ochre"
+  - "riso-pastel"
 accessibility: "WCAG-2.2-AA"
 geometry:
   border_radius_panel_px: 0
   border_radius_control_px: 2
   box_shadow: "none"
   grid_columns: 12
+  container_max_px: 1440
   rule_hairline_px: 1
-  masthead_height_px: 44
+  masthead_height_px: 40
 style_dials:
-  design_variance: "editorial-asymmetric"      # Spreads 12 cols con foco dominante (65/35 o 7/5), cero card soup
-  motion_intensity: "restrained-editorial"     # 140-240ms, deceleración limpia, prohibido scale(0)
-  visual_density: "dual-comfortable-compact"   # Filas 40px comfortable / 30px compact
+  design_variance: "editorial-asymmetric-spined" # Spreads 12 cols + .spread--spined (lomo central 50%), cero card soup
+  motion_intensity: "restrained-editorial"       # 140-240ms, View Transitions API, prefers-reduced-motion, prohibido scale(0)
+  visual_density: "dual-comfortable-compact"     # Filas 40px comfortable / 30px compact
 typography:
   ui_and_display: "'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+  ui_weights: "300..700"
+  ui_features: "\"ss01\" 0"
   mono_and_data: "'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
   numeric_features: "lining-nums tabular-nums"
 chromatic_budget: "90-paper-and-ink / 8-muted-tints / 2-editorial-accent"
 ---
 
-# DESIGN.md — Contrato Visual Universal «Folio» (Editorial Print-First Anti-AI-Slop)
+# DESIGN.md — Contrato Visual Universal «Folio Completo» (14 Capítulos · 21 Visualizaciones y Patrones)
 
-> **Propósito:** Este contrato gobierna la dirección estética, tipográfica, espacial y de visualización de cualquier prototipo HTML interactivo, tablero ejecutivo o panel multivariable generado en este repositorio. Es **100 % agnóstico de dominio** (válido para dirección general, ventas, operaciones, finanzas, producto, marketing o gestión de proyectos).
-
----
-
-## 1. Tesis Estética: Editorial *Print-First* contra el *AI Design Slop*
-
-- **Filosofía central:** El prototipo debe sentirse como una **publicación editorial de datos interactiva** (inspirada en *Financial Times*, diseño editorial suizo, *Linear* y el sistema *Folio*), nunca como una plantilla genérica de IA.
-- **Sin cajas gratuitas (*Border Audit* de Tufte):** La jerarquía y agrupación se construyen con **líneas *hairline* de `1px` (`--rule`)**, **espacio negativo generoso** y **escala tipográfica monumental**, NO con rejillas de tarjetas redondeadas ni sombras borrosas.
-- **Esquinas afiladas y cero sombras:** `border-radius: 0px` en contenedores, paneles, tablas y módulos (`2px` máximo en botones, chips o inputs); `box-shadow: none` en superficies estándar (solo una separación lineal `1px solid var(--rule)`).
-- **Numeración editorial de publicación:**
-  - Barra superior fija **Masthead** de `44px` en tono `--band` con: número de folio + sección activa (`001 Resumen Ejecutivo`), paginador numerado de secciones (`01` `02` `03` …) con navegación por teclado **`J` / `K`** y botones **`Temas`** + **`Asistente IA`**.
-  - Cada gráfico o bloque analítico lleva pie editorial estructurado: **`FIG. 01`**, título breve, **`Fuente:`** y botón desplegable **`Ver tabla de datos ↓`** inmediatamente debajo.
+> **Propósito:** Este contrato gobierna la dirección estética, tipográfica, espacial y de visualización de cualquier prototipo HTML interactivo, tablero ejecutivo, simulador multivariable o workbench operativo generado en este repositorio. Reúne **100 % paridad con Folio original (`interactive-data-dashboard`)**, las extensiones **Folio Pro** (simulador P10–P90, cascada Waterfall, aprobación operativa, AI Copilot Drawer) y el conjunto completo de patrones operativos y analíticos avanzados (**14 capítulos · 21 visualizaciones y patrones interactivos, `FIG. 01`–`FIG. 14B`**). Es **100 % agnóstico de dominio** y **100 % SVG nativo responsivo sin dependencias externas** (cero CDN obligatorio).
 
 ---
 
-## 2. Sistema de 5 Temas Editoriales WCAG 2.2 AA
+## 1. Tesis Estética y Arquitectura Global «Folio Completo»
 
-Todos los componentes HTML, tablas, SVG nativos y gráficos **Apache ECharts 5** deben leer exclusivamente las variables CSS de `tokens.css` y re-renderizarse en vivo al cambiar `data-theme` en `<html>`:
+- **Filosofía central:** El artefacto debe sentirse como una **publicación editorial de datos interactiva** impresa sobre papel vivo (inspirada en *Financial Times*, diseño editorial suizo y *Folio*), jamás como una plantilla genérica de IA.
+- **100 % SVG nativo responsivo (Cero CDN obligatorio):** Todas las visualizaciones se renderizan con **SVG nativo + `ResizeObserver` + `IntersectionObserver`**, sin librerías externas de gráficos (ni ECharts ni Chart.js). Esto garantiza carga instantánea, inmunidad total frente a políticas CSP (Copilot Pages, intranets corporativas) y funcionamiento 100 % offline.
+- **Sin cajas gratuitas (*Border Audit* de Tufte):** La jerarquía se construye con **líneas *hairline* de `1px` (`--rule`)**, **espacio negativo generoso** y **escala tipográfica monumental** (`--t-numeral` hasta `232px`). `border-radius: 0px` en paneles/tablas/popovers/barras en lote (`2px` máximo en botones/inputs) y `box-shadow: none`.
+- **Editorial Spreads con Lomo Central (`.spread--spined`):**
+  - Cada capítulo vive en `<section class="spread">` con hairline inferior `1px solid var(--rule)`.
+  - Los pliegos enfrentados usan `.spread--spined`: en pantallas `>= 1024px`, un **lomo vertical central** (`left: 50%`, `1px solid var(--rule)`) separa `.page-left` (cols `1 / 7`) y `.page-right` (cols `7 / 13`).
+- **Top Band Fija (`header.band`, `40px`):**
+  - **Izquierda:** folio izquierdo (`#bandFolioLeft`: `002`..`106`), título vivo del capítulo y marca editorial (`>= 1280px`).
+  - **Derecha:** paginador `nav.pager-nav` (`01`–`14`) con **indicador circular deslizante (`.pager-circle`)**; versión móvil `.pager-mobile` (`< 900px`: `←` / popover `Sección XX / 14` en grid 2 cols / `→`); **folio derecho (`#bandFolioRight`: `003`..`107`)**; botón **`Control panel` / `Temas`** y botón **`AI Copilot`**.
+  - **`.scroll-progress`:** barra de progreso de `2px` en la base del band (`transform: scaleX(...)` vía `rAF`).
+- **Retícula Editorial Intercambiable (`.grid-overlay`, tecla `G`):** overlay fijo no interactivo (`pointer-events: none`) de 12 columnas alineado a `--container-max: 1440px` y `--gutter`, conmutado con la tecla **`G`** (`body.show-grid`).
+- **Footer Colofón 4 Columnas (`footer.colophon`):** bloque final de 4 columnas (edición, metodología/fuentes, tipografía/atajos y licencia/kit) + barra inferior con botón **`Volver arriba ↑`**.
 
-| Tema (`data-theme`) | Carácter | Papel (`--paper`) | Banda (`--band`) | Tinta (`--ink`) | Acento 1 (`--accent`) | Acento 2 (`--accent-2`) |
+---
+
+## 2. Sistema de 7 Temas Editoriales WCAG 2.2 AA + Rampa de 6 Pasos
+
+Todos los componentes HTML, tablas, patrones operativos (`.bulk-bar`, `.saved-views-popover`, `.facet-rail`, `.risk-gauge`, `.delta-rank`, `.enrichment-cell-empty`, `.playbook-rail`, `.compliance-grid`) y SVG nativos leen exclusivamente las variables de `tokens.css`. El selector vive en un **`<dialog id="themePanel" class="theme-panel">`** slide-over (`400px` desktop / `100vw` móvil) con radios, mini-swatches en vivo (3 barras de serie + rampa de 6 pasos), botón **`Restablecer defecto` (`Reset`)** y nota **`Guardado en este dispositivo`**.
+
+| Tema (`data-theme`) | Carácter | Papel (`--paper`) | Superficie (`--paper-raised`) | Tinta (`--ink`) | Banda (`--band`) | Series (`--violet` / `--vermilion` / `--magenta`) |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| **`newsprint`** *(Default)* | Prensa económica cálida | `#F0EADB` | `#E6DECA` | `#1A1714` | `#B83B24` | `#1F4E5F` |
-| **`lavender`** | Editorial contemporáneo | `#E8E6EF` | `#DCD9E8` | `#191726` | `#5B3EE6` | `#0F6B6E` |
-| **`night`** | Edición nocturna institucional | `#121318` | `#191B22` | `#ECEAE4` | `#F2B84B` | `#68B8D6` |
-| **`swiss`** | Cartel suizo de alto contraste | `#F3F1EC` | `#E8E4DC` | `#111111` | `#C81016` | `#1B49C4` |
-| **`forest`** | Institucional bosque y ocre | `#EAE6D6` | `#DFD9C3` | `#18291E` | `#24432E` | `#A86414` |
+| **`lavender-press`** *(Defecto)* | Editorial contemporáneo | `#E8E6EF` | `#F4F3F8` | `#121116` | `#6C50F6` | `#7C63FF` · `#E2492C` · `#C04BD9` |
+| **`newsprint`** | Prensa económica cálida | `#F0EADB` | `#F8F4EA` | `#1A1714` | `#1A1714` | `#2C4F8C` · `#B23A1E` · `#8C6A1C` |
+| **`night-edition`** *(Dark)* | Edición nocturna institucional | `#121318` | `#1C1E25` | `#ECEAF2` | `#F2B84B` | `#8FA2FF` · `#FF7A59` · `#E58AF0` |
+| **`gazette-mono`** | Monocromo editorial puro | `#FFFFFF` | `#F4F4F4` | `#0A0A0A` | `#0A0A0A` | `#4A4A4A` · `#8C8C8C` · `#6B6B6B` |
+| **`swiss-poster`** | Cartel suizo alto contraste | `#F3F1EC` | `#FBFAF7` | `#111111` | `#D7141A` | `#D7141A` · `#1E4FD6` · `#808080` |
+| **`forest-ochre`** | Institucional bosque y ocre | `#EAE6D6` | `#F4F1E6` | `#18201A` | `#24432E` | `#3B7A4B` · `#8F5B06` · `#A5432A` |
+| **`riso-pastel`** | Risografía editorial vibrante | `#F7F2E8` | `#FDFAF4` | `#22203A` | `#D6246E` | `#0074BE` · `#D6246E` · `#007F78` |
 
-### Disciplina Cromática 90 / 8 / 2
-- **90 %** papel (`--paper`), bandas (`--band`) y tintas neutras (`--ink`, `--ink-2`, `--ink-3`).
-- **8 %** tintes suaves derivados por `color-mix()` para fondos de selección, cabeceras de tabla y bandas de referencia en gráficos.
-- **2 %** acento editorial (`--accent`) reservado a foco activo, serie protagonista y acción primaria.
-- **Semántica estricta:** positivo (`--pos`), negativo (`--neg`) y alerta (`--warn`) acompañados siempre de signo (`+`/`−`), icono SVG o etiqueta textual para accesibilidad daltónica.
-
----
-
-## 3. Tipografía y Precisión Numérica
-
-- **UI y Display:** `'Geist', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif`.
-- **Datos, folios, etiquetas `FIG. XX`, ejes, cifras y tablas:** `'Geist Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace`.
-- **Escala fluida (`clamp()`):**
-  - Titular Hero (`H1`): `clamp(2.25rem, 4.4vw, 4.25rem)`, `line-height: 1.04`, `letter-spacing: -0.035em`.
-  - Titular de capítulo (`H2`): `clamp(1.5rem, 2.4vw, 2.25rem)`, `line-height: 1.12`, `letter-spacing: -0.025em`.
-  - KPI protagonista: `clamp(1.85rem, 3vw, 2.75rem)`, `font-variant-numeric: lining-nums tabular-nums`, `letter-spacing: -0.03em`.
-  - Micro-etiquetas (*eyebrows*, folios, encabezados de tabla): `11px`, `font-family: var(--font-mono)`, `text-transform: uppercase`, `letter-spacing: 0.08em`.
-- **Regla tabular innegociable:** toda cifra en KPIs, sliders, ejes, tooltips y columnas numéricas DEBE aplicar `.num` (`font-variant-numeric: lining-nums tabular-nums`) y alineación derecha (`text-align: right`) en tablas.
+### Rampa Secuencial, Persistencia y Transiciones
+- **Rampa de 6 pasos (`--ramp-100` a `--ramp-600`):** definida en los 7 temas junto a `--ramp-ink-dark` / `--ramp-ink-light` para garantizar contraste WCAG 2.2 AA en mapas de calor y matrices de intensidad.
+- **Persistencia pre-paint:** `<script>` síncrono en `<head>` leyendo `localStorage.getItem('folio.theme.v1')` para evitar destellos (FOUC).
+- **View Transitions API + Reduced Motion:** cambio de tema envuelto en `document.startViewTransition()` con fallback `html.theme-fading` (`180ms`) y desactivación limpia bajo `@media (prefers-reduced-motion: reduce)`.
 
 ---
 
-## 4. Retícula, Ritmo y Matriz de Selección de 8 Visualizaciones «Folio»
+## 3. Tipografía y Escala Fluida Completa
 
-- **Retícula de 12 columnas** (`max-width: 1440px`) con divisores verticales y horizontales de `1px solid var(--rule)`.
-- **Banda KPI sin cajas:** 3 a 5 métricas separadas únicamente por reglas verticales de `1px`, cada una con micro-etiqueta mono arriba, cifra grande, delta semántico y *sparkline* SVG inline.
+- **UI y Display:** `'Geist'` (`wght@300..700`, `font-feature-settings: "ss01" 0`, `font-variant-numeric: lining-nums tabular-nums`).
+- **Datos, folios, etiquetas `FIG. XX`, ejes, cifras y tablas:** `'Geist Mono'` (`400;500`).
+- **Escala fluida exacta:**
+  - `--t-numeral`: `clamp(96px, 13vw, 232px)` *(numerales monumentales rotados y de sección)*
+  - `--t-display`: `clamp(44px, 5.2vw, 84px)` *(titular Hero, tracking `-0.035em`)*
+  - `--t-h2`: `clamp(32px, 3.4vw, 54px)` *(título de capítulo, tracking `-0.025em`)*
+  - `--t-kpi`: `clamp(44px, 4.6vw, 76px)` *(KPI sin tarjetas, tracking `-0.03em`)*
+  - `--t-h3`: `24px` · `--t-lede`: `clamp(18px, 1.5vw, 21px)` · `--t-body`: `15px–16px` · `--t-label`: `13px` · `--t-micro`: `11px`.
+- **Regla tabular innegociable:** toda cifra aplica `lining-nums tabular-nums`, alineación derecha (`text-align: right`) en tablas y signo explícito (`-€120k`, **nunca** `€-120k`).
 
-### Matriz de Selección de 8 Visualizaciones por Tipo de Dato
+---
 
-Elige la visualización exacta según la forma de los datos del proyecto (en **SVG nativo puro** para inmunidad offline/CSP o **Apache ECharts 5** con fallback SVG):
+## 4. Catálogo Completo: 14 Capítulos / 21 Visualizaciones y Patrones (`FIG. 01` a `FIG. 14B`)
 
-| # | Tipo de Dato | Arquetipo «Folio» | Interacción y Reglas Editoriales Obligatorias |
+Todas las figuras se implementan en **100 % SVG nativo responsivo**, llevan pie editorial `FIG. XX` + `Fuente:` + botón desplegable **`Ver tabla de datos ↓`**, tooltip global accesible `<div role="tooltip" id="tt">` y anuncios `#liveRegion[aria-live="polite"]`.
+
+| Cap. | Figura | Arquetipo o Patrón «Folio» | Interacción, Layout y Reglas Obligatorias |
 | :-: | :--- | :--- | :--- |
-| **01** | **Composición discreta** *(registros, cuentas, proyectos)* | **Matriz de Unidades SVG** (*Unit Grid*) | 1 cuadrado (`0px–2px`) = 1 unidad/bloque; filtros animados por categoría/estado; clic para filtrar cartera; pie `FIG. 01` + `Ver tabla de datos ↓`. |
-| **02** | **Comparativa Antes vs. Después o Brecha** *(2 periodos u Objetivo vs. Real)* | **Gráfico Dumbbell SVG** | Anillo hueco (origen) → punto sólido (actual/meta) unidos por barra de `2px`; ordenación en vivo (`Actual \| Variación \| Origen`); delta en columna tabular derecha con color semántico y margen derecho amplio en `viewBox` (cero clipping). |
-| **03** | **Evolución temporal + hitos** *(series mensuales/anuales)* | **Línea Temporal + Hitos Clicables** | Curva limpia con área vertical muy sutil, línea objetivo punteada (`markLine`), selector de métrica y hitos clicables en el eje X que actualizan una nota editorial contextual. |
-| **04** | **Matriz 2D / Intensidad** *(áreas × periodos o segmentos × regiones)* | **Mapa de Calor (Heatmap Grid)** | Escala tonal monocroma/bicolor derivada de `tokens.css`, **slider de umbral en vivo** (`Resaltar ≥ X %`) con contador (`N de M celdas`), foco en cruz al pasar el ratón y leyenda cromática explícita. |
-| **05** | **Correlación entre 2 variables** *(esfuerzo vs. retorno, coste vs. calidad)* | **Scatter Multi-Forma + Regresión OLS Real** | Formas geométricas distintas por categoría (**círculo, cuadrado, triángulo, rombo**) para accesibilidad daltónica, chips de filtro, toggle `Mostrar recta OLS` y **cálculo real en cliente de pendiente y $R^2$** recalculado al filtrar. |
-| **06** | **Proporción y encuesta / sentimiento** *(escala de acuerdo 1–5)* | **Waffle 10×10 + Barras Divergentes Likert** | Selector de segmento; Waffle 10×10 diferenciando sólido, **trama diagonal `<pattern>`** (estimaciones/parciales) y contorno; barras divergentes de 5 niveles ordenables por acuerdo neto. |
-| **07** | **Puente de valor / descomposición** *(Base → adiciones/deducciones → Neto)* | **Gráfico Waterfall (Cascada)** | Selector de escenario (`Real \| Presupuesto \| Optimista`), conectores punteados `1px`, diferenciación cromática positivo/negativo/total y formato estricto de signos (`-€120k`, **nunca** `€-120k`). |
-| **08** | **Ranking multivariable y tendencia** *(listado operativo completo)* | **Tabla Editorial + Medidores Inline + Sparklines + CSV** | Buscador instantáneo, filtro categórico, ordenación por columna, barras de progreso inline, sparklines SVG inline y botón **`Descargar CSV ↓`** (UTF-8 BOM de filas filtradas). |
-
-### Reglas transversales de las 8 visualizaciones
-- **Cero clipping en `viewBox`:** reservar siempre márgenes explícitos para etiquetas de ejes y columnas de deltas a la derecha (`text-anchor="end"`).
-- **Tramas `<pattern>` y formas accesibles:** nunca depender únicamente del color para distinguir series o valores estimados (combinar relleno sólido, trama diagonal `<pattern>` y formas geométricas distintas).
-- **Trazabilidad universal:** toda figura `FIG. 01`–`FIG. 08` incluye `Fuente:` y botón funcional **`Ver tabla de datos ↓`** directamente debajo.
+| **01** | **`FIG. 01`** | **Unit Matrix SVG** *(Matriz de Unidades)* | Cuadrados `0px–2px` agrupables en **4 modos** (`Todas / Región / Nivel / Segmento`), cross-filter al clic, **cross-highlight desde `FIG. 02B`**, tira Hero KPI de 4 celdas y cue `J / K · G`. |
+| **02** | **`FIG. 02A`** | **Stacked Bar 100 % Horizontal** | En `.spread--spined` (izq.): barra 100 % de 5 categorías con etiquetas inline (`>= 44px`), hover que atenúa hermanos (`0.35`), tooltip y tabla desplegable. |
+| **02** | **`FIG. 02B`** | **Tabla Regional Ordenable** | En `.spread--spined` (der.): tabla siempre visible (4 cols ordenables + `<tfoot>` Total); `mouseenter`/`focus` en cada fila **resalta en cruzado los bloques de `FIG. 01`**. |
+| **03** | **`FIG. 03`** | **Dumbbell Animado** *(Antes vs. Después)* | En `.spread--spined`: anillo hueco (origen) → punto sólido (actual/meta), ordenación 3 vías (`Por 2026 / Por variación / Por 2024`), colores semánticos y delta derecho sin clipping. |
+| **04** | **`FIG. 04`** | **Barras KPI Verticales (`-90deg` + `clip-path`)** | En `.spread--spined`: callout gigante sincronizado + 3 barras verticales (`Aumenta / Estable / Desciende`) con doble capa de numeral rotado `-90deg` recortado con `clip-path`, animación *rolling*, filtros regionales y flechas `←/→`. |
+| **05** | **`FIG. 05`** | **Línea Temporal Scroll-Scrubbed + Milestone Explorer** | En `.spread--spined`: trazado SVG revelado al scroll (`stroke-dashoffset`), marcadores cuadrados clicables (`←/→` + `.tl-mobile-list`) y **conmutador `Periódico \| Acumulado`** que alterna línea, eje Y, tooltips y tabla. |
+| **06** | **`FIG. 06`** | **Columnas Apiladas Scrollytelling Sticky (8 periodos)** | En `.spread--spined`: izq. 3 pasos narrativos (`IntersectionObserver` + clic + `.scrolly-mobile-tabs`); der. gráfico sticky con trama diagonal `<pattern>` para `2026e`, 4 chips toggleables y selector **`Absoluto \| % del total`**. |
+| **07** | **`FIG. 07`** | **Heatmap Full-Width Ordenable (`role="grid"`)** | Ancho completo: rampa 6 pasos (`--ramp-100..600`), cabeceras ordenables, slider umbral, foco en cruz, flechas 2D, col-1 sticky + **botón `Fijar ventana óptima` y tira Top-3 celdas (`.metrics-3`)**. |
+| **08** | **`FIG. 08A`** | **Waffle 10×10 + Numeral Gigante Rotado** | En `.spread--spined`: cuadrícula 10×10 (sólido / trama `<pattern>` diagonal / contorno), numeral gigante rotado/animado (`--t-numeral`), filtros de segmento y tabla desplegable propia. |
+| **08** | **`FIG. 08B`** | **Likert Divergente + Tira de Evidencia 3 cols** | Barras divergentes de 5 niveles ordenables por acuerdo + **`.evidence-strip`** (3 columnas con hairline `1.5px`, cifras clave y síntesis por segmento). |
+| **09** | **`FIG. 09`** | **Scatter Multi-Forma + Regresión OLS en vivo** | En `.spread--spined`: **5 categorías / 5 formas geométricas accesibles (`● ■ ▲ ◆ ⬟`)**, callouts grandes (`Pendiente OLS` y `Ajuste R²`), toggles de categoría, checkbox recta OLS, **slider `Min Score`** y flechas `←/→`. |
+| **10** | **`FIG. 10A`** | **Simulador Multivariable (P10–P90) + Evaluador de Reglas y Riesgo `0–100`** | En `.spread--spined`: 6 sliders + 3 presets + corredor SVG `P10–P50–P90` + reglas ON/OFF + **Evaluador de 7 reglas** (input + 3 chips `Caso válido / límite / Riesgo alto`, estado `PASA \| ALERTA \| BLOQUEO` con SVG `1px` y **`.risk-gauge` `0–100`**). |
+| **10** | **`FIG. 10B`** | **Waterfall (Cascada) con 4 sliders** | Puente Base → adiciones/deducciones → Neto con 4 sliders de sensibilidad, conectores punteados `1px` y signos estrictos (`-€120k`). |
+| **11** | **`FIG. 11A`** | **Mix de Proyección Compacto (3 Barras)** | Bloque compacto `Expandir / Mantener / Reducir` sobre el índice operativo con tooltips y tabla desplegable. |
+| **11** | **`FIG. 11B`** | **Índice Operativo CSV + Vistas/Facetas + Bulk + Triaje + Redactor IA** | Sticky header/col-1, medidores, sparklines SVG, CSV UTF-8 BOM, **Vistas guardadas (`.saved-views-popover`) y Filtros facetados (`.facet-rail`, `⌘F`/`/`)**, **`<tfoot>` resumen sticky + `.bulk-bar`** (checkboxes `0px`, acciones en lote y exportar selección), **triaje inline (`Validar / Escalar / Posponer`) con `Deshacer`** en toast, Drawer de Aprobación y **Redactor IA con 3 tonos y grounding numerado `[1][2][3]`**. |
+| **12** | **`FIG. 12A`** | **Scoring Ponderado + `Δ Rank` + Tiers (`A/B/C/D`)** | En `.spread--spined`: 4 presets (`Equilibrado / Margen / Crecimiento / Riesgo`) + 4 sliders normalizados al 100 % + barra SVG de Tiers clicable (sólido + `<pattern>`) + tabla reordenada en vivo con columna **`.delta-rank`** (`↑ +N / ↓ -N / — 0`). |
+| **12** | **`FIG. 12B`** | **Combinado Doble Eje (`Desglosado \| Total`)** | SVG nativo con barras apiladas de volumen (`Core` + `Expansión`, `0px`) eje izquierdo + línea de ratio/margen `%` eje derecho tabular, toggle `Desglosado \| Total`, tooltips y tabla desplegable. |
+| **12** | **`FIG. 12C`** | **Embudo Comparativo A vs. B + Guardrail Estadístico** | SVG nativo de barras pareadas A (sólido) vs B (hatch diagonal), tasas de caída, toggle `Volumen \| % sobre inicio`, selector de muestra y cintillo `border-left: 3px` (`--warn` si `n < 380` vs `--accent` si alcanza significación al 95 %). |
+| **13** | **`FIG. 13A`** | **Higiene de Datos 100 % + Matriz de Solapamiento `3×3`** | En `.spread--spined`: barra SVG 100 % (5 estados, sólido + `<pattern>`), botón `Fusionar duplicados` con `Deshacer` en toast + matriz simétrica `3×3` con diagonal en `--paper-raised` e intersecciones clicables. |
+| **13** | **`FIG. 13B`** | **Grid de Enriquecimiento por Celdas y Cola de Cuota** | Col-1 sticky + 4 columnas (`Perfil`, `Stack / Activos`, `Ingresos est.`, `Síntesis IA`) con micro-barra `3px`, coste en créditos, **`.enrichment-cell-empty`** seleccionables (`1px dashed`) y barra de cola que ejecuta in-place y descuenta del contador mono de cuota. |
+| **14** | **`FIG. 14A`** | **Playbook Multi-Paso + `{{merge_tokens}}` + Vista Previa Viva** | En `.spread--spined`: **`.playbook-rail`** vertical (`1.5px`) con nodos `0px`, esperas (`+2 d`), `Añadir paso +`; editor `Variante A \| B`, chips insertables (`{{unidad}}`, `{{region}}`, etc.) y vista previa viva resaltada en `--accent-soft`. |
+| **14** | **`FIG. 14B`** | **Matriz de Cumplimiento `4×4` + Inspector de Registro** | **`.compliance-grid`** clicable `4×4` (4 controles × 4 entornos) con iconos SVG redundantes (`✓ / ! / ×`) + panel Inspector (`Tipo`, `Clave/Host`, `Valor` mono, cuota, `Copiar` y `Re-verificar` en vivo). |
 
 ---
 
 ## 5. Reglas Obligatorias (DO) y Prohibiciones Absolutas (DON'T)
 
 ### DO (Obligatorio)
-1. Mantener un único objeto de estado reactivo (`AppState`) que sincronice filtros globales, clics en gráficos (*cross-filtering*), sliders, tema activo y tablas.
-2. Garantizar coherencia aritmética verificable: la suma y promedios mostrados en los KPIs deben coincidir exactamente con las filas del dataset activo.
-3. Incluir atajos de teclado (`J` siguiente sección, `K` sección anterior, `T` panel de temas, `Esc` cerrar drawers/modales).
-4. Implementar soporte completo de `ResizeObserver` en gráficos ECharts y **fallback SVG limpio** si el entorno es offline o bloquea CDNs.
-5. Si existe un panel lateral de **Asistente IA**, incluir *Context Chips* sincronizados con los filtros actuales, tarjetas proactivas (*zero-prompt*), trazabilidad del cálculo y confirmación **Draft & Apply (*Human-in-the-Loop*)** antes de aplicar cambios.
+1. Mantener un único objeto de estado reactivo (`AppState`) que sincronice filtros globales, vistas guardadas, facetas, selección en lote, *cross-filtering* / *cross-highlighting*, sliders, tema activo (`folio.theme.v1`) y tablas.
+2. Garantizar coherencia aritmética verificable: KPIs, visualizaciones y filas de totales (`<tfoot>` sticky) deben calcularse exactamente desde el dataset activo.
+3. Implementar atajos de teclado completos: **`J` / `K`** (capítulos `01`–`14`), **`G`** (retícula 12 columnas `.grid-overlay`), **`T`** (`<dialog id="themePanel">`), **`⌘F` / `/`** (foco buscador), **`Esc`** (cerrar diálogos/drawers o limpiar selección en lote) y **flechas (`Arrow*`)** en barras KPI, timeline, heatmap y scatter.
+4. En el **AI Copilot Drawer** y el **Redactor IA Contextual**: incluir *Context Chips* sincronizados con `AppState`, 3 tonos (`Ejecutivo | Comercial | Técnico`), **grounding numerado `[1][2][3]`** clicable hacia el dato origen, tarjetas proactivas (*zero-prompt*), trazabilidad y confirmación **Draft & Apply (*Human-in-the-Loop*)**.
 
 ### DON'T (Lista Negra Anti-AI-Slop)
-1. **PROHIBIDO** usar degradados genéricos violeta-azul-cian, resplandores neón, texto degradado (`bg-clip-text`) o *glassmorphism* borroso gratuito.
-2. **PROHIBIDO** usar *Card Soup* (rejillas uniformes de cajas con `rounded-2xl` y `shadow-xl`).
-3. **PROHIBIDO** usar emojis Unicode (`📊`, `🚀`, `⚡`, `💡`, `✅`, `⚠️`) en menús, encabezados, badges o botones; usar exclusivamente SVG inline minimalista estilo Lucide (`stroke-width="1.5"` o `"1.75"`).
-4. **PROHIBIDO** usar `Lorem ipsum`, nombres genéricos (`Item 1`, `Acme Corp`), botones muertos o `alert()` / `confirm()` nativos.
-5. **PROHIBIDO** animar modales o drawers desde `scale(0)` (usar transiciones limpias de `140–240ms` con opacidad/desplazamiento sutil y respeto a `prefers-reduced-motion`).
+1. **PROHIBIDO** depender de librerías CDN externas de gráficos (ECharts/Chart.js) para el renderizado principal: priorizar **100 % SVG nativo responsivo**.
+2. **PROHIBIDO** usar degradados genéricos violeta-azul-cian, resplandores neón, texto degradado (`bg-clip-text`), *glassmorphism* o *Card Soup* (`rounded-2xl` + `shadow-xl`).
+3. **PROHIBIDO** usar emojis Unicode (`📊`, `🚀`, `⚡`, `💡`, `✅`, `⚠️`) en controles, estados `PASA/ALERTA/BLOQUEO`, `Δ Rank` o cumplimiento `4×4`; usar exclusivamente SVG inline minimalista (`stroke-width="1.5"`–`"1.75"`).
+4. **PROHIBIDO** usar `Lorem ipsum`, nombres genéricos (`Item 1`, `Acme Corp`), botones muertos, `alert()`/`confirm()` nativos o animaciones desde `scale(0)`.

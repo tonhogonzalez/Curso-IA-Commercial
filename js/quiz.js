@@ -795,42 +795,52 @@
       {
         question: "¿Qué define la estética editorial «print-first» del sistema Folio frente al «AI Design Slop» habitual en prototipos generados por IA?",
         options: [
-          "Elimina la sopa de tarjetas redondeadas, las sombras difusas y los degradados violeta-cian; estructura la interfaz sobre una retícula de 12 columnas con líneas hairline de 1px (--rule), esquinas afiladas (0px–2px), tipografía Geist + Geist Mono con tabular-nums, pies FIG. XX y botón «Ver tabla de datos ↓» bajo cada visualización.",
+          "Elimina la sopa de tarjetas redondeadas, las sombras difusas y los degradados violeta-cian; estructura la interfaz sobre una retícula de 12 columnas (activable con la tecla G) con pliegos con lomo central (.spread--spined), líneas hairline de 1px (--rule), esquinas afiladas (0px–2px), tipografía Geist + Geist Mono con tabular-nums, pies FIG. XX, colofón de 4 columnas y botón «Ver tabla de datos ↓» bajo cada visualización.",
           "Aplica glassmorphism intenso con desenfoque extremo, emojis en todos los títulos y bordes de 24px en cada métrica.",
           "Sustituye todas las cifras y gráficos por párrafos de texto plano sin interactividad."
         ],
         correct: 0,
-        explanation: "El estándar editorial Folio aplica el principio Data-Ink de Edward Tufte (Border Audit): sustituye cajas decorativas por jerarquía tipográfica, espacio negativo, reglas hairline de 1px y trazabilidad directa hacia los datos subyacentes."
+        explanation: "El estándar editorial Folio aplica el principio Data-Ink de Edward Tufte (Border Audit): sustituye cajas decorativas por jerarquía tipográfica, espacio negativo, pliegos con lomo central, reglas hairline de 1px y trazabilidad directa hacia los datos subyacentes."
       },
       {
-        question: "¿Cómo garantiza el sistema Folio la calidad cromática y accesibilidad en cualquier dominio corporativo?",
+        question: "¿Cómo garantiza el sistema Folio la calidad cromática, la accesibilidad y el rendimiento sin dependencias externas en cualquier dominio corporativo?",
         options: [
-          "Mediante 5 temas editoriales WCAG 2.2 AA (Newsprint, Lavender Press, Night Edition, Swiss Poster y Forest & Ochre) definidos en tokens.css con disciplina cromática 90/8/2 y re-tematización viva de HTML, SVG y gráficos Apache ECharts al cambiar data-theme.",
+          "Mediante 7 temas editoriales WCAG 2.2 AA (Lavender Press, Newsprint, Night Edition, Gazette Mono, Swiss Poster, Forest & Ochre y Riso Pastel) definidos en tokens.css con botón «Restablecer defecto», persistencia local y 21 visualizaciones y patrones interactivos en 14 capítulos (FIG. 01 a FIG. 14B) en 100 % SVG nativo.",
           "Usando negro puro #000000 con texto degradado multicolor para resaltar los KPIs.",
-          "Hardcodeando códigos hexadecimales distintos dentro de cada componente HTML para evitar variables CSS."
+          "Hardcodeando códigos hexadecimales distintos dentro de cada componente HTML y dependiendo siempre de librerías CDN externas."
         ],
         correct: 0,
-        explanation: "Al centralizar los 5 temas en variables CSS (tokens.css) y leerlos dinámicamente desde getComputedStyle(), toda la interfaz —incluidos los gráficos interactivos y sus respaldos SVG offline— mantiene contraste WCAG 2.2 AA."
+        explanation: "Al centralizar los 7 temas en variables CSS (tokens.css) y construir los 14 capítulos con 21 visualizaciones y patrones interactivos (incluyendo scoring ponderado, filtros facetados, acciones en lote y redactor IA con citas [1][2]) en 100 % SVG nativo sin librerías externas, toda la interfaz mantiene contraste WCAG 2.2 AA, carga al instante y funciona incluso sin conexión a Internet."
       },
       {
-        question: "¿Cuál es la diferencia operativa principal entre aplicar el sistema Folio en Microsoft Copilot 365 frente a VS Code + GitHub Copilot?",
+        question: "¿Cómo funciona el flujo Multi-Agente de Folio en VS Code local (incluido en el Kit ZIP descargable) para evitar saturar el contexto y errores matemáticos?",
         options: [
-          "En Copilot 365 se anula el slop mediante un Agente Declarativo (≤8.000 caracteres), datos JSON verificados previamente con Analyst/Python y flujo iterativo en Copilot Pages; en VS Code se codifica la disciplina en 5 capas persistentes (DESIGN.md, tokens.css, .github/copilot-instructions.md, *.instructions.md, *.prompt.md, *.agent.md) más Figma MCP y auditoría real con Playwright MCP.",
-          "En Copilot 365 es obligatorio instalar Node.js y Playwright localmente para abrir una página HTML.",
-          "En VS Code no se pueden usar capturas de Figma ni personalizar instrucciones por ruta."
+          "Divide el trabajo en 4 agentes especializados con Handoffs en 1 clic (folio-orchestrator coordina → folio-data-architect concilia datos en folio-spec.json → folio-ui-builder genera el HTML 100 % SVG y ejecuta node scripts/verify-folio.mjs → folio-critic audita en solo lectura con el Scorecard 25 pts), apoyados en 4 skills modulares y 5 prompts slash.",
+          "Abre 4 copias del mismo archivo HTML simultáneamente para que los 4 agentes escriban encima a la vez sin coordinación.",
+          "Sustituye GitHub Copilot por una hoja de cálculo vacía sin scripts de verificación."
         ],
         correct: 0,
-        explanation: "Ambas plataformas comparten el mismo contrato visual Folio y el Scorecard de 25 puntos, pero aprovechan mecanismos distintos: agentes declarativos + Pages en M365 frente a archivos versionados, Agent Mode y servidores MCP en VS Code."
+        explanation: "Separar el análisis y conciliación de datos (folio-spec.json), la maquetación SVG con QA automático (verify-folio.mjs) y la auditoría independiente en solo lectura (folio-critic) evita despistes de contexto y garantiza exactitud matemática."
       },
       {
-        question: "¿Qué condición debe cumplir una maqueta Folio en la 2.ª pasada del Scorecard Anti-Slop de 25 puntos antes de presentarse a Dirección?",
+        question: "¿Cuáles son los límites reales que diferencian ejecutar Folio en Microsoft Copilot 365 frente a VS Code local?",
         options: [
-          "Alcanzar al menos 22/25 puntos con cero fallos en los criterios críticos [C] (cero slop visual/emojis, coherencia aritmética exacta entre KPIs y tablas, tabular-nums, cross-filtering operativo y cero errores en consola o gráficos vacíos).",
-          "Incluir al menos 12 tarjetas animadas con scale(0) aunque las sumas de las tablas no cuadren con los KPIs.",
-          "Omitir la validación en navegador siempre que el código HTML compile sin advertencias."
+          "VS Code local es 100 % viable para el sistema completo (14 capítulos, 21 patrones, 4 agentes y verify-folio.mjs); en M365 Copilot aplican topes de Agent Builder (Nombre ≤30, Descripción ≤1.000, Instrucciones ≤8.000 y aviso XPIA), no renderiza HTML interactivo inline en el chat (hay que descargar/guardar el .html) y conviene elegir 3–6 figuras por informe para evitar truncado.",
+          "Microsoft Copilot 365 ejecuta Node.js localmente y renderiza aplicaciones HTML interactivas de 21 figuras directamente dentro del chat sin descargar archivos.",
+          "VS Code local tiene un límite estricto de 8.000 caracteres totales para todo el proyecto y no admite archivos .github/skills/."
         ],
         correct: 0,
-        explanation: "Una maqueta solo está lista para dirección cuando supera ≥22/25 sin ningún fallo crítico [C], garantizando rigor aritmético, contraste accesible, respaldo SVG offline y calidad visual editorial."
+        explanation: "Conocer los límites reales evita bloqueos: VS Code local soporta la fábrica multi-agente completa sin tope de 8.000 caracteres, mientras que M365 Copilot brilla en paneles rápidos de 3–6 figuras descargando el .html para abrirlo en Edge/Chrome."
+      },
+      {
+        question: "¿Qué condición debe cumplir una maqueta Folio antes de presentarse o compartirse externamente?",
+        options: [
+          "Pasar node scripts/verify-folio.mjs con 0 FAIL, alcanzar ≥22/25 sin fallos críticos [C] en el Scorecard Anti-Slop y anonimizar cualquier dato sensible embebido en el HTML/JSON (con /folio-share-pack) antes de enviarlo fuera o comprimirlo en .zip/PDF.",
+          "Incluir al menos 12 tarjetas animadas con scale(0) y dejar los nombres reales de clientes dentro del script JSON.",
+          "Omitir la validación en navegador siempre que el archivo tenga extensión .html."
+        ],
+        correct: 0,
+        explanation: "Un HTML autocontenido incluye los datos JSON dentro del propio archivo; por eso antes de compartirlo externamente se valida con verify-folio.mjs, se audita el Scorecard Anti-Slop (≥22/25) y se anonimiza con /folio-share-pack."
       }
     ]
   };
