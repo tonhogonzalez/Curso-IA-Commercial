@@ -20,11 +20,72 @@ Cuando descomprimes `Kit_Folio_Universal_VSCode_M365.zip` (o copias el contenido
 
 ## Parte 2 · Cómo Trabajar con Múltiples Agentes en VS Code Local (Paso a Paso)
 
-### 2.0 Requisitos previos (1 minuto)
-1. **VS Code actualizado** con la extensión **GitHub Copilot** (y sesión iniciada).
-2. **Node.js ≥ 18** instalado en tu equipo (solo para ejecutar `node scripts/verify-folio.mjs`, cero `npm install`).
-3. **Abre tu carpeta de proyecto en VS Code** con los archivos de `vscode-starter/` en la raíz (`.vscode/settings.json` ya activa `chat.promptFiles`, `chat.agent.enabled`, `chat.agentHost.handoffs.enabled` y `chat.subagents.allowInvocationsFromSubagents`).
-4. Coloca tus datos (`.csv`, `.json`, `.xlsx` exportado a CSV, notas `.md` o capturas de Figma `.png`) en una subcarpeta como `datos/`.
+### 2.0 Configuración Inicial Paso a Paso (VS Code Local y Microsoft Copilot 365)
+
+#### A. Prerrequisitos en VS Code local (1 sola vez)
+1. **VS Code actualizado** con las extensiones oficiales **GitHub Copilot** y **GitHub Copilot Chat** instaladas y con sesión iniciada.
+2. **Node.js ≥ 18** instalado en tu equipo para ejecutar el validador QA local sin `npm install`. Compruébalo abriendo el terminal de VS Code (``Ctrl+` ``) y ejecutando:
+   ```bash
+   node -v
+   ```
+
+#### B. Dónde descomprimir el ZIP (¡paso crítico!)
+> [!IMPORTANT]
+> Descomprime `Kit_Folio_Universal_VSCode_M365.zip` **directamente en la raíz de la carpeta de tu proyecto** (`mi-proyecto/`) para que `.github/` y `.vscode/settings.json` queden en el primer nivel:
+> - **CORRECTO:** `mi-proyecto/.github/` y `mi-proyecto/.vscode/settings.json`
+> - **INCORRECTO:** `mi-proyecto/Kit_Folio_Universal_VSCode_M365/.github/` *(si queda una subcarpeta doble, VS Code NO detectará los agentes ni los comandos `/slash`)*.
+
+Una vez abierto `mi-proyecto/` en VS Code, `.vscode/settings.json` activa automáticamente el ecosistema multi-agente. Si prefieres activar estas opciones a nivel global en tus **Ajustes de usuario** (`Ctrl+,` → *Open Settings (JSON)*), asegúrate de tener este bloque:
+
+```json
+{
+  "chat.promptFiles": true,
+  "chat.useAgentSkills": true,
+  "chat.agent.enabled": true,
+  "chat.agentHost.handoffs.enabled": true,
+  "chat.subagents.allowInvocationsFromSubagents": true
+}
+```
+
+#### C. Opción de Instalación Global (`~/.copilot/`) — Úsalo en todos tus proyectos sin copiar el kit
+Si prefieres tener los **4 agentes** y las **4 skills** disponibles en cualquier carpeta que abras en VS Code sin repetir la copia:
+- **macOS / Linux:**
+  - Copia `.github/agents/*.agent.md` → `~/.copilot/agents/`
+  - Copia `.github/skills/*` → `~/.copilot/skills/`
+- **Windows (PowerShell o Explorador):**
+  - Copia `.github/agents/*.agent.md` → `C:\Users\<usuario>\.copilot\agents\`
+  - Copia `.github/skills/*` → `C:\Users\<usuario>\.copilot\skills\`
+
+*(Conserva igualmente `DESIGN.md`, `tokens.css` y `scripts/verify-folio.mjs` en la carpeta donde construyas el HTML para que el validador local y las referencias de tokens estén a mano).*
+
+#### D. Comprobación en 10 segundos (antes de tu primer proyecto)
+1. Abre **Copilot Chat** en VS Code (`Ctrl+Alt+I`).
+2. Pulsa el **selector de agentes** (abajo a la izquierda del cuadro de chat) y verifica que aparecen los 4 especialistas: **`folio-orchestrator`**, **`folio-data-architect`**, **`folio-ui-builder`** y **`folio-critic`**.
+3. Escribe **`/`** en el cuadro de chat y comprueba que salen los 5 comandos: **`/folio-multiagent-run`**, **`/build-folio-from-data`**, **`/figma-to-folio`**, **`/visual-audit-folio`** y **`/folio-share-pack`**.
+4. Ejecuta el validador local sobre la plantilla incluida y confirma **`11 PASS | 0 FAIL`**:
+   ```bash
+   node scripts/verify-folio.mjs folio-plantilla-maestra.html
+   ```
+5. Coloca tus archivos de datos (`.csv`, `.json`, tablas o notas `.md` y capturas `.png`) en una subcarpeta `datos/`.
+
+#### E. Solución de Problemas Rápida (VS Code Local)
+
+| Síntoma | Causa habitual | Solución inmediata |
+| :--- | :--- | :--- |
+| No aparecen los 4 agentes ni los `/slash` | El ZIP se extrajo dentro de una subcarpeta doble (`mi-proyecto/Kit_Folio_.../.github/`) | Mueve `.github/`, `.vscode/`, `scripts/`, `DESIGN.md` y `tokens.css` a la **raíz exacta** de la carpeta abierta en VS Code. |
+| Los archivos están en la raíz pero el chat no los lista | VS Code aún no ha recargado el índice de agentes/prompts | Pulsa `Ctrl+Shift+P` → ejecuta **`Developer: Reload Window`**. |
+| Siguen sin aparecer tras recargar | Ajustes desactivados o extensión desactualizada | Abre `Ctrl+,`, verifica `chat.agent.enabled: true` y `chat.promptFiles: true`, y actualiza VS Code + **GitHub Copilot** / **GitHub Copilot Chat**. |
+| `node scripts/verify-folio.mjs` dice comando no encontrado | Node.js no está instalado o no está en `PATH` | Instala Node.js LTS (≥ 18), reinicia VS Code y verifica con `node -v`. |
+
+#### F. Configuración Clic a Clic en Microsoft Copilot 365 (2 opciones)
+Si además quieres usar Folio desde **Microsoft 365 Copilot** para paneles rápidos de 3–6 figuras:
+- **Opción A · Agente Declarativo en Agent Builder (recomendado si tu empresa lo habilita):**
+  1. Abre **Microsoft 365 Copilot** → menú izquierdo **Crear agente** (*Create an agent*) → pestaña **Configurar** (*Configure*).
+  2. Copia desde [`COPILOT_365_AGENTE_Y_PROMPTS.md`](COPILOT_365_AGENTE_Y_PROMPTS.md) los 3 campos exactos: **Nombre** (`Arquitecto Editorial Folio`, `26/30`), **Descripción** (`466/1.000`) e **Instrucciones del Sistema** (`6.445/8.000`).
+  3. En **Capacidades**, activa **Code Interpreter (`ON`)** y deja **Web Search (`OFF`)**.
+  4. Pulsa **Crear**. Al abrir el agente, elige siempre el modelo **`Think Deeper`** (o Claude si tu tenant lo ofrece).
+- **Opción B · Sin Agent Builder (Instrucciones personalizadas o chat normal):**
+  - Ve a **Copilot Chat → `...` → Configuración del chat → Personalización → Instrucciones personalizadas** y pega el bloque compacto de la Sección 1.6 de [`COPILOT_365_AGENTE_Y_PROMPTS.md`](COPILOT_365_AGENTE_Y_PROMPTS.md) (o simplemente adjunta `folio-plantilla-maestra.html` + Prompt 1 en un chat estándar).
 
 ---
 

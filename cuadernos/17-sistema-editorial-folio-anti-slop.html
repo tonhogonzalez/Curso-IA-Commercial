@@ -517,6 +517,66 @@
       margin: 0;
     }
 
+    /* Bloques compactos de configuración inicial (VS Code y M365) */
+    .fl-setup-box {
+      margin: 1rem 0 1.25rem;
+      padding: 1.15rem 1.25rem;
+      border: 1px solid var(--border-medium);
+      border-radius: 10px;
+      background: var(--bg-card);
+    }
+    .fl-setup-box h4 {
+      margin: 0 0 0.7rem;
+      font-size: 0.96rem;
+      color: var(--text-primary);
+    }
+    .fl-setup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 0.9rem;
+      margin: 0.75rem 0;
+    }
+    .fl-setup-card {
+      padding: 0.9rem 1rem;
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      background: rgba(15, 23, 42, 0.25);
+      font-size: 0.83rem;
+      line-height: 1.58;
+      color: var(--text-secondary);
+    }
+    .fl-setup-card strong {
+      color: var(--text-primary);
+    }
+    .fl-setup-card h5 {
+      margin: 0 0 0.4rem;
+      font-size: 0.86rem;
+      color: var(--text-primary);
+    }
+    .fl-setup-list {
+      margin: 0.45rem 0 0 1.15rem;
+      padding: 0;
+      font-size: 0.83rem;
+      line-height: 1.62;
+      color: var(--text-secondary);
+    }
+    .fl-setup-list li {
+      margin-bottom: 0.35rem;
+    }
+    .fl-mini-pre {
+      margin: 0.55rem 0 0;
+      padding: 0.75rem 0.9rem;
+      border-radius: 7px;
+      background: #080d18;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-family: var(--font-mono), Consolas, monospace;
+      font-size: 0.76rem;
+      line-height: 1.55;
+      color: #e2e8f0;
+      overflow-x: auto;
+      white-space: pre;
+    }
+
     /* Toast de confirmación al copiar */
     .fl-toast {
       position: fixed;
@@ -806,6 +866,64 @@
                 </p>
               </div>
             </div>
+
+            <div class="fl-setup-box">
+              <h4>⚙️ Configuración inicial en VS Code (1 sola vez por proyecto — o instalación global)</h4>
+              <div class="fl-setup-grid">
+                <div class="fl-setup-card">
+                  <h5>1. Prerrequisitos</h5>
+                  <p style="margin:0;">
+                    <strong>VS Code actualizado</strong> + extensiones <strong>GitHub Copilot</strong> y <strong>GitHub Copilot Chat</strong> (con sesión iniciada) + <strong>Node.js ≥ 18</strong> (compruébalo en el terminal con <code>node -v</code>).
+                  </p>
+                </div>
+                <div class="fl-setup-card" style="border-left:3px solid #f59e0b;">
+                  <h5>2. Dónde descomprimir el ZIP (¡muy importante!)</h5>
+                  <p style="margin:0;">
+                    Descomprime <code>Kit_Folio_Universal_VSCode_M365.zip</code> <strong>directamente en la raíz de la carpeta de tu proyecto</strong> para que queden en el nivel superior: <code>mi-proyecto/.github/</code> y <code>mi-proyecto/.vscode/settings.json</code>. <strong>Nunca</strong> lo dejes en una subcarpeta doble (<code>mi-proyecto/Kit_Folio_.../.github/</code>), o VS Code no detectará los agentes ni los comandos <code>/</code>.
+                  </p>
+                </div>
+                <div class="fl-setup-card">
+                  <h5>3. Qué activa <code>.vscode/settings.json</code> automáticamente</h5>
+                  <p style="margin:0;">
+                    Al abrir la carpeta, el kit ya activa <code>chat.promptFiles</code>, <code>chat.useAgentSkills</code>, <code>chat.agent.enabled</code>, <code>chat.agentHost.handoffs.enabled</code> y <code>chat.subagents.allowInvocationsFromSubagents</code>. Si prefieres copiarlo a tus ajustes de usuario (<code>Ctrl+,</code> → <em>Open User Settings JSON</em>):
+                  </p>
+                  <pre class="fl-mini-pre" id="flVscSettingsJson">{
+  "chat.promptFiles": true,
+  "chat.useAgentSkills": true,
+  "chat.agent.enabled": true,
+  "chat.agentHost.handoffs.enabled": true,
+  "chat.subagents.allowInvocationsFromSubagents": true
+}</pre>
+                  <div style="margin-top:0.5rem;">
+                    <button type="button" class="fl-btn" data-copy-id="flVscSettingsJson">Copiar JSON de ajustes</button>
+                  </div>
+                </div>
+                <div class="fl-setup-card">
+                  <h5>4. Opción Global (todos tus workspaces sin copiar el kit)</h5>
+                  <p style="margin:0;">
+                    Si no quieres copiar <code>.github/</code> en cada proyecto nuevo, copia una sola vez:
+                  </p>
+                  <ul class="fl-setup-list">
+                    <li><code>.github/agents/*.agent.md</code> → <code>~/.copilot/agents/</code> (en Windows: <code>C:\Users\&lt;tu-usuario&gt;\.copilot\agents\</code>)</li>
+                    <li><code>.github/skills/*</code> → <code>~/.copilot/skills/</code> (en Windows: <code>C:\Users\&lt;tu-usuario&gt;\.copilot\skills\</code>)</li>
+                  </ul>
+                  <p style="margin:0.45rem 0 0;">
+                    Así tendrás los 4 agentes y las 4 skills disponibles en cualquier carpeta que abras en VS Code.
+                  </p>
+                </div>
+              </div>
+
+              <div class="fl-setup-card" style="margin-top:0.65rem;border-left:3px solid #10b981;">
+                <h5>✅ Comprobación en 10 segundos + Solución de problemas</h5>
+                <ol class="fl-setup-list">
+                  <li>Abre Copilot Chat con <code>Ctrl+Alt+I</code>.</li>
+                  <li>Abre el <strong>selector de agentes</strong> (abajo a la izquierda del cuadro de chat) y comprueba que aparecen <strong><code>folio-orchestrator</code></strong>, <strong><code>folio-data-architect</code></strong>, <strong><code>folio-ui-builder</code></strong> y <strong><code>folio-critic</code></strong>.</li>
+                  <li>Escribe <code>/</code> en el chat y comprueba que salen <strong><code>/folio-multiagent-run</code></strong>, <strong><code>/build-folio-from-data</code></strong>, <strong><code>/figma-to-folio</code></strong>, <strong><code>/visual-audit-folio</code></strong> y <strong><code>/folio-share-pack</code></strong>.</li>
+                  <li>Ejecuta <code>node scripts/verify-folio.mjs folio-plantilla-maestra.html</code> en el terminal y confirma <strong><code>11 PASS | 0 FAIL</code></strong>.</li>
+                  <li><strong>Si no aparecen:</strong> (a) comprueba que <code>.github/</code> está en la <strong>raíz exacta</strong> de la carpeta abierta en VS Code (sin subcarpeta doble), (b) ejecuta <code>Ctrl+Shift+P</code> → <code>Developer: Reload Window</code>, y (c) verifica en <code>Ctrl+,</code> que <code>chat.agent.enabled</code> y <code>chat.promptFiles</code> están activados y que tu VS Code y la extensión <strong>GitHub Copilot</strong> están actualizados.</li>
+                </ol>
+              </div>
+            </div>
           </div>
 
           <!-- Panel Microsoft Copilot 365 -->
@@ -831,6 +949,27 @@
                 <p>
                   Copilot 365 <strong>no renderiza HTML interactivo inline</strong> dentro del chat: descarga el archivo generado por Code Interpreter (antes de que caduque el enlace) o guarda el código como <code>mi-panel.html</code> y ábrelo en Edge/Chrome. Si ves algún ajuste, sube una captura y pasa el <strong>Prompt 3</strong>.
                 </p>
+              </div>
+            </div>
+
+            <div class="fl-setup-box">
+              <h4>⚙️ Configuración clic a clic en Copilot 365 (2 opciones)</h4>
+              <div class="fl-setup-grid">
+                <div class="fl-setup-card" style="border-left:3px solid #38bdf8;">
+                  <h5>Opción A · Agente Declarativo en Agent Builder (Recomendado si tu empresa lo habilita)</h5>
+                  <ol class="fl-setup-list">
+                    <li>Abre <strong>Microsoft 365 Copilot</strong> → menú izquierdo <strong>Crear agente</strong> (<em>Create an agent</em>) → pestaña <strong>Configurar</strong> (<em>Configure</em>).</li>
+                    <li>Copia desde <a href="../kit-folio-universal/COPILOT_365_AGENTE_Y_PROMPTS.md" target="_blank" rel="noopener"><code>COPILOT_365_AGENTE_Y_PROMPTS.md</code></a> los 3 campos exactos: <strong>Nombre</strong> (<code>Arquitecto Editorial Folio</code>, <code>26/30</code>), <strong>Descripción</strong> (<code>466/1.000</code>) e <strong>Instrucciones</strong> (<code>6.445/8.000</code>).</li>
+                    <li>En <strong>Capacidades</strong>: activa <strong>Code Interpreter</strong> (<code>ON</code>) y deja <strong>Web Search</strong> (<code>OFF</code>).</li>
+                    <li>Pulsa <strong>Crear</strong> y, al usarlo, elige <strong>Think Deeper</strong> (o <strong>Claude</strong> si tu tenant lo ofrece).</li>
+                  </ol>
+                </div>
+                <div class="fl-setup-card" style="border-left:3px solid #10b981;">
+                  <h5>Opción B · Sin Agent Builder (Instrucciones personalizadas o chat directo)</h5>
+                  <p style="margin:0;">
+                    Si tu organización no muestra <em>Crear agente</em>, ve a <strong>Copilot Chat → <code>...</code> → Configuración del chat → Personalización → Instrucciones personalizadas</strong> y pega el bloque compacto de la <strong>Sección 1.6</strong> de <a href="../kit-folio-universal/COPILOT_365_AGENTE_Y_PROMPTS.md" target="_blank" rel="noopener"><code>COPILOT_365_AGENTE_Y_PROMPTS.md</code></a>. También puedes trabajar sin configurar nada adjuntando <code>folio-plantilla-maestra.html</code> + el <strong>Prompt 1</strong> en un chat normal.
+                  </p>
+                </div>
               </div>
             </div>
           </div>

@@ -4,11 +4,23 @@
 
 ---
 
-## 1. Inicio en 30 Segundos en VS Code Local (Recomendado)
+## 1. Inicio en 30 Segundos y Comprobación en 10 Segundos
 
-1. **Descomprime `Kit_Folio_Universal_VSCode_M365.zip`** (o copia el contenido de `vscode-starter/` a la raíz de cualquier carpeta de proyecto nueva en tu ordenador).
-2. **Abre esa carpeta en VS Code** (`.vscode/settings.json` ya activa instrucciones, skills, agentes, handoffs y subagentes automáticamente).
-3. **Coloca tus datos** (`.csv`, `.json`, tabla o notas) en tu carpeta y elige una de las **3 rutas** siguientes.
+### Checklist de Configuración — VS Code Local (Recomendado)
+1. **Prerrequisitos:** VS Code actualizado + extensiones **GitHub Copilot** y **GitHub Copilot Chat** (sesión iniciada) + **Node.js ≥ 18** (`node -v`).
+2. **Descomprime `Kit_Folio_Universal_VSCode_M365.zip` en la raíz exacta de tu carpeta de proyecto** (`mi-proyecto/.github/` y `mi-proyecto/.vscode/settings.json` — **nunca** dentro de una subcarpeta doble `mi-proyecto/Kit_Folio_.../.github/`).
+   - *Instalación global opcional (todos tus proyectos):* copia `.github/agents/*.agent.md` a `~/.copilot/agents/` (`C:\Users\<usuario>\.copilot\agents\`) y `.github/skills/*` a `~/.copilot/skills/`.
+3. **Comprobación en 10 segundos:**
+   - Abre Copilot Chat (`Ctrl+Alt+I`) → selector de agentes (abajo izquierda): deben aparecer `folio-orchestrator`, `folio-data-architect`, `folio-ui-builder` y `folio-critic`.
+   - Escribe `/` → deben salir `/folio-multiagent-run`, `/build-folio-from-data`, `/figma-to-folio`, `/visual-audit-folio` y `/folio-share-pack`.
+   - Ejecuta `node scripts/verify-folio.mjs folio-plantilla-maestra.html` → debe devolver **`11 PASS | 0 FAIL`**.
+   - *Si no aparecen:* verifica que `.github/` está en la raíz exacta, ejecuta `Ctrl+Shift+P` → `Developer: Reload Window` y revisa `chat.agent.enabled` / `chat.promptFiles` en `Ctrl+,`.
+
+### Checklist de Configuración — Microsoft Copilot 365 (2 opciones)
+- **Opción A (Agent Builder):** `Crear agente` → `Configurar` → pega Nombre (`26/30`), Descripción (`466/1.000`) e Instrucciones (`6.445/8.000`) desde [`COPILOT_365_AGENTE_Y_PROMPTS.md`](COPILOT_365_AGENTE_Y_PROMPTS.md), activa **Code Interpreter (`ON`)**, deja **Web Search (`OFF`)**, pulsa **Crear** y úsalo con **Think Deeper**.
+- **Opción B (Sin Agent Builder):** pega las *Instrucciones personalizadas* de la Sección 1.6 en `Copilot Chat → ... → Configuración del chat → Personalización`, o adjunta directamente `folio-plantilla-maestra.html` + Prompt 1.
+
+*(Detalle completo de ajustes JSON, instalación global y solución de problemas en [`GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md`](GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md)).*
 
 ---
 
