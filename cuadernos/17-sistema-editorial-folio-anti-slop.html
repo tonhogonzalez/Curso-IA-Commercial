@@ -577,6 +577,187 @@
       white-space: pre;
     }
 
+    /* Panel de descarga individual (24 ficheros) y prompt de instalación local */
+    .fl-dl-panel {
+      margin: 1.5rem 0;
+      padding: 1.2rem 1.25rem;
+      border: 1px solid var(--border-medium);
+      border-radius: 12px;
+      background: var(--bg-card);
+    }
+    .fl-dl-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 0.9rem;
+      margin-bottom: 0.95rem;
+    }
+    .fl-dl-head h3 {
+      margin: 0 0 0.3rem;
+      font-size: 1.06rem;
+      color: var(--text-primary);
+    }
+    .fl-dl-head p {
+      margin: 0;
+      font-size: 0.85rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      max-width: 68ch;
+    }
+    .fl-dl-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.7rem;
+      margin: 0.85rem 0 0.9rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .fl-dl-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    .fl-filter-pill {
+      padding: 0.34rem 0.7rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 140ms ease;
+    }
+    .fl-filter-pill:hover {
+      color: var(--text-primary);
+      border-color: var(--border-medium);
+    }
+    .fl-filter-pill.active {
+      background: #0f766e;
+      border-color: #0f766e;
+      color: #ffffff;
+    }
+    .fl-dl-progress {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+    .fl-dl-counter {
+      font-family: var(--font-mono), Consolas, monospace;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 0.28rem 0.6rem;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.12);
+      color: #10b981;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .fl-dl-reset {
+      background: transparent;
+      border: none;
+      padding: 0.2rem 0.35rem;
+      font-size: 0.75rem;
+      color: var(--text-secondary);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+    .fl-dl-reset:hover { color: var(--text-primary); }
+    .fl-dl-cat {
+      display: inline-block;
+      font-family: var(--font-mono), Consolas, monospace;
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.16rem 0.48rem;
+      border-radius: 4px;
+      background: rgba(56, 189, 248, 0.12);
+      color: #38bdf8;
+      white-space: nowrap;
+    }
+    .fl-dl-cat.cat-guias { background: rgba(245, 158, 11, 0.14); color: #fbbf24; }
+    .fl-dl-cat.cat-core { background: rgba(99, 102, 241, 0.14); color: #a5b4fc; }
+    .fl-dl-cat.cat-instrucciones { background: rgba(56, 189, 248, 0.14); color: #38bdf8; }
+    .fl-dl-cat.cat-agentes { background: rgba(168, 85, 247, 0.14); color: #c084fc; }
+    .fl-dl-cat.cat-skills { background: rgba(16, 185, 129, 0.14); color: #34d399; }
+    .fl-dl-cat.cat-prompts { background: rgba(244, 63, 94, 0.14); color: #fb7185; }
+    .fl-dl-actions {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 0.38rem;
+      align-items: center;
+    }
+    @media (max-width: 900px) {
+      .fl-dl-actions { flex-wrap: wrap; }
+    }
+    .fl-btn.sm {
+      padding: 0.34rem 0.65rem;
+      font-size: 0.74rem;
+      border-radius: 6px;
+    }
+    .fl-dl-row.is-done {
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .fl-dl-row.is-hidden {
+      display: none;
+    }
+    .fl-dl-done-badge {
+      display: none;
+      margin-left: 0.45rem;
+      font-size: 0.69rem;
+      font-weight: 700;
+      padding: 0.1rem 0.42rem;
+      border-radius: 4px;
+      background: rgba(16, 185, 129, 0.18);
+      color: #10b981;
+      vertical-align: middle;
+    }
+    .fl-dl-row.is-done .fl-dl-done-badge {
+      display: inline-block;
+    }
+    .fl-dl-filename {
+      display: block;
+      margin-top: 0.22rem;
+      font-size: 0.73rem;
+      color: var(--text-secondary);
+      font-weight: 400;
+    }
+    .fl-path-bar {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0.75rem;
+      padding: 0.75rem 1.05rem;
+      background: #0c1425;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .fl-path-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.28rem;
+    }
+    .fl-path-field label {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+    .fl-path-field input {
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px;
+      padding: 0.38rem 0.65rem;
+      font-family: var(--font-mono), Consolas, monospace;
+      font-size: 0.78rem;
+      width: 100%;
+      box-sizing: border-box;
+    }
+    .fl-path-field input:focus {
+      outline: none;
+      border-color: #38bdf8;
+    }
+
     /* Toast de confirmación al copiar */
     .fl-toast {
       position: fixed;
@@ -801,6 +982,9 @@
                 <a class="fl-btn" href="../kit-folio-universal/folio-plantilla-maestra.html" download="folio-plantilla-maestra.html">
                   Descargar Plantilla Maestra ↓
                 </a>
+                <a class="fl-btn" href="#descarga-individual">
+                  Descargar archivos por separado (24) ↓
+                </a>
               </div>
             </div>
             <iframe
@@ -848,7 +1032,7 @@
                 <span class="fl-step-badge">Paso 1 · Descomprime el Kit ZIP</span>
                 <h4>Abre la carpeta en VS Code local</h4>
                 <p>
-                  Descarga y descomprime <a href="../assets/folio-kit/Kit_Folio_Universal_VSCode_M365.zip" download="Kit_Folio_Universal_VSCode_M365.zip"><strong><code>Kit_Folio_Universal_VSCode_M365.zip</code></strong></a> en tu carpeta local del proyecto. Ya incluye <code>.github/</code> (4 agentes, 4 skills, 5 prompts, instrucciones), <code>.vscode/settings.json</code>, <code>DESIGN.md</code>, <code>tokens.css</code>, <code>scripts/verify-folio.mjs</code> y <code>folio-plantilla-maestra.html</code>.
+                  Descarga y descomprime <a href="../assets/folio-kit/Kit_Folio_Universal_VSCode_M365.zip" download="Kit_Folio_Universal_VSCode_M365.zip"><strong><code>Kit_Folio_Universal_VSCode_M365.zip</code></strong></a> en tu carpeta local del proyecto. Ya incluye <code>.github/</code> (4 agentes, 4 skills, 5 prompts, instrucciones), <code>.vscode/settings.json</code>, <code>DESIGN.md</code>, <code>tokens.css</code>, <code>scripts/verify-folio.mjs</code> y <code>folio-plantilla-maestra.html</code>. Si tu entorno corporativo bloquea archivos <code>.zip</code>, <a href="#descarga-individual">descarga los 24 ficheros por separado más abajo</a> y organízalos en local con el prompt de instalación.
                 </p>
               </div>
               <div class="fl-step-card">
@@ -974,58 +1158,223 @@
             </div>
           </div>
 
-          <h3 style="margin-top:1.5rem;font-size:1.05rem;color:var(--text-primary);">Qué incluye el Kit Descargable y para qué sirve cada archivo</h3>
-          <div class="fl-table-wrap">
-            <table class="fl-table">
-              <thead>
-                <tr>
-                  <th>Archivo / Carpeta en el Kit ZIP</th>
-                  <th>Para qué sirve</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td><a href="../kit-folio-universal/folio-plantilla-maestra.html" target="_blank" rel="noopener"><code>folio-plantilla-maestra.html</code></a></td>
-                  <td>Plantilla semilla interactiva con 14 capítulos, 21 figuras/patrones 100 % SVG nativo y 7 temas WCAG 2.2 AA.</td>
-                </tr>
-                <tr>
-                  <td><a href="../kit-folio-universal/GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md" target="_blank" rel="noopener"><code>GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md</code></a></td>
-                  <td>Guía exhaustiva paso a paso del flujo Multi-Agente en VS Code local, compartición sin servidor y límites reales VS Code vs. M365.</td>
-                </tr>
-                <tr>
-                  <td><a href="../kit-folio-universal/README_USO_RAPIDO.md" target="_blank" rel="noopener"><code>README_USO_RAPIDO.md</code></a></td>
-                  <td>Inicio en 30 segundos: ruta rápida (1 prompt), ruta Multi-Agente y ruta Copilot 365.</td>
-                </tr>
-                <tr>
-                  <td><a href="../kit-folio-universal/COPILOT_365_AGENTE_Y_PROMPTS.md" target="_blank" rel="noopener"><code>COPILOT_365_AGENTE_Y_PROMPTS.md</code></a></td>
-                  <td>Agente Declarativo listo para Agent Builder (respetando <code>≤30</code> / <code>≤1.000</code> / <code>≤8.000</code> chars), notas de límites M365 y 6 prompts universales.</td>
-                </tr>
-                <tr>
-                  <td><a href="../kit-folio-universal/PROJECT_BRIEF_Y_DATOS_TEMPLATE.md" target="_blank" rel="noopener"><code>PROJECT_BRIEF_Y_DATOS_TEMPLATE.md</code></a></td>
-                  <td>Plantilla rellenable de brief, tabla de datos, requisitos de anonimización y contrato <code>folio-spec.json</code>.</td>
-                </tr>
-                <tr>
-                  <td><a href="../kit-folio-universal/vscode-starter/DESIGN.md" target="_blank" rel="noopener"><code>vscode-starter/DESIGN.md</code></a> + <a href="../kit-folio-universal/vscode-starter/tokens.css" target="_blank" rel="noopener"><code>tokens.css</code></a></td>
-                  <td>Contrato visual completo (escala fluida, 7 temas con hex exactos y rampas <code>--ramp-100..600</code>, <code>.spread--spined</code>, tecla <code>G</code> y estilos reutilizables).</td>
-                </tr>
-                <tr>
-                  <td><a href="../kit-folio-universal/vscode-starter/.vscode/settings.json" target="_blank" rel="noopener"><code>.vscode/settings.json</code></a> + <a href="../kit-folio-universal/vscode-starter/scripts/verify-folio.mjs" target="_blank" rel="noopener"><code>scripts/verify-folio.mjs</code></a></td>
-                  <td>Activación automática de agentes, skills, prompts y handoffs en VS Code + validador local en Node.js (0 dependencias) en 1 segundo.</td>
-                </tr>
-                <tr>
-                  <td><strong>4 Agentes</strong> (<code>.github/agents/*.agent.md</code>)</td>
-                  <td><a href="../kit-folio-universal/vscode-starter/.github/agents/folio-orchestrator.agent.md" target="_blank" rel="noopener"><code>folio-orchestrator</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/agents/folio-data-architect.agent.md" target="_blank" rel="noopener"><code>folio-data-architect</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/agents/folio-ui-builder.agent.md" target="_blank" rel="noopener"><code>folio-ui-builder</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/agents/folio-critic.agent.md" target="_blank" rel="noopener"><code>folio-critic</code></a> (solo lectura).</td>
-                </tr>
-                <tr>
-                  <td><strong>4 Skills</strong> (<code>.github/skills/*/SKILL.md</code>)</td>
-                  <td><a href="../kit-folio-universal/vscode-starter/.github/skills/folio-design-system/SKILL.md" target="_blank" rel="noopener"><code>folio-design-system</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/skills/folio-svg-charts/SKILL.md" target="_blank" rel="noopener"><code>folio-svg-charts</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/skills/folio-data-reconciliation/SKILL.md" target="_blank" rel="noopener"><code>folio-data-reconciliation</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/skills/folio-qa-and-export/SKILL.md" target="_blank" rel="noopener"><code>folio-qa-and-export</code></a>.</td>
-                </tr>
-                <tr>
-                  <td><strong>5 Prompts</strong> (<code>.github/prompts/*.prompt.md</code>)</td>
-                  <td><a href="../kit-folio-universal/vscode-starter/.github/prompts/build-folio-from-data.prompt.md" target="_blank" rel="noopener"><code>/build-folio-from-data</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/figma-to-folio.prompt.md" target="_blank" rel="noopener"><code>/figma-to-folio</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/visual-audit-folio.prompt.md" target="_blank" rel="noopener"><code>/visual-audit-folio</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/folio-multiagent-run.prompt.md" target="_blank" rel="noopener"><code>/folio-multiagent-run</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/folio-share-pack.prompt.md" target="_blank" rel="noopener"><code>/folio-share-pack</code></a>.</td>
-                </tr>
-              </tbody>
-            </table>
+          <div id="descarga-individual" class="fl-dl-panel">
+            <div class="fl-dl-head">
+              <div>
+                <h3>Descarga del Kit Completo (.ZIP) o los 24 archivos por separado</h3>
+                <p>
+                  Se mantiene el paquete completo en <code>.ZIP</code> para quien pueda descargarlo en 1 clic. Si el proxy o antivirus de tu entorno corporativo bloquea archivos <code>.zip</code>, descarga aquí los <strong>24 ficheros exactos uno a uno</strong> (o usa el botón <strong>Copiar</strong> como respaldo) y pega después el prompt de instalación de abajo en VS Code para colocarlos en su estructura exacta.
+                </p>
+              </div>
+              <a class="fl-btn accent" href="../assets/folio-kit/Kit_Folio_Universal_VSCode_M365.zip" download="Kit_Folio_Universal_VSCode_M365.zip">
+                Descargar Kit Completo (.ZIP) ↓
+              </a>
+            </div>
+
+            <div class="fl-dl-toolbar">
+              <div class="fl-dl-filters" role="group" aria-label="Filtrar archivos del kit por categoría">
+                <button type="button" class="fl-filter-pill active" data-dl-filter="all">Todos (24)</button>
+                <button type="button" class="fl-filter-pill" data-dl-filter="guias">Plantilla y Guías (5)</button>
+                <button type="button" class="fl-filter-pill" data-dl-filter="core">Diseño, Config y QA (4)</button>
+                <button type="button" class="fl-filter-pill" data-dl-filter="instrucciones">Instrucciones (2)</button>
+                <button type="button" class="fl-filter-pill" data-dl-filter="agentes">Agentes (4)</button>
+                <button type="button" class="fl-filter-pill" data-dl-filter="skills">Skills (4)</button>
+                <button type="button" class="fl-filter-pill" data-dl-filter="prompts">Prompts (5)</button>
+              </div>
+              <div class="fl-dl-progress">
+                <span class="fl-dl-counter" id="flDlCounter" aria-live="polite">0 / 24 descargados</span>
+                <button type="button" class="fl-dl-reset" id="flDlReset">Reiniciar marcas</button>
+              </div>
+            </div>
+
+            <div class="fl-table-wrap" style="margin:0.5rem 0 1.25rem;">
+              <table class="fl-table">
+                <thead>
+                  <tr>
+                    <th>Categoría</th>
+                    <th>Ruta en el proyecto / Para qué sirve</th>
+                    <th>Acciones</th>
+                  </tr>
+                </thead>
+                <tbody id="flDlTableBody">
+                  <tr class="fl-dl-row" data-dl-cat="guias" data-dl-key="folio-plantilla-maestra.html">
+                    <td><span class="fl-dl-cat cat-guias">Plantilla y Guías</span></td>
+                    <td><code>folio-plantilla-maestra.html</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Plantilla semilla interactiva: 14 capítulos, 21 figuras/patrones 100 % SVG nativo y 7 temas WCAG 2.2 AA.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/folio-plantilla-maestra.html" download="folio-plantilla-maestra.html">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/folio-plantilla-maestra.html">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/folio-plantilla-maestra.html" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="guias" data-dl-key="README_USO_RAPIDO.md">
+                    <td><span class="fl-dl-cat cat-guias">Plantilla y Guías</span></td>
+                    <td><code>README_USO_RAPIDO.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Inicio en 30 segundos: ruta rápida (1 prompt), ruta Multi-Agente y ruta Copilot 365.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/README_USO_RAPIDO.md" download="README_USO_RAPIDO.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/README_USO_RAPIDO.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/README_USO_RAPIDO.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="guias" data-dl-key="GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md">
+                    <td><span class="fl-dl-cat cat-guias">Plantilla y Guías</span></td>
+                    <td><code>GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Guía paso a paso del flujo Multi-Agente en VS Code local, compartición sin servidor y límites reales VS Code vs. M365.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md" download="GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="guias" data-dl-key="COPILOT_365_AGENTE_Y_PROMPTS.md">
+                    <td><span class="fl-dl-cat cat-guias">Plantilla y Guías</span></td>
+                    <td><code>COPILOT_365_AGENTE_Y_PROMPTS.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Agente Declarativo listo para Agent Builder (≤30 / ≤1.000 / ≤8.000 chars), límites M365 y 6 prompts universales.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/COPILOT_365_AGENTE_Y_PROMPTS.md" download="COPILOT_365_AGENTE_Y_PROMPTS.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/COPILOT_365_AGENTE_Y_PROMPTS.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/COPILOT_365_AGENTE_Y_PROMPTS.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="guias" data-dl-key="PROJECT_BRIEF_Y_DATOS_TEMPLATE.md">
+                    <td><span class="fl-dl-cat cat-guias">Plantilla y Guías</span></td>
+                    <td><code>PROJECT_BRIEF_Y_DATOS_TEMPLATE.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Plantilla rellenable de brief, tabla de datos, anonimización y contrato <code>folio-spec.json</code>.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/PROJECT_BRIEF_Y_DATOS_TEMPLATE.md" download="PROJECT_BRIEF_Y_DATOS_TEMPLATE.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/PROJECT_BRIEF_Y_DATOS_TEMPLATE.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/PROJECT_BRIEF_Y_DATOS_TEMPLATE.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="core" data-dl-key="DESIGN.md">
+                    <td><span class="fl-dl-cat cat-core">Diseño y QA</span></td>
+                    <td><code>DESIGN.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Contrato visual completo: escala fluida, 7 temas, rampas <code>--ramp-100..600</code>, <code>.spread--spined</code> y tecla <code>G</code>.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/DESIGN.md" download="DESIGN.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/DESIGN.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/DESIGN.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="core" data-dl-key="tokens.css">
+                    <td><span class="fl-dl-cat cat-core">Diseño y QA</span></td>
+                    <td><code>tokens.css</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Variables CSS y estilos reutilizables para los 7 temas WCAG 2.2 AA y componentes editoriales.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/tokens.css" download="tokens.css">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/tokens.css">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/tokens.css" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="core" data-dl-key=".vscode/settings.json">
+                    <td><span class="fl-dl-cat cat-core">Diseño y QA</span></td>
+                    <td><code>.vscode/settings.json</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Activación automática de agentes, skills, prompts y handoffs. Se descarga como <code>settings.json</code>.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/.vscode/settings.json" download="settings.json">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/.vscode/settings.json">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/.vscode/settings.json" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="core" data-dl-key="scripts/verify-folio.mjs">
+                    <td><span class="fl-dl-cat cat-core">Diseño y QA</span></td>
+                    <td><code>scripts/verify-folio.mjs</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Validador local en Node.js (0 dependencias) en 1 segundo. Se descarga como <code>verify-folio.mjs</code>.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/scripts/verify-folio.mjs" download="verify-folio.mjs">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/scripts/verify-folio.mjs">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/scripts/verify-folio.mjs" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="instrucciones" data-dl-key=".github/copilot-instructions.md">
+                    <td><span class="fl-dl-cat cat-instrucciones">Instrucciones</span></td>
+                    <td><code>.github/copilot-instructions.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Reglas globales siempre activas en VS Code Copilot (cero emojis, SVG nativo, 7 temas).</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/.github/copilot-instructions.md" download="copilot-instructions.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/.github/copilot-instructions.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/.github/copilot-instructions.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="instrucciones" data-dl-key=".github/instructions/folio-ui.instructions.md">
+                    <td><span class="fl-dl-cat cat-instrucciones">Instrucciones</span></td>
+                    <td><code>.github/instructions/folio-ui.instructions.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Instrucciones específicas al editar archivos <code>.html</code>, <code>.css</code> o <code>.js</code> del sistema Folio.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/.github/instructions/folio-ui.instructions.md" download="folio-ui.instructions.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/.github/instructions/folio-ui.instructions.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/.github/instructions/folio-ui.instructions.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="agentes" data-dl-key=".github/agents/folio-orchestrator.agent.md">
+                    <td><span class="fl-dl-cat cat-agentes">Agente</span></td>
+                    <td><code>.github/agents/folio-orchestrator.agent.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Agente coordinador: analiza el brief, elige figuras <code>FIG. 01</code>–<code>14B</code> y orquesta los relevos.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/.github/agents/folio-orchestrator.agent.md" download="folio-orchestrator.agent.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/.github/agents/folio-orchestrator.agent.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/.github/agents/folio-orchestrator.agent.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="agentes" data-dl-key=".github/agents/folio-data-architect.agent.md">
+                    <td><span class="fl-dl-cat cat-agentes">Agente</span></td>
+                    <td><code>.github/agents/folio-data-architect.agent.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Agente de datos: concilia CSV/Excel/JSON al céntimo y genera <code>folio-spec.json</code>.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/.github/agents/folio-data-architect.agent.md" download="folio-data-architect.agent.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/.github/agents/folio-data-architect.agent.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/.github/agents/folio-data-architect.agent.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="agentes" data-dl-key=".github/agents/folio-ui-builder.agent.md">
+                    <td><span class="fl-dl-cat cat-agentes">Agente</span></td>
+                    <td><code>.github/agents/folio-ui-builder.agent.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Agente maquetador: construye el HTML autocontenido 100 % SVG nativo y ejecuta <code>verify-folio.mjs</code>.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/.github/agents/folio-ui-builder.agent.md" download="folio-ui-builder.agent.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/.github/agents/folio-ui-builder.agent.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/.github/agents/folio-ui-builder.agent.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="agentes" data-dl-key=".github/agents/folio-critic.agent.md">
+                    <td><span class="fl-dl-cat cat-agentes">Agente</span></td>
+                    <td><code>.github/agents/folio-critic.agent.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Agente auditor (solo lectura): Scorecard Anti-Slop 25 pts, contraste WCAG AA y anonimización.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/.github/agents/folio-critic.agent.md" download="folio-critic.agent.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/.github/agents/folio-critic.agent.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/.github/agents/folio-critic.agent.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="skills" data-dl-key=".github/skills/folio-design-system/SKILL.md">
+                    <td><span class="fl-dl-cat cat-skills">Skill</span></td>
+                    <td><code>.github/skills/folio-design-system/SKILL.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Paleta exacta de los 7 temas y reglas editoriales. Se descarga como <code>SKILL-folio-design-system.md</code> (evita colisiones).</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/.github/skills/folio-design-system/SKILL.md" download="SKILL-folio-design-system.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/.github/skills/folio-design-system/SKILL.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/.github/skills/folio-design-system/SKILL.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="skills" data-dl-key=".github/skills/folio-svg-charts/SKILL.md">
+                    <td><span class="fl-dl-cat cat-skills">Skill</span></td>
+                    <td><code>.github/skills/folio-svg-charts/SKILL.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Patrones 100 % SVG nativo de las 21 figuras. Se descarga como <code>SKILL-folio-svg-charts.md</code> (evita colisiones).</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/.github/skills/folio-svg-charts/SKILL.md" download="SKILL-folio-svg-charts.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/.github/skills/folio-svg-charts/SKILL.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/.github/skills/folio-svg-charts/SKILL.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="skills" data-dl-key=".github/skills/folio-data-reconciliation/SKILL.md">
+                    <td><span class="fl-dl-cat cat-skills">Skill</span></td>
+                    <td><code>.github/skills/folio-data-reconciliation/SKILL.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Protocolo de cuadre matemático KPI == gráfico == tabla. Se descarga como <code>SKILL-folio-data-reconciliation.md</code> (evita colisiones).</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/.github/skills/folio-data-reconciliation/SKILL.md" download="SKILL-folio-data-reconciliation.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/.github/skills/folio-data-reconciliation/SKILL.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/.github/skills/folio-data-reconciliation/SKILL.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="skills" data-dl-key=".github/skills/folio-qa-and-export/SKILL.md">
+                    <td><span class="fl-dl-cat cat-skills">Skill</span></td>
+                    <td><code>.github/skills/folio-qa-and-export/SKILL.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Guía de QA, anonimización y exportación PDF/CSV. Se descarga como <code>SKILL-folio-qa-and-export.md</code> (evita colisiones).</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/.github/skills/folio-qa-and-export/SKILL.md" download="SKILL-folio-qa-and-export.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/.github/skills/folio-qa-and-export/SKILL.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/.github/skills/folio-qa-and-export/SKILL.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="prompts" data-dl-key=".github/prompts/folio-multiagent-run.prompt.md">
+                    <td><span class="fl-dl-cat cat-prompts">Prompt</span></td>
+                    <td><code>.github/prompts/folio-multiagent-run.prompt.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Comando <code>/folio-multiagent-run</code> para lanzar el equipo completo de 4 agentes con handoffs.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/.github/prompts/folio-multiagent-run.prompt.md" download="folio-multiagent-run.prompt.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/.github/prompts/folio-multiagent-run.prompt.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/.github/prompts/folio-multiagent-run.prompt.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="prompts" data-dl-key=".github/prompts/build-folio-from-data.prompt.md">
+                    <td><span class="fl-dl-cat cat-prompts">Prompt</span></td>
+                    <td><code>.github/prompts/build-folio-from-data.prompt.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Comando <code>/build-folio-from-data</code> para crear un dashboard directo desde CSV/Excel/JSON.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/.github/prompts/build-folio-from-data.prompt.md" download="build-folio-from-data.prompt.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/.github/prompts/build-folio-from-data.prompt.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/.github/prompts/build-folio-from-data.prompt.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="prompts" data-dl-key=".github/prompts/figma-to-folio.prompt.md">
+                    <td><span class="fl-dl-cat cat-prompts">Prompt</span></td>
+                    <td><code>.github/prompts/figma-to-folio.prompt.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Comando <code>/figma-to-folio</code> para adaptar capturas de Figma al sistema editorial Folio.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/.github/prompts/figma-to-folio.prompt.md" download="figma-to-folio.prompt.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/.github/prompts/figma-to-folio.prompt.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/.github/prompts/figma-to-folio.prompt.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="prompts" data-dl-key=".github/prompts/visual-audit-folio.prompt.md">
+                    <td><span class="fl-dl-cat cat-prompts">Prompt</span></td>
+                    <td><code>.github/prompts/visual-audit-folio.prompt.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Comando <code>/visual-audit-folio</code> para revisión visual Anti-Slop antes de presentar.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/.github/prompts/visual-audit-folio.prompt.md" download="visual-audit-folio.prompt.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/.github/prompts/visual-audit-folio.prompt.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/.github/prompts/visual-audit-folio.prompt.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                  <tr class="fl-dl-row" data-dl-cat="prompts" data-dl-key=".github/prompts/folio-share-pack.prompt.md">
+                    <td><span class="fl-dl-cat cat-prompts">Prompt</span></td>
+                    <td><code>.github/prompts/folio-share-pack.prompt.md</code><span class="fl-dl-done-badge">✓ Descargado</span><span class="fl-dl-filename">Comando <code>/folio-share-pack</code> para anonimizar, validar y preparar el resumen ejecutivo de envío.</span></td>
+                    <td><div class="fl-dl-actions"><a class="fl-btn sm primary fl-dl-item" href="../kit-folio-universal/vscode-starter/.github/prompts/folio-share-pack.prompt.md" download="folio-share-pack.prompt.md">Descargar ↓</a><button type="button" class="fl-btn sm fl-copy-file" data-file-url="../kit-folio-universal/vscode-starter/.github/prompts/folio-share-pack.prompt.md">Copiar</button><a class="fl-btn sm" href="../kit-folio-universal/vscode-starter/.github/prompts/folio-share-pack.prompt.md" target="_blank" rel="noopener">Ver ↗</a></div></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- Prompt para organizar los 24 archivos descargados en VS Code -->
+            <div class="fl-prompt-card" style="margin-bottom:0.25rem;">
+              <div class="fl-prompt-head">
+                <div>
+                  <div class="fl-prompt-title">Prompt de instalación en VS Code (organiza los 24 archivos descargados sin ZIP)</div>
+                  <div class="fl-prompt-sub">Edita tus rutas abajo, copia el prompt y pégalo en GitHub Copilot Chat (<strong>modo Agent</strong>). Crea las carpetas, renombra las 4 skills y valida con Node.</div>
+                </div>
+                <button type="button" class="fl-btn primary" data-copy-id="flPromptInstallVsc">Copiar prompt</button>
+              </div>
+              <div class="fl-path-bar">
+                <div class="fl-path-field">
+                  <label for="flInstallSrcInput">Carpeta de descargas (origen)</label>
+                  <input type="text" id="flInstallSrcInput" value="C:/Users/<tu-usuario>/Downloads" spellcheck="false">
+                </div>
+                <div class="fl-path-field">
+                  <label for="flInstallDstInput">Carpeta destino local en VS Code</label>
+                  <input type="text" id="flInstallDstInput" value="C:/Users/<tu-usuario>/.vscode" spellcheck="false">
+                </div>
+              </div>
+              <pre class="fl-prompt-pre" id="flPromptInstallVsc">Actúa en modo Agente con terminal en Windows. He descargado por separado los 24 ficheros del Kit Editorial «Folio» (sin usar ZIP) en `C:/Users/<tu-usuario>/Downloads/`.
+
+Organízalos exactamente en `C:/Users/<tu-usuario>/.vscode/` siguiendo estas reglas de seguridad:
+1. NO borres, NO muevas y NO sobrescribas carpetas ni extensiones existentes dentro de `C:/Users/<tu-usuario>/.vscode/` (por ejemplo `extensions/` u otros ficheros personales).
+2. Crea solo las subcarpetas que falten y COPIA (conservando el original en Downloads por si acaso) cada archivo desde `C:/Users/<tu-usuario>/Downloads/` a su ruta exacta dentro de `C:/Users/<tu-usuario>/.vscode/`:
+
+   - `folio-plantilla-maestra.html` -> `C:/Users/<tu-usuario>/.vscode/folio-plantilla-maestra.html`
+   - `README_USO_RAPIDO.md` -> `C:/Users/<tu-usuario>/.vscode/README_USO_RAPIDO.md`
+   - `GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md` -> `C:/Users/<tu-usuario>/.vscode/GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md`
+   - `COPILOT_365_AGENTE_Y_PROMPTS.md` -> `C:/Users/<tu-usuario>/.vscode/COPILOT_365_AGENTE_Y_PROMPTS.md`
+   - `PROJECT_BRIEF_Y_DATOS_TEMPLATE.md` -> `C:/Users/<tu-usuario>/.vscode/PROJECT_BRIEF_Y_DATOS_TEMPLATE.md`
+   - `DESIGN.md` -> `C:/Users/<tu-usuario>/.vscode/DESIGN.md`
+   - `tokens.css` -> `C:/Users/<tu-usuario>/.vscode/tokens.css`
+   - `verify-folio.mjs` -> `C:/Users/<tu-usuario>/.vscode/scripts/verify-folio.mjs`
+   - `copilot-instructions.md` -> `C:/Users/<tu-usuario>/.vscode/.github/copilot-instructions.md`
+   - `folio-ui.instructions.md` -> `C:/Users/<tu-usuario>/.vscode/.github/instructions/folio-ui.instructions.md`
+   - `folio-orchestrator.agent.md` -> `C:/Users/<tu-usuario>/.vscode/.github/agents/folio-orchestrator.agent.md`
+   - `folio-data-architect.agent.md` -> `C:/Users/<tu-usuario>/.vscode/.github/agents/folio-data-architect.agent.md`
+   - `folio-ui-builder.agent.md` -> `C:/Users/<tu-usuario>/.vscode/.github/agents/folio-ui-builder.agent.md`
+   - `folio-critic.agent.md` -> `C:/Users/<tu-usuario>/.vscode/.github/agents/folio-critic.agent.md`
+   - `SKILL-folio-design-system.md` -> `C:/Users/<tu-usuario>/.vscode/.github/skills/folio-design-system/SKILL.md`
+   - `SKILL-folio-svg-charts.md` -> `C:/Users/<tu-usuario>/.vscode/.github/skills/folio-svg-charts/SKILL.md`
+   - `SKILL-folio-data-reconciliation.md` -> `C:/Users/<tu-usuario>/.vscode/.github/skills/folio-data-reconciliation/SKILL.md`
+   - `SKILL-folio-qa-and-export.md` -> `C:/Users/<tu-usuario>/.vscode/.github/skills/folio-qa-and-export/SKILL.md`
+   - `folio-multiagent-run.prompt.md` -> `C:/Users/<tu-usuario>/.vscode/.github/prompts/folio-multiagent-run.prompt.md`
+   - `build-folio-from-data.prompt.md` -> `C:/Users/<tu-usuario>/.vscode/.github/prompts/build-folio-from-data.prompt.md`
+   - `figma-to-folio.prompt.md` -> `C:/Users/<tu-usuario>/.vscode/.github/prompts/figma-to-folio.prompt.md`
+   - `visual-audit-folio.prompt.md` -> `C:/Users/<tu-usuario>/.vscode/.github/prompts/visual-audit-folio.prompt.md`
+   - `folio-share-pack.prompt.md` -> `C:/Users/<tu-usuario>/.vscode/.github/prompts/folio-share-pack.prompt.md`
+   - `settings.json` -> `C:/Users/<tu-usuario>/.vscode/.vscode/settings.json` (si ya existe, FUSIONA estas claves sin borrar las previas: `chat.promptFiles`, `chat.promptFilesLocations`, `chat.instructionsFilesLocations`, `chat.useAgentSkills`, `chat.agent.enabled`, `chat.agentHost.handoffs.enabled`, `chat.subagents.allowInvocationsFromSubagents`, `files.eol`, `files.encoding`).
+
+3. Comprueba que no falta ninguno de los 24 archivos y que todos tienen tamaño > 0 bytes (si alguno falta en Downloads, indícame exactamente cuál para volver a descargarlo).
+4. Si Node.js está disponible, ejecuta `node C:/Users/<tu-usuario>/.vscode/scripts/verify-folio.mjs C:/Users/<tu-usuario>/.vscode/folio-plantilla-maestra.html` y muéstrame el resultado (`11 PASS | 0 FAIL`).
+5. Al final, muéstrame una tabla resumen con el estado (OK / FALTA / FUSIONADO) y el tamaño en bytes de los 24 archivos.</pre>
+            </div>
           </div>
         </div>
       </section>
@@ -1257,17 +1606,19 @@ Ejecuta el flujo en 4 fases estrictas (con handoffs claros entre fases):
             <summary>Acceso directo a todos los ficheros del Kit Universal (<code>kit-folio-universal/</code>)</summary>
             <div class="fl-advanced-body">
               <p>
-                Puedes descargar el paquete completo en 1 clic (<a href="../assets/folio-kit/Kit_Folio_Universal_VSCode_M365.zip" download="Kit_Folio_Universal_VSCode_M365.zip"><strong><code>Kit_Folio_Universal_VSCode_M365.zip</code></strong></a>) o inspeccionar cada fichero individualmente:
+                Puedes descargar el paquete completo en 1 clic (<a href="../assets/folio-kit/Kit_Folio_Universal_VSCode_M365.zip" download="Kit_Folio_Universal_VSCode_M365.zip"><strong><code>Kit_Folio_Universal_VSCode_M365.zip</code></strong></a>), ir al <a href="#descarga-individual"><strong>panel de descarga individual (24 ficheros + prompt de instalación)</strong></a> o descargar cada fichero directamente desde aquí:
               </p>
               <ul>
-                <li><strong>Guía Multi-Agente VS Code y Límites Reales:</strong> <a href="../kit-folio-universal/GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md" target="_blank" rel="noopener"><code>kit-folio-universal/GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md</code></a></li>
-                <li><strong>Guía rápida de inicio (30 segundos):</strong> <a href="../kit-folio-universal/README_USO_RAPIDO.md" target="_blank" rel="noopener"><code>kit-folio-universal/README_USO_RAPIDO.md</code></a></li>
-                <li><strong>Agente Declarativo Copilot 365 + 6 prompts + límites:</strong> <a href="../kit-folio-universal/COPILOT_365_AGENTE_Y_PROMPTS.md" target="_blank" rel="noopener"><code>kit-folio-universal/COPILOT_365_AGENTE_Y_PROMPTS.md</code></a></li>
-                <li><strong>Brief de proyecto y plantilla <code>folio-spec.json</code>:</strong> <a href="../kit-folio-universal/PROJECT_BRIEF_Y_DATOS_TEMPLATE.md" target="_blank" rel="noopener"><code>kit-folio-universal/PROJECT_BRIEF_Y_DATOS_TEMPLATE.md</code></a></li>
-                <li><strong>Contrato visual y verificador Node:</strong> <a href="../kit-folio-universal/vscode-starter/DESIGN.md" target="_blank" rel="noopener"><code>DESIGN.md</code></a> · <a href="../kit-folio-universal/vscode-starter/tokens.css" target="_blank" rel="noopener"><code>tokens.css</code></a> · <a href="../kit-folio-universal/vscode-starter/.vscode/settings.json" target="_blank" rel="noopener"><code>.vscode/settings.json</code></a> · <a href="../kit-folio-universal/vscode-starter/scripts/verify-folio.mjs" target="_blank" rel="noopener"><code>scripts/verify-folio.mjs</code></a></li>
-                <li><strong>4 Agentes Multi-Agente:</strong> <a href="../kit-folio-universal/vscode-starter/.github/agents/folio-orchestrator.agent.md" target="_blank" rel="noopener"><code>folio-orchestrator</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/agents/folio-data-architect.agent.md" target="_blank" rel="noopener"><code>folio-data-architect</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/agents/folio-ui-builder.agent.md" target="_blank" rel="noopener"><code>folio-ui-builder</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/agents/folio-critic.agent.md" target="_blank" rel="noopener"><code>folio-critic</code></a></li>
-                <li><strong>4 Skills Modulares:</strong> <a href="../kit-folio-universal/vscode-starter/.github/skills/folio-design-system/SKILL.md" target="_blank" rel="noopener"><code>folio-design-system</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/skills/folio-svg-charts/SKILL.md" target="_blank" rel="noopener"><code>folio-svg-charts</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/skills/folio-data-reconciliation/SKILL.md" target="_blank" rel="noopener"><code>folio-data-reconciliation</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/skills/folio-qa-and-export/SKILL.md" target="_blank" rel="noopener"><code>folio-qa-and-export</code></a></li>
-                <li><strong>5 Prompts Slash:</strong> <a href="../kit-folio-universal/vscode-starter/.github/prompts/build-folio-from-data.prompt.md" target="_blank" rel="noopener"><code>/build-folio-from-data</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/figma-to-folio.prompt.md" target="_blank" rel="noopener"><code>/figma-to-folio</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/visual-audit-folio.prompt.md" target="_blank" rel="noopener"><code>/visual-audit-folio</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/folio-multiagent-run.prompt.md" target="_blank" rel="noopener"><code>/folio-multiagent-run</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/folio-share-pack.prompt.md" target="_blank" rel="noopener"><code>/folio-share-pack</code></a></li>
+                <li><strong>Plantilla Maestra (HTML):</strong> <a href="../kit-folio-universal/folio-plantilla-maestra.html" download="folio-plantilla-maestra.html"><code>folio-plantilla-maestra.html</code></a></li>
+                <li><strong>Guía Multi-Agente VS Code y Límites Reales:</strong> <a href="../kit-folio-universal/GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md" download="GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md"><code>GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md</code></a></li>
+                <li><strong>Guía rápida de inicio (30 segundos):</strong> <a href="../kit-folio-universal/README_USO_RAPIDO.md" download="README_USO_RAPIDO.md"><code>README_USO_RAPIDO.md</code></a></li>
+                <li><strong>Agente Declarativo Copilot 365 + 6 prompts + límites:</strong> <a href="../kit-folio-universal/COPILOT_365_AGENTE_Y_PROMPTS.md" download="COPILOT_365_AGENTE_Y_PROMPTS.md"><code>COPILOT_365_AGENTE_Y_PROMPTS.md</code></a></li>
+                <li><strong>Brief de proyecto y plantilla <code>folio-spec.json</code>:</strong> <a href="../kit-folio-universal/PROJECT_BRIEF_Y_DATOS_TEMPLATE.md" download="PROJECT_BRIEF_Y_DATOS_TEMPLATE.md"><code>PROJECT_BRIEF_Y_DATOS_TEMPLATE.md</code></a></li>
+                <li><strong>Contrato visual, ajustes y verificador Node:</strong> <a href="../kit-folio-universal/vscode-starter/DESIGN.md" download="DESIGN.md"><code>DESIGN.md</code></a> · <a href="../kit-folio-universal/vscode-starter/tokens.css" download="tokens.css"><code>tokens.css</code></a> · <a href="../kit-folio-universal/vscode-starter/.vscode/settings.json" download="settings.json"><code>.vscode/settings.json</code></a> · <a href="../kit-folio-universal/vscode-starter/scripts/verify-folio.mjs" download="verify-folio.mjs"><code>scripts/verify-folio.mjs</code></a></li>
+                <li><strong>2 Instrucciones Copilot:</strong> <a href="../kit-folio-universal/vscode-starter/.github/copilot-instructions.md" download="copilot-instructions.md"><code>copilot-instructions.md</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/instructions/folio-ui.instructions.md" download="folio-ui.instructions.md"><code>folio-ui.instructions.md</code></a></li>
+                <li><strong>4 Agentes Multi-Agente:</strong> <a href="../kit-folio-universal/vscode-starter/.github/agents/folio-orchestrator.agent.md" download="folio-orchestrator.agent.md"><code>folio-orchestrator</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/agents/folio-data-architect.agent.md" download="folio-data-architect.agent.md"><code>folio-data-architect</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/agents/folio-ui-builder.agent.md" download="folio-ui-builder.agent.md"><code>folio-ui-builder</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/agents/folio-critic.agent.md" download="folio-critic.agent.md"><code>folio-critic</code></a></li>
+                <li><strong>4 Skills Modulares:</strong> <a href="../kit-folio-universal/vscode-starter/.github/skills/folio-design-system/SKILL.md" download="SKILL-folio-design-system.md"><code>folio-design-system</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/skills/folio-svg-charts/SKILL.md" download="SKILL-folio-svg-charts.md"><code>folio-svg-charts</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/skills/folio-data-reconciliation/SKILL.md" download="SKILL-folio-data-reconciliation.md"><code>folio-data-reconciliation</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/skills/folio-qa-and-export/SKILL.md" download="SKILL-folio-qa-and-export.md"><code>folio-qa-and-export</code></a></li>
+                <li><strong>5 Prompts Slash:</strong> <a href="../kit-folio-universal/vscode-starter/.github/prompts/build-folio-from-data.prompt.md" download="build-folio-from-data.prompt.md"><code>/build-folio-from-data</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/figma-to-folio.prompt.md" download="figma-to-folio.prompt.md"><code>/figma-to-folio</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/visual-audit-folio.prompt.md" download="visual-audit-folio.prompt.md"><code>/visual-audit-folio</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/folio-multiagent-run.prompt.md" download="folio-multiagent-run.prompt.md"><code>/folio-multiagent-run</code></a> · <a href="../kit-folio-universal/vscode-starter/.github/prompts/folio-share-pack.prompt.md" download="folio-share-pack.prompt.md"><code>/folio-share-pack</code></a></li>
               </ul>
             </div>
           </details>
@@ -1589,6 +1940,162 @@ Ejecuta el flujo en 4 fases estrictas (con handoffs claros entre fases):
         copyText(pre.textContent, btn);
       });
     });
+
+    /* Descarga individual (24 archivos): filtros, progreso y copia de contenido */
+    var DL_STORAGE_KEY = 'folio_c17_downloaded_files';
+    var dlRows = Array.prototype.slice.call(document.querySelectorAll('#flDlTableBody .fl-dl-row[data-dl-key]'));
+    var dlCounter = document.getElementById('flDlCounter');
+    var dlResetBtn = document.getElementById('flDlReset');
+    var dlFilterBtns = Array.prototype.slice.call(document.querySelectorAll('.fl-filter-pill[data-dl-filter]'));
+
+    function loadDownloadedSet() {
+      try {
+        var raw = localStorage.getItem(DL_STORAGE_KEY);
+        var arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveDownloadedSet(list) {
+      try {
+        localStorage.setItem(DL_STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    function renderDownloadState() {
+      var done = loadDownloadedSet();
+      var doneMap = {};
+      done.forEach(function (k) { doneMap[k] = true; });
+      var count = 0;
+      dlRows.forEach(function (row) {
+        var key = row.getAttribute('data-dl-key');
+        var isDone = Boolean(doneMap[key]);
+        row.classList.toggle('is-done', isDone);
+        if (isDone) count++;
+      });
+      if (dlCounter) {
+        dlCounter.textContent = count + ' / ' + dlRows.length + ' descargados';
+      }
+    }
+
+    if (dlRows.length) {
+      renderDownloadState();
+
+      dlFilterBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var filter = btn.getAttribute('data-dl-filter');
+          dlFilterBtns.forEach(function (b) { b.classList.toggle('active', b === btn); });
+          dlRows.forEach(function (row) {
+            var cat = row.getAttribute('data-dl-cat');
+            row.classList.toggle('is-hidden', filter !== 'all' && cat !== filter);
+          });
+        });
+      });
+
+      dlRows.forEach(function (row) {
+        var key = row.getAttribute('data-dl-key');
+        var dlLink = row.querySelector('.fl-dl-item');
+        if (dlLink) {
+          dlLink.addEventListener('click', function () {
+            var list = loadDownloadedSet();
+            if (list.indexOf(key) === -1) {
+              list.push(key);
+              saveDownloadedSet(list);
+              renderDownloadState();
+            }
+          });
+        }
+      });
+
+      if (dlResetBtn) {
+        dlResetBtn.addEventListener('click', function () {
+          saveDownloadedSet([]);
+          renderDownloadState();
+          showToast('Marcas de descarga reiniciadas');
+        });
+      }
+    }
+
+    document.querySelectorAll('.fl-copy-file[data-file-url]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var url = btn.getAttribute('data-file-url');
+        if (!url || !window.fetch) {
+          showToast('Usa Descargar ↓ o Ver ↗ para obtener este fichero');
+          return;
+        }
+        fetch(url)
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.text();
+          })
+          .then(function (text) {
+            copyText(text, btn);
+          })
+          .catch(function () {
+            showToast('No se pudo leer en local (file://). Usa Descargar ↓ o Ver ↗');
+          });
+      });
+    });
+
+    /* Actualización dinámica del prompt de instalación en VS Code */
+    var srcInput = document.getElementById('flInstallSrcInput');
+    var dstInput = document.getElementById('flInstallDstInput');
+    var installPre = document.getElementById('flPromptInstallVsc');
+
+    function normalizeDir(value, fallback) {
+      var v = (value || '').trim().replace(/\\/g, '/').replace(/\/+$/, '');
+      return v || fallback;
+    }
+
+    function updateInstallPrompt() {
+      if (!installPre || !srcInput || !dstInput) return;
+      var src = normalizeDir(srcInput.value, 'C:/Users/<tu-usuario>/Downloads');
+      var dst = normalizeDir(dstInput.value, 'C:/Users/<tu-usuario>/.vscode');
+      var lines = [
+        'Actúa en modo Agente con terminal en Windows. He descargado por separado los 24 ficheros del Kit Editorial «Folio» (sin usar ZIP) en `' + src + '/`.',
+        '',
+        'Organízalos exactamente en `' + dst + '/` siguiendo estas reglas de seguridad:',
+        '1. NO borres, NO muevas y NO sobrescribas carpetas ni extensiones existentes dentro de `' + dst + '/` (por ejemplo `extensions/` u otros ficheros personales).',
+        '2. Crea solo las subcarpetas que falten y COPIA (conservando el original en Downloads por si acaso) cada archivo desde `' + src + '/` a su ruta exacta dentro de `' + dst + '/`:',
+        '',
+        '   - `folio-plantilla-maestra.html` -> `' + dst + '/folio-plantilla-maestra.html`',
+        '   - `README_USO_RAPIDO.md` -> `' + dst + '/README_USO_RAPIDO.md`',
+        '   - `GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md` -> `' + dst + '/GUIA_MULTIAGENTE_VSCODE_Y_LIMITES.md`',
+        '   - `COPILOT_365_AGENTE_Y_PROMPTS.md` -> `' + dst + '/COPILOT_365_AGENTE_Y_PROMPTS.md`',
+        '   - `PROJECT_BRIEF_Y_DATOS_TEMPLATE.md` -> `' + dst + '/PROJECT_BRIEF_Y_DATOS_TEMPLATE.md`',
+        '   - `DESIGN.md` -> `' + dst + '/DESIGN.md`',
+        '   - `tokens.css` -> `' + dst + '/tokens.css`',
+        '   - `verify-folio.mjs` -> `' + dst + '/scripts/verify-folio.mjs`',
+        '   - `copilot-instructions.md` -> `' + dst + '/.github/copilot-instructions.md`',
+        '   - `folio-ui.instructions.md` -> `' + dst + '/.github/instructions/folio-ui.instructions.md`',
+        '   - `folio-orchestrator.agent.md` -> `' + dst + '/.github/agents/folio-orchestrator.agent.md`',
+        '   - `folio-data-architect.agent.md` -> `' + dst + '/.github/agents/folio-data-architect.agent.md`',
+        '   - `folio-ui-builder.agent.md` -> `' + dst + '/.github/agents/folio-ui-builder.agent.md`',
+        '   - `folio-critic.agent.md` -> `' + dst + '/.github/agents/folio-critic.agent.md`',
+        '   - `SKILL-folio-design-system.md` -> `' + dst + '/.github/skills/folio-design-system/SKILL.md`',
+        '   - `SKILL-folio-svg-charts.md` -> `' + dst + '/.github/skills/folio-svg-charts/SKILL.md`',
+        '   - `SKILL-folio-data-reconciliation.md` -> `' + dst + '/.github/skills/folio-data-reconciliation/SKILL.md`',
+        '   - `SKILL-folio-qa-and-export.md` -> `' + dst + '/.github/skills/folio-qa-and-export/SKILL.md`',
+        '   - `folio-multiagent-run.prompt.md` -> `' + dst + '/.github/prompts/folio-multiagent-run.prompt.md`',
+        '   - `build-folio-from-data.prompt.md` -> `' + dst + '/.github/prompts/build-folio-from-data.prompt.md`',
+        '   - `figma-to-folio.prompt.md` -> `' + dst + '/.github/prompts/figma-to-folio.prompt.md`',
+        '   - `visual-audit-folio.prompt.md` -> `' + dst + '/.github/prompts/visual-audit-folio.prompt.md`',
+        '   - `folio-share-pack.prompt.md` -> `' + dst + '/.github/prompts/folio-share-pack.prompt.md`',
+        '   - `settings.json` -> `' + dst + '/.vscode/settings.json` (si ya existe, FUSIONA estas claves sin borrar las previas: `chat.promptFiles`, `chat.promptFilesLocations`, `chat.instructionsFilesLocations`, `chat.useAgentSkills`, `chat.agent.enabled`, `chat.agentHost.handoffs.enabled`, `chat.subagents.allowInvocationsFromSubagents`, `files.eol`, `files.encoding`).',
+        '',
+        '3. Comprueba que no falta ninguno de los 24 archivos y que todos tienen tamaño > 0 bytes (si alguno falta en Downloads, indícame exactamente cuál para volver a descargarlo).',
+        '4. Si Node.js está disponible, ejecuta `node ' + dst + '/scripts/verify-folio.mjs ' + dst + '/folio-plantilla-maestra.html` y muéstrame el resultado (`11 PASS | 0 FAIL`).',
+        '5. Al final, muéstrame una tabla resumen con el estado (OK / FALTA / FUSIONADO) y el tamaño en bytes de los 24 archivos.'
+      ];
+      installPre.textContent = lines.join('\n');
+    }
+
+    if (srcInput && dstInput && installPre) {
+      srcInput.addEventListener('input', updateInstallPrompt);
+      dstInput.addEventListener('input', updateInstallPrompt);
+    }
   })();
   </script>
 
