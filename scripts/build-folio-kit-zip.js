@@ -30,6 +30,26 @@ const OUTPUT_ZIP = path.join(
   'folio-kit',
   'Kit_Folio_Universal_VSCode_M365.zip'
 );
+const PUBLIC_MIRROR_DIR = path.join(REPO_ROOT, 'assets', 'folio-kit', 'files');
+
+const PUBLIC_MIRROR_MAP = new Map([
+  ['.vscode/settings.json', 'settings.json'],
+  ['.github/copilot-instructions.md', 'copilot-instructions.md'],
+  ['.github/instructions/folio-ui.instructions.md', 'folio-ui.instructions.md'],
+  ['.github/agents/folio-orchestrator.agent.md', 'folio-orchestrator.agent.md'],
+  ['.github/agents/folio-data-architect.agent.md', 'folio-data-architect.agent.md'],
+  ['.github/agents/folio-ui-builder.agent.md', 'folio-ui-builder.agent.md'],
+  ['.github/agents/folio-critic.agent.md', 'folio-critic.agent.md'],
+  ['.github/skills/folio-design-system/SKILL.md', 'SKILL-folio-design-system.md'],
+  ['.github/skills/folio-svg-charts/SKILL.md', 'SKILL-folio-svg-charts.md'],
+  ['.github/skills/folio-data-reconciliation/SKILL.md', 'SKILL-folio-data-reconciliation.md'],
+  ['.github/skills/folio-qa-and-export/SKILL.md', 'SKILL-folio-qa-and-export.md'],
+  ['.github/prompts/folio-multiagent-run.prompt.md', 'folio-multiagent-run.prompt.md'],
+  ['.github/prompts/build-folio-from-data.prompt.md', 'build-folio-from-data.prompt.md'],
+  ['.github/prompts/figma-to-folio.prompt.md', 'figma-to-folio.prompt.md'],
+  ['.github/prompts/visual-audit-folio.prompt.md', 'visual-audit-folio.prompt.md'],
+  ['.github/prompts/folio-share-pack.prompt.md', 'folio-share-pack.prompt.md'],
+]);
 
 const IGNORED_NAMES = new Set([
   '.DS_Store',
@@ -280,6 +300,25 @@ function readZipCentralDirectory(zipBuffer) {
   return entries;
 }
 
+function syncPublicMirror(files) {
+  fs.mkdirSync(PUBLIC_MIRROR_DIR, { recursive: true });
+  const byZipPath = new Map(files.map((f) => [f.zipPath, f.absPath]));
+  const mirrored = [];
+
+  for (const [zipPath, publicName] of PUBLIC_MIRROR_MAP.entries()) {
+    const srcPath = byZipPath.get(zipPath);
+    if (!srcPath) {
+      throw new Error(`No se encontró en origen el archivo espejo obligatorio: ${zipPath}`);
+    }
+    const dstPath = path.join(PUBLIC_MIRROR_DIR, publicName);
+    const raw = fs.readFileSync(srcPath);
+    fs.writeFileSync(dstPath, raw);
+    mirrored.push({ zipPath, publicName, bytes: raw.length });
+  }
+
+  return mirrored;
+}
+
 function main() {
   if (!fs.existsSync(SOURCE_DIR)) {
     console.error(`[ERROR] No existe la carpeta origen: ${SOURCE_DIR}`);
@@ -292,6 +331,7 @@ function main() {
     process.exit(1);
   }
 
+  const mirrored = syncPublicMirror(files);
   const zipBuffer = createZipBuffer(files);
   fs.mkdirSync(path.dirname(OUTPUT_ZIP), { recursive: true });
   fs.writeFileSync(OUTPUT_ZIP, zipBuffer);
@@ -330,6 +370,9 @@ function main() {
   for (const e of verifiedEntries) {
     console.log(`  - ${e.name} (${e.uncompSize} B -> ${e.compSize} B)`);
   }
+  console.log(
+    `Espejo público sincronizado en ${path.relative(REPO_ROOT, PUBLIC_MIRROR_DIR).split(path.sep).join('/')}: ${mirrored.length} archivos`
+  );
 }
 
 main();
